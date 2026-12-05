@@ -1,0 +1,4 @@
+#kryft-footer :where(a) { overflow-wrap:anywhere; }
+#kryft-footer .kryft-footer-mark { display:block; width:29px; height:29px; object-fit:contain; }
+html:not(.dark) #kryft-footer .kryft-footer-mark { filter:brightness(0); }
+#kryft-footer a:focus-visible { outline:2px solid var(--gc-fg-primary); outline-offset:4px; }

@@ -1,0 +1,51 @@
+[data-kryft-booking],[data-kryft-pricing] { color:var(--gc-fg-primary); scroll-margin-top:90px; }
+[data-kryft-booking] :is(h2,h3,p),[data-kryft-pricing] :is(h1,h2,h3,p) { margin:0; }
+[data-kryft-booking] [hidden] { display:none!important; }
+.kb-kicker { font:600 11px/1.5 ui-monospace,monospace; letter-spacing:.105em; text-transform:uppercase; color:var(--gc-fg-secondary); }
+.kb-header { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:12px 24px; }
+[data-kryft-booking] h2,[data-kryft-pricing] :is(h1,h2) { margin:6px 0 12px; font-size:clamp(27px,4vw,40px); font-weight:550; letter-spacing:-.032em; line-height:1.12; }
+[data-kryft-booking] .kb-intro,[data-kryft-pricing] .kb-intro { color:var(--gc-fg-secondary); line-height:1.5; max-width:62ch; }
+.kb-header a { text-decoration:underline; text-underline-offset:4px; font-size:14px; }
+.kb-tabs { display:flex; flex-wrap:wrap; gap:4px; margin:22px 0 12px; }
+.kb-tabs button,.kb-next { border-radius:999px; padding:8px 14px; font:inherit; font-size:14px; cursor:pointer; }
+.kb-tabs button[aria-selected=true],.kb-tabs button:hover,.kb-next:hover { background:var(--gc-bg-ghost-selected); }
+.kb-frame { border:1px solid var(--gc-border); border-radius:22px; display:grid; grid-template-columns:minmax(160px,22%) minmax(0,1fr); overflow:hidden; }
+.kb-rail { background:var(--gc-bg-sidebar); padding:clamp(16px,2.5vw,26px); border-right:1px solid var(--gc-border); }
+.kb-rail strong { font-size:21px; }
+[data-kryft-booking] .kb-rail p { margin-top:10px; color:var(--gc-fg-secondary); font-size:14px; }
+.kb-stage { min-width:0; padding:clamp(16px,3vw,28px); min-height:335px; }
+.kb-stage h3 { font-size:22px; font-weight:600; margin:0 0 10px; }
+.kb-stage fieldset { padding:0; border:0; margin:0; display:grid; gap:6px; }
+.kb-option,.kb-detail { display:flex; align-items:center; gap:10px; padding:10px 13px; border:1px solid var(--gc-border); border-radius:12px; }
+.kb-option { cursor:pointer; }
+.kb-option:has(:checked) { background:var(--gc-bg-ghost-selected); border-color:var(--gc-fg-secondary); }
+.kb-option small,.kb-dim { display:block; color:var(--gc-fg-secondary); font-size:14px; }
+.kb-price,.kb-detail strong { margin-left:auto; font-weight:650; white-space:nowrap; }
+.kb-next { margin-top:14px; border:1px solid var(--gc-border-control); }
+.kb-detail { margin:14px 0; }
+.kb-scope { margin:14px 0; }
+.kb-scope > div { display:grid; grid-template-columns:minmax(105px,1fr) minmax(0,1fr); gap:8px; padding:8px 0; border-top:1px solid var(--gc-border); }
+.kb-scope dd { margin:0; overflow-wrap:anywhere; }
+.kp-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:22px 0; }
+.kp-grid-secondary { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:12px; }
+.kp-card { border:1px solid var(--gc-border); border-radius:19px; padding:clamp(16px,3vw,26px); min-width:0; background:var(--gc-card-surface); }
+.kp-card h3 { font-weight:580; font-size:19px; }
+.kp-card p:not(.kp-amount) { color:var(--gc-fg-secondary); font-size:14px; line-height:1.5; }
+.kp-card .kp-amount { font-size:clamp(25px,4vw,40px); font-weight:600; letter-spacing:-.05em; margin:6px 0 9px; }
+.kp-amount span { font-size:13px; font-weight:450; color:var(--gc-fg-secondary); letter-spacing:0; }
+.kp-plan-link { margin-top:16px; display:inline-block; padding:7px 15px; border:1px solid var(--gc-border-control); border-radius:999px; font-size:13px; }
+.kp-plan-link:hover { background:var(--gc-bg-ghost-selected); }
+.kp-addons { font-size:18px; font-weight:550; }
+@media(max-width:650px){
+ .kb-frame,.kp-grid,.kp-grid-secondary { grid-template-columns:minmax(0,1fr); }
+ .kb-rail { border-right:0; border-bottom:1px solid var(--gc-border); }
+ .kb-stage { min-height:0; }
+}
+
+/* The long, five-tier comparison stays intact on wide screens. */
+[data-kryft-original-pricing] article { min-height:0; }
+[data-kryft-original-pricing] .kpt-group { margin-top:20px; }
+[data-kryft-original-pricing] .kpt-foot { margin-top:auto; padding-top:24px; }
+[data-kryft-original-pricing] article header h3 { min-height:2.5em; line-height:1.18; }
+@media(min-width:1024px) { [data-kryft-original-pricing] article { min-height:37rem; } }
+@media(min-width:1280px) { [data-kryft-original-pricing] article { min-height:48rem; } }

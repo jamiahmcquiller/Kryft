@@ -1,0 +1,23 @@
+[data-kryft-gallery] { scroll-margin-top:90px; }
+.kg-grid { display:grid; grid-template-columns:minmax(0,3.25fr) minmax(0,1fr); grid-template-rows:repeat(2,minmax(0,1fr)); gap:14px; aspect-ratio:2.24; margin-top:clamp(22px,4vw,36px); }
+.kg-card { position:relative; grid-column:2; display:block; min-width:0; min-height:0; border:1px solid var(--gc-border); border-radius:16px; overflow:hidden; cursor:pointer; background:#19191a; text-align:left; }
+.kg-card.kg-featured { grid-column:1; grid-row:1/span 2; }
+.kg-card img { display:block; width:100%; height:100%; object-fit:contain; }
+.kg-card:not(.kg-featured) img { transition:transform .24s ease; }
+.kg-card:not(.kg-featured):hover img { transform:scale(1.03); }
+.kg-card:focus-visible,.kg-dialog button:focus-visible { outline:2px solid var(--gc-fg-primary); outline-offset:3px; }
+.kg-badge { position:absolute; left:8px; bottom:8px; border-radius:20px; padding:3px 8px; color:#f4f3f1; background:#1c1c1e; border:1px solid #686566; font-size:11px; }
+.kg-featured .kg-badge { left:13px; bottom:13px; }
+.kg-caption { display:flex; justify-content:space-between; gap:7px 20px; flex-wrap:wrap; color:var(--gc-fg-secondary); margin:12px 0 0; font-size:13px; }
+.kg-caption strong { color:var(--gc-fg-primary); font-weight:550; }
+.kg-dialog { position:fixed; inset:0; margin:auto; width:min(94vw,1050px); max-width:none; max-height:92dvh; padding:14px; border:1px solid #464547; border-radius:17px; background:#181818; color:#f5f3ef; }
+.kg-dialog::backdrop { background:rgba(0,0,0,.78); }
+.kg-dialog-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:4px 4px 9px; font-size:15px; }
+.kg-dialog button { border:1px solid #636264; border-radius:22px; padding:5px 12px; cursor:pointer; }
+.kg-dialog img { display:block; width:100%; max-height:calc(92dvh - 70px); object-fit:contain; border-radius:10px; background:#19191a; }
+@media(max-width:650px) {
+ .kg-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto; aspect-ratio:auto; gap:9px; }
+ .kg-card { grid-column:auto; aspect-ratio:16/10; }
+ .kg-card.kg-featured { grid-column:1/-1; grid-row:1; aspect-ratio:16/9; }
+}
+@media(prefers-reduced-motion:reduce){ .kg-card img { transition:none!important; } }
