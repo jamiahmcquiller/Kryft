@@ -1,72 +1,46 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kryft | Vulnerability Intelligence</title><script src="assets/theme.js"></script><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/index.css"><link rel="stylesheet" href="assets/kryft.css"><link rel="stylesheet" href="assets/fieldwork.css"><link rel="stylesheet" href="assets/product-scenes.css"></head><body data-page="index"><a class="skip-link" href="#main-content">Skip to content</a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kryft | External Vulnerability Assessments</title><meta name="description" content="Kryft assesses authorized public-facing systems and delivers an evidence-backed fix-first report for small businesses."><script src="assets/theme.js"></script><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/index.css"><link rel="stylesheet" href="assets/kryft.css"><link rel="stylesheet" href="assets/fieldwork.css"><link rel="stylesheet" href="assets/service-identity.css"></head><body data-page="index"><a class="skip-link" href="#main-content">Skip to content</a>
 <nav class="site-nav" aria-label="Primary navigation"><a class="brand" href="index.html"><svg width="25" height="25" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M31 3H42L12 55 43 79H29L0 57Z M76 3H100L87 13H79L35 52 78 86 52 51 100 98H73L17 53Z"/></svg>KRYFT</a><div class="links" id="mobile-navigation"><div class="product-menu"><a href="index.html" class="product-trigger" aria-expanded="false" aria-controls="product-panel">Products</a><div class="product-panel" id="product-panel" hidden><div class="product-options"><a href="index.html#scan" data-product="0"><b>KRYFT SCAN</b><span>Find external vulnerabilities.</span></a><a href="index.html#surface" data-product="1"><b>KRYFT SURFACE</b><span>Understand your exposure.</span></a><a href="index.html#intel" data-product="2"><b>KRYFT INTEL</b><span>Know what to fix first.</span></a></div><div class="product-art" aria-hidden="true"><small>ILLUSTRATIVE PRODUCT PREVIEW</small><div data-art="0" ><h3>External assessment</h3><div class="product-art-row"><span>Open ports</span><i style="width:40px"></i></div><div class="product-art-row"><span>TLS configuration</span><i style="width:57px"></i></div><div class="product-art-row"><span>Known vulnerabilities</span><i style="width:74px"></i></div></div><div data-art="1" hidden><h3>Asset visibility</h3><div class="product-art-row"><span>Public IP addresses</span><i style="width:40px"></i></div><div class="product-art-row"><span>Exposed services</span><i style="width:57px"></i></div><div class="product-art-row"><span>Website exposure</span><i style="width:74px"></i></div></div><div data-art="2" hidden><h3>Remediation priorities</h3><div class="product-art-row"><span>CVSS severity</span><i style="width:40px"></i></div><div class="product-art-row"><span>Fix-first guidance</span><i style="width:57px"></i></div><div class="product-art-row"><span>Executive report</span><i style="width:74px"></i></div></div></div><a class="product-all" href="index.html">Explore all products <span>→</span></a></div></div><div class="biz-menu"><button type="button" class="biz-trigger" aria-expanded="false" aria-controls="biz-panel">Business</button><div class="biz-panel" id="biz-panel" hidden><div><small>For small businesses</small><a href="business.html">Overview<span>Security without a dedicated security team</span></a><a href="pricing.html">Assessment plans<span>Transparent one-time pricing</span></a></div><div><small>Ongoing protection</small><a href="pricing.html#monitoring">Quarterly scanning<span>Review new exposures regularly</span></a><a href="resources.html">Help center<span>Understand your assessment</span></a></div></div></div><div class="dev-menu"><button type="button" class="dev-trigger" aria-expanded="false" aria-controls="dev-panel">Developers</button><div class="dev-panel" id="dev-panel" hidden><a href="developers.html">API overview<span>Security workflows, connected.</span></a><a href="developers.html#scan-api">Scan API<span>Explore planned assessment endpoints.</span></a><a href="developers.html#surface-api">Surface API<span>Explore planned asset discovery.</span></a><a href="developers.html#intel-api">Intel &amp; Reports API<span>Explore findings and reporting.</span></a><a href="developers.html#quickstart">Documentation →<span>Integration examples and quickstart.</span></a></div></div><a href="resources.html">Resources</a><a href="pricing.html">Pricing</a><a class="mobile-sales" href="contact-sales.html">Contact Sales</a></div><div class="nav-actions"><a href="contact-sales.html">Contact Sales</a><a class="btn" href="scan.html">Try Kryft</a><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch appearance"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="theme-moon" d="M21 13.3A9 9 0 1 1 10.7 3a7.1 7.1 0 0 0 10.3 10.3Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></g></svg></button></div><button type="button" class="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></nav>
 <main id="main-content" class="wrap">
-<section class="launch" aria-labelledby="launch-title">
-  <div class="launch-copy">
-    <p class="launch-kicker"><span></span> EXTERNAL SECURITY ASSESSMENTS</p>
-    <h1 id="launch-title">See what the<br> internet sees<span>.</span></h1>
-    <div class="launch-actions"><a href="scan.html" class="btn">Try Kryft</a><a href="pricing.html" class="btn outline">Explore plans</a></div>
-    <div class="launch-meta"><span>From <strong>$299</strong></span><span>Reports within <strong>5 business days</strong></span></div>
+<section class="launch service-hero" aria-labelledby="launch-title">
+  <div class="service-copy">
+    <p class="service-index"><span aria-hidden="true"></span> KRYFT / EXTERNAL SECURITY</p>
+    <h1 id="launch-title">Vulnerability scans.<br> Clear next steps.</h1>
+    <p class="service-intro">Find weaknesses in your public-facing website and systems. Get an evidence-backed report that tells you and your IT provider what to fix first.</p>
+    <div class="service-actions"><a class="btn service-primary" href="pricing.html">Choose an assessment</a><a class="btn outline" href="#report-gallery">See a sample report</a></div>
+    <dl class="service-facts"><div><dt>One-time assessments</dt><dd>From $299</dd></div><div><dt>Report delivery</dt><dd>Within 5 business days</dd></div></dl>
   </div>
-    <p class="launch-lead"><strong>Cybersecurity for small businesses.</strong> Find exposed systems, understand what puts your business at risk, and give your IT provider a clear plan to fix it.</p>
-
+  <figure class="scope-sheet" aria-labelledby="scope-title">
+    <figcaption class="scope-heading"><div><span class="scope-id">KF / ASSESSMENT RECORD</span><strong id="scope-title">External exposure</strong></div><span class="scope-stamp">SAMPLE<br>NOT LIVE</span></figcaption>
+    <div class="scope-visual">
+      <svg viewBox="0 0 440 210" role="img" aria-labelledby="scope-art-title" fill="none">
+        <title id="scope-art-title">Illustrative map of three public services within an authorized assessment scope</title>
+        <g stroke="var(--kf-grid)" stroke-width="1"><path d="M0 42h440M0 84h440M0 126h440M0 168h440M44 0v210M88 0v210M132 0v210M176 0v210M220 0v210M264 0v210M308 0v210M352 0v210M396 0v210"/></g>
+        <circle cx="220" cy="106" r="85" stroke="var(--kf-grid)" stroke-width="1"/><circle cx="220" cy="106" r="58" stroke="var(--kf-grid)" stroke-width="1" stroke-dasharray="4 5"/>
+        <path d="M63 70h70l45 36m85 0 46-47h67m-108 59 42 40h66" stroke="var(--kf-line)" stroke-width="1.5"/>
+        <path d="M154 35h-21v21m153-21h21v21m-153 129h-21v-21m153 21h21v-21" stroke="var(--kf-accent)" stroke-width="1.4"/>
+        <path d="m220 68 39 19v37l-39 19-39-19V87l39-19Z" fill="var(--kf-map-fill)" stroke="var(--kf-accent)" stroke-width="1.5"/>
+        <path d="M211 96l-6 10 6 10m17-21-7 10 12 11m-28-10h16" stroke="var(--kf-accent)" stroke-width="2" stroke-linecap="square"/>
+        <circle cx="63" cy="70" r="5" fill="var(--kf-accent)"/><circle cx="376" cy="59" r="5" fill="var(--kf-accent)"/><circle cx="376" cy="158" r="5" fill="var(--kf-accent)"/>
+        <g fill="var(--kf-map-text)" font-size="11" font-family="ui-monospace,monospace"><text x="30" y="57">WEBSITE</text><text x="352" y="46">MAIL</text><text x="324" y="182">GATEWAY</text><text x="186" y="167">EXAMPLE.COM</text></g>
+      </svg>
+    </div>
+    <div class="scope-findings"><div><span>01</span><strong>Outdated component</strong><b class="scope-severity">High</b></div><div><span>02</span><strong>TLS configuration</strong><b>Review</b></div></div>
+    <div class="scope-foot"><span>ILLUSTRATIVE FINDINGS</span><span>AUTHORIZED SCOPE ONLY</span></div>
+  </figure>
 </section>
 
-<section id="products" class="story-products" aria-labelledby="products-label">
-  <h2 class="section-label" id="products-label">Products</h2>
-  <div class="story-workflows scene-grid">
-    <a class="story-card scene-card scene-scan" href="#scan">
-      <div class="scene-copy"><div><h3>Scan</h3><small>KRYFT SCAN</small></div><p>Find weaknesses in your website and authorized public-facing systems.</p></div>
-      <div class="scene-art scan-vignette" aria-hidden="true">
-        <div class="scene-bars"><i style="--h:49%"></i><i style="--h:58%"></i><i style="--h:67%"></i><i style="--h:81%"></i><i style="--h:100%"></i></div>
-        <div class="scene-prompt">What should we fix first?</div>
-        <div class="scene-window scan-answer">
-          <div class="scene-caption"><span><i class="scene-icon scene-blue">K</i> Kryft</span><span class="scene-evidence"><i></i><i></i><i></i> 3 evidence sources</span></div>
-          <strong>8 priority findings</strong>
-          <p>Example assessment · 12 assets reviewed</p>
-        </div>
-      </div>
-    </a>
-    <a class="story-card scene-card scene-surface" href="#surface">
-      <div class="scene-copy"><div><h3>Surface</h3><small>KRYFT SURFACE</small></div><p>See the websites, mail gateways, and services your organization exposes.</p></div>
-      <div class="scene-art surface-vignette" aria-hidden="true">
-        <div class="scene-window mapping-note"><small>Example inventory</small><strong>12 public-facing assets</strong><p>Grouped by service</p><div class="scene-mini-actions"><span>Review assets</span><span>View scope</span></div></div>
-        <svg class="asset-cluster" viewBox="0 0 340 133" fill="none">
-          <path d="M88 83 154 62m49 0 56 22" stroke="var(--scene-link)" stroke-width="2" stroke-dasharray="4 6"/>
-          <g class="asset-globe"><circle cx="58" cy="91" r="29" fill="#ff783d"/><circle cx="58" cy="91" r="13" stroke="#34160d" stroke-width="2"/><ellipse cx="58" cy="91" rx="6" ry="13" stroke="#34160d" stroke-width="2"/><path d="M45 91h26" stroke="#34160d" stroke-width="2"/></g>
-          <g class="asset-cloud"><path d="M122 74c0-16 12-28 27-30 5-18 20-30 38-30 22 0 40 17 41 38 15 1 26 12 26 27 0 16-13 28-28 28h-74c-17 0-30-13-30-33Z" fill="#23bd91"/><path d="M189 45 207 52v11c0 13-10 22-18 26-9-4-18-13-18-26V52l18-7Z" fill="#123831"/><path d="m181 65 5 5 10-11" stroke="#b7ffeb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g class="asset-mail"><rect x="265" y="63" width="59" height="59" rx="20" fill="#aa7efa"/><rect x="279" y="83" width="30" height="21" rx="4" stroke="#25183d" stroke-width="2.4"/><path d="m280 86 14 9 14-9" stroke="#25183d" stroke-width="2.4"/></g>
-        </svg>
-      </div>
-    </a>
-    <a class="story-card scene-card scene-intel" href="#intel">
-      <div class="scene-copy"><div><h3>Intel</h3><small>KRYFT INTEL</small></div><p>Translate technical findings into fixes your IT provider can prioritize.</p></div>
-      <div class="scene-art intel-vignette" aria-hidden="true">
-        <div class="scene-window terminal-preview">
-          <div class="scene-caption"><span><i class="scene-icon scene-violet">✓</i> fix-first.md</span><span class="result-good">REVIEW</span></div>
-          <code><span>01&nbsp; Confirm affected version</span><span class="terminal-highlight">+&nbsp; Apply approved update</span><span>03&nbsp; Verify the fix</span></code>
-        </div>
-        <div class="scene-window composer-preview"><span>What goes in the fix-first report?</span><div><span>＋</span><small>Sample report</small><i>↑</i></div></div>
-      </div>
-    </a>
-    <a class="story-card scene-card scene-monitor" href="business.html">
-      <div class="scene-copy"><div><h3>Quarterly scanning</h3><small>MONITORING</small></div><p>See what changed since your last assessment. $129 per month.</p></div>
-      <div class="scene-art monitor-vignette" aria-hidden="true">
-        <div class="scene-window monitor-note"><small>Quarterly comparison · Sample</small><strong>What changed this quarter?</strong><p>Review new, open, and resolved findings.</p></div>
-        <div class="monitor-orb"><span></span><i></i></div>
-      </div>
-    </a>
-    <a class="story-card scene-card scene-partner" href="pricing.html">
-      <div class="scene-copy"><div><h3>Work with your IT provider</h3><small>REPORTING</small></div><p>Share clear evidence and a fix-first plan with the people who manage your technology.</p></div>
-      <div class="scene-art partner-vignette" aria-hidden="true">
-        <div class="scene-window provider-snippet"><div class="scene-caption"><span>handoff.md</span><i class="scene-icon scene-blue">K</i></div><code><span>Scope: example.com</span><span>Priority: High</span><span>Owner: IT provider</span><span>Next step: Confirm fixes</span></code></div>
-        <div class="scene-window provider-table"><div class="scene-caption"><span>Remediation queue</span><span class="result-good">● Sample</span></div><div><span>01</span><strong>Affected software</strong><em>Review</em></div><div><span>02</span><strong>TLS settings</strong><em>Ready</em></div><div><span>03</span><strong>Security headers</strong><em>Queued</em></div><div><span>04</span><strong>Verification</strong><em>Pending</em></div></div>
-      </div>
-    </a>
-  </div>
+<section id="products" class="assessment-path" aria-labelledby="products-label">
+  <header><div><p class="service-index"><span aria-hidden="true"></span> KRYFT / ASSESSMENT PROCESS</p><h2 id="products-label">What you get.</h2></div><p>A defined scope, findings you can verify, and an action plan your IT provider can use.</p></header>
+  <ol class="assessment-steps">
+    <li><div class="path-number">01 <span>SCOPE</span></div><h3>Define what’s in scope.</h3><p>Agree on which public-facing systems Kryft can assess. Written authorization is required before any scan.</p><a href="#surface">Explore asset discovery <span aria-hidden="true">→</span></a></li>
+    <li><div class="path-number">02 <span>ASSESS</span></div><h3>Review the evidence.</h3><p>See which services and configurations need attention, with findings organized by priority.</p><a href="#scan">See example findings <span aria-hidden="true">→</span></a></li>
+    <li><div class="path-number">03 <span>REMEDIATE</span></div><h3>Know what to fix first.</h3><p>Get a plain-language summary and technical recommendations you can share with your IT provider.</p><a href="#intel">See remediation guidance <span aria-hidden="true">→</span></a></li>
+  </ol>
+  <div class="path-followup"><p>Need to track changes over time?</p><a href="business.html">Explore quarterly assessments <span aria-hidden="true">→</span></a></div>
 </section>
+
 <section class="workspace-showcase" aria-labelledby="workspace-heading">
-  <div class="showhead"><div><small>KRYFT WORKSPACE</small><h2 id="workspace-heading">Explore an assessment.</h2></div></div>
+  <div class="showhead"><div><small>KRYFT WORKSPACE</small><h2 id="workspace-heading">See an example assessment.</h2></div></div>
   <div class="launch-visual">
     <div class="visual-grid" aria-hidden="true"></div>
     <section class="fieldwork" aria-label="Interactive Kryft product preview">

@@ -94,7 +94,10 @@ async function main() {
     assert.equal(await page.locator('#field-detail').getAttribute('href'),'#intel');
     await page.keyboard.press('Home');
     assert.equal(await page.getByRole('tabpanel',{name:'Scan'}).locator('h2').innerText(),'Exposure overview');
-    assert.equal(await page.locator('.story-card').count(),5);
+    assert.equal(await page.locator('.assessment-steps li').count(),3);
+    assert.match(await page.locator('h1').innerText(),/Vulnerability scans/);
+    assert.match(await page.locator('.scope-stamp').innerText(),/NOT LIVE/);
+    assert.equal(await page.getByRole('link',{name:'Choose an assessment',exact:true}).getAttribute('href'),'pricing.html');
     for (const [id,expected] of [['scan','Priority findings'],['surface','Sample services'],['intel','Evidence categories']]) {
       const section = page.locator('#'+id);
       await section.locator('[data-view="1"]').click();
