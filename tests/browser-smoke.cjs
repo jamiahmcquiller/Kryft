@@ -25,8 +25,8 @@ async function main() {
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
   let failed;
   try {
-    for (const viewport of [{width:1348,height:930},{width:768,height:900},{width:390,height:844},{width:320,height:740}]) {
-      const ctx = await browser.newContext({viewport,reducedMotion:'reduce',acceptDownloads:true});
+    for (const colorScheme of ['light','dark']) for (const viewport of [{width:1348,height:930},{width:768,height:900},{width:390,height:844},{width:320,height:740}]) {
+      const ctx = await browser.newContext({viewport,colorScheme,reducedMotion:'reduce',acceptDownloads:true});
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', err => errors.push(String(err)));
@@ -42,9 +42,10 @@ async function main() {
           over:[...document.querySelectorAll('body *')].filter(e=>{const b=e.getBoundingClientRect();return b.width&&b.right>document.documentElement.clientWidth+2}).map(e=>e.tagName+'.'+e.className).slice(0,9)
         }));
         assert(layout.scroll<=layout.page+1,`${route} overflows at ${viewport.width}: ${JSON.stringify(layout)}`);
-        assert.equal(layout.bg,'rgb(247, 247, 245)',route+' surface');
+        assert.equal(layout.bg,colorScheme==='dark'?'rgb(11, 11, 11)':'rgb(247, 247, 245)',route+' surface');
+        assert.equal(await page.locator('html').getAttribute('data-theme'),colorScheme);
         if(process.env.KRYFT_SHOTS && [1348,390].includes(viewport.width))
-          await page.screenshot({path:path.join(process.env.KRYFT_SHOTS, viewport.width+'-'+(route||'home.html')+'.png')});
+          await page.screenshot({path:path.join(process.env.KRYFT_SHOTS, colorScheme+'-'+viewport.width+'-'+(route||'home.html')+'.png')});
       }
       await page.goto(base);
       const products=page.locator('.product-trigger');
@@ -63,12 +64,27 @@ async function main() {
       if (viewport.width<=850) await page.keyboard.press('Escape');
       assert.deepEqual(errors,[]);
       await ctx.close();
-      console.log(`${viewport.width}px: ${routes.length} routes rendered without document overflow or page errors; navigation verified`);
+      console.log(`${colorScheme} ${viewport.width}px: ${routes.length} routes rendered without document overflow or page errors; navigation verified`);
     }
 
-    const ctx = await browser.newContext({viewport:{width:1348,height:930},reducedMotion:'reduce',acceptDownloads:true});
+    const ctx = await browser.newContext({viewport:{width:1348,height:930},colorScheme:'light',reducedMotion:'reduce',acceptDownloads:true});
     const page = await ctx.newPage();
     await page.goto(base);
+    const themeSwitch = () => page.getByRole('button',{name:'Dark mode',exact:true});
+    await page.emulateMedia({colorScheme:'dark'});
+    await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+    await page.emulateMedia({colorScheme:'light'});
+    await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
+    await themeSwitch().click();
+    assert.equal(await themeSwitch().getAttribute('aria-pressed'),'true');
+    await page.goto(base+'pricing.html');
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+    await page.reload();
+    assert.equal(await themeSwitch().getAttribute('aria-pressed'),'true');
+    await themeSwitch().click();
+    await page.goto(base);
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+    console.log('Theme: live device preference, manual switch, navigation and reload persistence verified');
     assert.equal(await page.locator('.launch').count(),1);
     const workspace = page.getByRole('tablist',{name:'Workspace views'});
     await workspace.getByRole('tab',{name:'Surface'}).click();
@@ -78,7 +94,7 @@ async function main() {
     assert.equal(await page.locator('#field-detail').getAttribute('href'),'#intel');
     await page.keyboard.press('Home');
     assert.equal(await page.getByRole('tabpanel',{name:'Scan'}).locator('h2').innerText(),'Exposure overview');
-    assert.equal(await page.locator('.story-card').count(),3);
+    assert.equal(await page.locator('.story-card').count(),5);
     for (const [id,expected] of [['scan','Priority findings'],['surface','Sample services'],['intel','Evidence categories']]) {
       const section = page.locator('#'+id);
       await section.locator('[data-view="1"]').click();

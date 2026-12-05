@@ -8,3 +8,6 @@ A static GitHub Pages site for Kryft's external vulnerability assessment service
 
 ## Browser checks
 With Playwright and its Chromium installed, run `node tests/browser-smoke.cjs`. Optionally set `CHROMIUM_PATH` to a custom Chromium executable and `KRYFT_SHOTS` to an existing output directory for screenshots. The test starts its own HTTP server. It checks all eight routes across four widths, then exercises the main interactive flows. DNS is tested with a deterministic response fixture, not by depending on the live resolver.
+
+## Appearance
+Kryft follows the browser's light/dark preference until a visitor uses the theme button. The chosen mode is stored locally and shared across the site's pages. A visitor who has not chosen a mode sees changes to the device preference immediately. Browser checks exercise both modes at four widths and verify the manual selection survives navigation and reload.
