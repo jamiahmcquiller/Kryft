@@ -69,6 +69,16 @@ async function main() {
     const ctx = await browser.newContext({viewport:{width:1348,height:930},reducedMotion:'reduce',acceptDownloads:true});
     const page = await ctx.newPage();
     await page.goto(base);
+    assert.equal(await page.locator('.launch').count(),1);
+    const workspace = page.getByRole('tablist',{name:'Workspace views'});
+    await workspace.getByRole('tab',{name:'Surface'}).click();
+    assert.equal(await page.getByRole('tabpanel',{name:'Surface'}).locator('h2').innerText(),'Public footprint');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.getByRole('tabpanel',{name:'Intel'}).locator('h2').innerText(),'Remediation priorities');
+    assert.equal(await page.locator('#field-detail').getAttribute('href'),'#intel');
+    await page.keyboard.press('Home');
+    assert.equal(await page.getByRole('tabpanel',{name:'Scan'}).locator('h2').innerText(),'Exposure overview');
+    assert.equal(await page.locator('.story-card').count(),3);
     for (const [id,expected] of [['scan','Priority findings'],['surface','Sample services'],['intel','Evidence categories']]) {
       const section = page.locator('#'+id);
       await section.locator('[data-view="1"]').click();
