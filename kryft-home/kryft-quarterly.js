@@ -5,13 +5,22 @@
   const motion = section.querySelector('[data-orb-motion]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = false;
+  let visible = !("IntersectionObserver" in window);
   function syncMotion() {
     motion.hidden = reducedMotion.matches;
-    orb.classList.toggle('kq-paused', paused);
+    orb.classList.toggle('kq-paused', paused || !visible || document.hidden);
     motion.textContent = paused ? 'Resume orb' : 'Pause orb';
   }
   motion.addEventListener('click', () => { paused = !paused; syncMotion(); });
   reducedMotion.addEventListener?.('change', syncMotion);
+  document.addEventListener('visibilitychange', syncMotion);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncMotion();
+    });
+    observer.observe(orb);
+  }
   syncMotion();
   const notes = [
     ['Baseline recorded', 'The first scan gives you a starting point. There’s no previous quarter to compare it with yet.'],

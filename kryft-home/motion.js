@@ -1,1 +1,70 @@
-(()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)');const cards=[...document.querySelectorAll('[data-preview-product]')];const visible=new Set();const observer=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('motion-active',e.isIntersecting);if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target)}),{threshold:.15});cards.forEach(c=>observer.observe(c));const chat=cards.find(c=>c.dataset.previewProduct==='chat');chat?.querySelectorAll('span[class*="rounded-t-xl"]').forEach((b,i)=>{b.classList.add('motion-bar');b.style.setProperty('--delay',`${i*110}ms`)});const bots=cards.find(c=>c.dataset.previewProduct==='bots');bots?.querySelectorAll('svg:has(.grok-bot-mark__eye)').forEach((b,i)=>{b.classList.add('motion-bot');b.style.setProperty('--delay',`${i*350}ms`)});const code=cards.find(c=>c.dataset.previewProduct==='code');code?.querySelectorAll('span[class*="whitespace-pre"]').forEach((b,i)=>{b.classList.add('motion-code');b.style.setProperty('--delay',`${i*200}ms`)});const api=cards.find(c=>c.dataset.previewProduct==='api');const rows=[...api?.querySelectorAll('span[class*="first:border-t-0"]')||[]];rows.forEach((r,i)=>{r.classList.add('motion-row');r.style.setProperty('--delay',`${i*260}ms`)});const calls=cards.find(c=>c.dataset.previewProduct==='calls');const canvas=calls?.querySelector('canvas');const ctx=canvas?.getContext('2d');if(ctx){canvas.width=canvas.height=520;function paint(t){let x=260,y=260;ctx.clearRect(0,0,520,520);let g=ctx.createRadialGradient(170+Math.sin(t)*65,140+Math.cos(t*.8)*45,8,x,y,260);g.addColorStop(0,'#e5d5bb');g.addColorStop(.3,'#a89cbb');g.addColorStop(.65,'#555c78');g.addColorStop(1,'#171a24');ctx.fillStyle=g;ctx.fillRect(0,0,520,520);for(let i=0;i<6;i++){ctx.beginPath();for(let j=0;j<=520;j+=4){let yy=245+i*12+Math.sin(j*.019+t+i*.6)*35*Math.sin(j/520*Math.PI);j?ctx.lineTo(j,yy):ctx.moveTo(j,yy)}ctx.strokeStyle=`rgba(230,220,255,${.12+i*.025})`;ctx.lineWidth=2;ctx.stroke()}}paint(0);function frame(t){if(!reduced.matches&&visible.has(calls)&&!document.hidden)paint(t/900);requestAnimationFrame(frame)}requestAnimationFrame(frame)}let tick=42;setInterval(()=>{if(reduced.matches||document.hidden)return;if(visible.has(calls)){const label=calls.querySelector('.truncate');if(label&&label.textContent.includes('Live call')){tick++;label.textContent=`Live call · ${Math.floor(tick/60)}:${String(tick%60).padStart(2,'0')}`}}if(visible.has(api)){rows.forEach((r,i)=>{const stamp=r.querySelector('.tabular-nums');if(stamp)stamp.textContent=new Date(Date.now()-i*2200).toLocaleTimeString('en-GB')})}},2000);})();
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const cards = [...document.querySelectorAll('[data-preview-product]')];
+  const byKind = kind => cards.find(card => card.dataset.previewProduct === kind);
+  const calls = byKind('calls');
+  const canvas = calls?.querySelector('canvas');
+  const ctx = canvas?.getContext('2d');
+  let visible = false;
+  let frameId = 0;
+  let previous = -Infinity;
+
+  function decorate(kind, selector, className, step) {
+    byKind(kind)?.querySelectorAll(selector).forEach((item, i) => {
+      item.classList.add(className);
+      item.style.setProperty('--delay', `${i * step}ms`);
+    });
+  }
+  decorate('chat', 'span[class*="rounded-t-xl"]', 'motion-bar', 110);
+  decorate('bots', 'svg:has(.grok-bot-mark__eye)', 'motion-bot', 350);
+  decorate('code', 'span[class*="whitespace-pre"]', 'motion-code', 200);
+  decorate('api', 'span[class*="first:border-t-0"]', 'motion-row', 260);
+
+  function paint(time) {
+    const gradient = ctx.createRadialGradient(170 + Math.sin(time) * 65, 140 + Math.cos(time * .8) * 45, 8, 260, 260, 260);
+    gradient.addColorStop(0, '#e5d5bb');
+    gradient.addColorStop(.3, '#a89cbb');
+    gradient.addColorStop(.65, '#555c78');
+    gradient.addColorStop(1, '#171a24');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 520, 520);
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      for (let x = 0; x <= 520; x += 4) {
+        const y = 245 + i * 12 + Math.sin(x * .019 + time + i * .6) * 35 * Math.sin(x / 520 * Math.PI);
+        if (x) ctx.lineTo(x,y);
+        else ctx.moveTo(x,y);
+      }
+      ctx.strokeStyle = `rgba(230,220,255,${.12 + i * .025})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+
+  const animate = () => ctx && visible && !reduced.matches && !document.hidden;
+  function frame(now) {
+    frameId = 0;
+    if (!animate()) return;
+    if (now - previous >= 32) { paint(now / 900); previous = now; }
+    frameId = requestAnimationFrame(frame);
+  }
+  function sync() {
+    if (animate() && !frameId) frameId = requestAnimationFrame(frame);
+    else if (!animate() && frameId) { cancelAnimationFrame(frameId); frameId = 0; }
+  }
+  if (ctx) {
+    canvas.width = canvas.height = 520;
+    paint(0);
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.classList.toggle('motion-active', entry.isIntersecting);
+        if (entry.target === calls) { visible = entry.isIntersecting; sync(); }
+      }
+    }, { threshold: .15 });
+    cards.forEach(card => observer.observe(card));
+  }
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener?.('change', sync);
+})();

@@ -1,0 +1,94 @@
+:root {
+  --kn-bg:#f7f7f6; --kn-fg:#101010; --kn-line:#d9d9d7; --kn-hover:#ebebe9;
+  --kl-base:#f7f7f6; --kl-surface:#efefed; --kl-raised:#e8e8e6; --kl-ink:#141414;
+  --kl-muted:#53565a; --kl-border:#d6d6d4; --kl-accent:#12569a; --kl-button:#141414; --kl-button-text:#fff;
+}
+:root.dark {
+  --kn-bg:#151311; --kn-fg:#f5f5f5; --kn-line:#383634; --kn-hover:#282624;
+  --kl-base:#151311; --kl-surface:#201f1e; --kl-raised:#282624; --kl-ink:#f1f1ef;
+  --kl-muted:#aaa; --kl-border:#393735; --kl-accent:#73b6ff; --kl-button:#f4f4f4; --kl-button-text:#141414;
+}
+[data-kryft-topnav] .kn-cta {
+  background:transparent!important;color:var(--kn-fg)!important;
+  border:1px solid var(--kn-line)!important;box-shadow:none!important;
+}
+[data-kryft-topnav] .kn-cta:hover {background:var(--kn-hover)!important}
+[data-kryft-topnav] .kn-cta > span[aria-hidden=true] { display:none }
+[data-kryft-menu-button] {
+  position:relative!important; width:44px!important;height:44px!important;min-width:44px;
+  padding:0!important;margin:0!important;border:0!important;background:transparent!important;
+  color:var(--kn-fg)!important;box-shadow:none!important;flex:none;
+}
+[data-kryft-menu-button] > span {
+  display:block;position:absolute;left:12px;top:calc(50% - 1px);
+  width:20px;height:2px;border-radius:2px;background:currentColor; pointer-events:none;
+  transition:transform .16s ease;
+}
+[data-kryft-menu-button] > span:first-child { transform:translateY(-3.5px) }
+[data-kryft-menu-button] > span:last-child { transform:translateY(3.5px) }
+[data-kryft-menu-button][aria-expanded=true] > span:first-child { transform:rotate(45deg) }
+[data-kryft-menu-button][aria-expanded=true] > span:last-child { transform:rotate(-45deg) }
+.kn-menu[hidden] { display:none!important }
+.kn-menu:not([hidden]) {
+  display:grid!important;gap:2px;position:absolute!important;z-index:100;
+  inset:100% max(12px,env(safe-area-inset-right)) auto max(12px,env(safe-area-inset-left));
+  max-height:calc(100dvh - 72px);overflow:auto;overscroll-behavior:contain;
+  align-items:stretch;justify-content:normal;padding:10px!important;
+  background:var(--kn-bg)!important;border:1px solid var(--kn-line);border-radius:17px;
+  box-shadow:0 14px 30px #0002;color:var(--kn-fg);text-align:left;
+}
+.kn-menu a {
+  display:flex;min-height:44px;align-items:center;padding:7px 13px;
+  border-radius:9px;color:inherit;font-size:15px;font-weight:500;text-decoration:none;
+}
+.kn-menu a:where(:hover,:focus-visible,[aria-current=page]) { background:var(--kn-hover) }
+[data-kryft-menu-button]:focus-visible,.kn-menu a:focus-visible { outline:2px solid currentColor;outline-offset:-3px }
+@media(max-width:1023px) {
+  [data-kryft-menu-button] { display:inline-block!important }
+  [data-kryft-topnav].grok-home {
+    background:var(--kn-bg)!important;border-bottom-color:transparent!important;backdrop-filter:none!important
+  }
+  [data-kryft-topnav].grok-home > div:first-child { height:58px; padding-inline:16px }
+  [data-kryft-topnav].grok-home > div:first-child > a:first-child { padding:0 6px }
+  [data-kryft-topnav].grok-home .kn-cta { min-height:38px }
+  [data-kryft-topnav].kn-legacy > .links { display:none!important }
+  [data-kryft-topnav].kn-legacy { padding-block:7px;gap:8px }
+  [data-kryft-topnav].kn-legacy .kn-cta { white-space:nowrap }
+}
+@media(min-width:1024px) {
+  [data-kryft-menu-button],.kn-menu { display:none!important }
+}
+@media(max-width:639px) {
+  .kryft-front-hero { padding-top:116px }
+  .kryft-front-hero .kryft-hero-title {font-size:min(31px,7.2cqi);line-height:1.05;letter-spacing:-.035em;font-weight:550}
+  .kryft-front-hero .kryft-hero-title-wrap { margin-top:2px }
+  .kryft-front-hero .kryft-hero-title-wrap + div p {font-size:17px;line-height:1.57}
+  .kryft-front-hero > div > .grid { row-gap:26px }
+  .kryft-front-hero > div > .grid > div:last-child { column-gap:8px }
+  .kryft-front-hero > div > .grid > div:last-child a { min-height:38px;padding-inline:14px }
+  .kryft-products-band { margin-top:85px!important }
+  #product-grid-preview .release-art-caption { text-align:right; margin:-4px 1px 8px; font-size:11px }
+  #product-grid-preview ul[aria-label="Kryft services"] > li { min-width:0 }
+  #product-grid-preview [data-preview-product] > span:first-child { padding-right:0!important }
+  #product-grid-preview [data-preview-product] > span:first-child > span:first-child { padding-right:5.1rem }
+  #product-grid-preview [data-preview-product] > span:first-child > span:nth-child(2) { max-width:35ch!important }
+  #product-grid-preview [data-preview-product] > span:nth-child(2) {right:23px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto!important }
+  [data-kryft-menu-button] > span { transition:none }
+}
+.kn-legacy-page :is(.btn,button):not([data-kryft-menu-button]) {
+  background:var(--kl-button);color:var(--kl-button-text);border-color:var(--kl-border);
+}
+.kn-legacy-page :is(.btn,button).outline { background:transparent;color:var(--kl-ink) }
+.kn-legacy-page [data-kryft-topnav] { background:var(--kl-base) }
+.kn-legacy-page :is(input,select,textarea) { color:var(--kl-ink) }
+header[data-kryft-topnav].grok-home a.kn-cta.group.relative {
+  background:transparent!important;color:var(--kn-fg)!important;
+}
+header[data-kryft-topnav].grok-home a.kn-cta.group.relative:hover {
+  background:var(--kn-hover)!important;
+}
+html:not(.dark) body > .grok-com > .grok-home { background:var(--kn-bg)!important }
+[data-kryft-topnav] [data-kryft-menu-button]:focus-visible { border-radius:9px }
