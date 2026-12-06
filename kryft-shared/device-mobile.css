@@ -92,3 +92,4 @@ header[data-kryft-topnav].grok-home a.kn-cta.group.relative:hover {
 }
 html:not(.dark) body > .grok-com > .grok-home { background:var(--kn-bg)!important }
 [data-kryft-topnav] [data-kryft-menu-button]:focus-visible { border-radius:9px }
+[data-kryft-topnav].kn-legacy .kn-menu:not([hidden]) > a { display:flex!important }
