@@ -12,7 +12,7 @@
       ['Re-scan', 'Check that your fixes held.', 'index.html#build'],
       ['Quarterly monitoring', 'Check for new exposure each quarter.', 'index.html#voice'],
       ['Sample gallery', 'See a scan, report, and re-scan.', 'index.html#image-video'],
-      ['Book a scan', 'Choose a package and authorize your scope.', 'index.html#work'],
+      ['Book a scan', 'Choose a package and authorize your scope.', 'pricing.html#assess'],
     ]],
     ['Business', true, [
       ['Overview', 'External scanning for small businesses.', 'business.html'],

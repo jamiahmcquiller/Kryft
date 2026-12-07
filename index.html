@@ -353,7 +353,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 </a>
 </li>
 <li class="sm:col-span-2">
-<a class="relative flex h-[460px] flex-col overflow-hidden rounded-[28px] p-6 pb-0 outline-hidden sm:p-7 sm:pb-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary border border-dashed border-primary/25 bg-transparent group after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:bg-primary/[0.035] after:opacity-0 after:transition-opacity after:duration-300 after:ease-out hover:after:opacity-100" data-preview-product="api" href="index.html#work">
+<a class="relative flex h-[460px] flex-col overflow-hidden rounded-[28px] p-6 pb-0 outline-hidden sm:p-7 sm:pb-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary border border-dashed border-primary/25 bg-transparent group after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:bg-primary/[0.035] after:opacity-0 after:transition-opacity after:duration-300 after:ease-out hover:after:opacity-100" data-preview-product="api" href="#plans">
 <span class="relative z-[1] block pr-24">
 <span class="text-primary block text-[24px] leading-[1.15] font-medium tracking-[-0.005em]">Your scan</span>
 <span class="text-primary/75 mt-2.5 block max-w-[30ch] text-[14.5px] leading-[1.5] text-pretty">Pick a package, pay, and sign the authorization form.</span>
@@ -1104,6 +1104,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 <dialog class="kg-dialog" aria-labelledby="kg-expanded-title"><div class="kg-dialog-header"><h3 id="kg-expanded-title">Sample scan</h3><form method="dialog"><button type="submit" autofocus>Close</button></form></div><img alt=""></dialog>
 </section>
 <!-- Customer section intentionally omitted. -->
+<span class="release-anchor" id="work"></span><span class="release-anchor" id="workflows"></span>
 <section aria-labelledby="plans-title" class="mx-auto w-full max-w-[1200px] px-6 sm:px-8 mt-24 sm:mt-32" id="plans" data-kryft-original-pricing>
 <div aria-hidden="true" class="relative h-px w-full bg-border mb-6">
 <span class="bg-primary absolute left-0 top-0 h-px w-2"></span>
@@ -1423,43 +1424,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 </div>
 </div>
 </section>
-<span class="release-anchor" id="workflows"></span><section id="work" data-kryft-booking aria-labelledby="work-title" class="mx-auto w-full max-w-[1200px] px-6 sm:px-8 mt-24 sm:mt-32">
-<div aria-hidden="true" class="relative h-px w-full bg-border mb-6"><span class="bg-primary absolute left-0 top-0 h-px w-2"></span></div>
-<div class="kb-header">
-<div><p class="kb-kicker">Book your scan</p><h2 id="work-title">From booking to scan, in three steps.</h2>
-<p class="kb-intro">Choose a package, pay securely, and sign off on exactly what Kryft can scan.</p></div>
-<a href="#plans">View scan packages</a>
-</div>
-<div class="kb-tabs" role="tablist" aria-label="Booking preview steps"><button type="button" role="tab" aria-selected="true" aria-controls="kb-package" id="kb-tab-package" tabindex="0">Package</button>
-<button type="button" role="tab" aria-selected="false" aria-controls="kb-payment" id="kb-tab-payment" tabindex="-1">Payment</button>
-<button type="button" role="tab" aria-selected="false" aria-controls="kb-authorization" id="kb-tab-authorization" tabindex="-1">Authorization</button></div>
-<div class="kb-frame">
-<aside class="kb-rail" aria-label="Booking preview information"><strong>Kryft</strong><p class="kb-kicker">Booking preview</p><p>No payment, signature, or scan is submitted in this demo.</p></aside>
-<div class="kb-stage">
-<div id="kb-package" role="tabpanel" aria-labelledby="kb-tab-package" tabindex="0">
-<h3>Choose a package</h3>
-<fieldset><legend class="sr-only">Sample scan packages</legend><label class="kb-option"><input type="radio" name="preview-package" value="Basic" data-price="299" checked><span><strong>Basic</strong><small>External scan and plain-language report.</small></span><span class="kb-price">$299</span></label>
-<label class="kb-option"><input type="radio" name="preview-package" value="Standard" data-price="399"><span><strong>Standard</strong><small>Basic, plus a 30-minute debrief.</small></span><span class="kb-price">$399</span></label>
-<label class="kb-option"><input type="radio" name="preview-package" value="Premium" data-price="499"><span><strong>Premium</strong><small>Standard, plus one re-scan within 30 days.</small></span><span class="kb-price">$499</span></label></fieldset>
-<button class="kb-next" type="button" data-kb-next="1">Preview payment</button>
-</div>
-<div id="kb-payment" role="tabpanel" aria-labelledby="kb-tab-payment" tabindex="0" hidden>
-<h3>Review your payment</h3><p class="kb-dim">Sample checkout. No payment details are requested.</p>
-<div class="kb-detail"><span data-kb-plan>Basic external scan</span><strong data-kb-total>$299</strong></div>
-<p class="kb-dim">A real booking uses checkout. This preview never charges you.</p>
-<button class="kb-next" type="button" data-kb-next="2">Preview authorization</button>
-</div>
-<div id="kb-authorization" role="tabpanel" aria-labelledby="kb-tab-authorization" tabindex="0" hidden>
-<h3>Approve the scan scope</h3><p class="kb-dim">Example only. These are not real systems or a signed authorization.</p>
-<dl class="kb-scope">
-<div><dt>Public IP addresses</dt><dd><code>192.0.2.24</code></dd></div>
-<div><dt>Public hostnames</dt><dd><code>portal.example.com</code></dd></div>
-<div><dt>Website</dt><dd><code>example.com</code></dd></div>
-<div><dt>Written authorization</dt><dd>Required before scanning</dd></div>
-</dl>
-<p class="kb-dim">Kryft scans only the targets listed in your signed authorization.</p>
-</div>
-</div></div></section>
+
 <section class="mx-auto w-full max-w-[1200px] px-6 sm:px-8 mt-24 sm:mt-32" aria-labelledby="home-ready">
   <div class="release-cta">
     <h2 id="home-ready">Ready to see what’s exposed?</h2>
@@ -1484,7 +1449,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 <div><h2 class="text-primary text-[14px] font-medium">Services</h2><ul class="mt-2.5 flex flex-col gap-1"><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="index.html#app">External scan</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="index.html#bot">Report</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="index.html#build">Re-scan</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="index.html#voice">Quarterly monitoring</a></li></ul></div>
 <div><h2 class="text-primary text-[14px] font-medium">Packages</h2><ul class="mt-2.5 flex flex-col gap-1"><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="pricing.html#assess">Basic</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="pricing.html#assess">Standard</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="pricing.html#assess">Premium</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="pricing.html#ongoing">Re-scan</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="pricing.html#ongoing">Quarterly monitoring</a></li></ul></div>
 <div><h2 class="text-primary text-[14px] font-medium">Samples</h2><ul class="mt-2.5 flex flex-col gap-1"><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="index.html#app">Sample scan</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="index.html?demo=report#app">Sample report</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="index.html?demo=rescan#app">Sample re-scan</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="index.html#image-video">Sample gallery</a></li></ul></div>
-<div><h2 class="text-primary text-[14px] font-medium">Booking</h2><ul class="mt-2.5 flex flex-col gap-1"><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="index.html#work">How it works</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="pricing.html#pricing">Compare prices</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="index.html?step=authorization#work">Written authorization</a></li></ul></div>
+<div><h2 class="text-primary text-[14px] font-medium">Booking</h2><ul class="mt-2.5 flex flex-col gap-1"><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="business.html#business-handoff">How it works</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="pricing.html#pricing">Compare prices</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="pricing.html#written-authorization">Written authorization</a></li></ul></div>
 <div><h2 class="text-primary text-[14px] font-medium">Kryft</h2><ul class="mt-2.5 flex flex-col gap-1"><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="index.html">Home</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="index.html#product-grid-preview">Scan scope</a></li><li><a class="text-secondary hover:text-primary block text-[13.5px] leading-6 transition-colors" href="contact-sales.html">Contact sales</a></li></ul></div>
 </nav>
 </div>
@@ -1498,5 +1463,5 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 </div>
 </div>
 </div>
-<script src="kryft-home/preview.js"></script><script src="kryft-home/motion.js"></script><script src="kryft-home/kryft-scan-demo.js?v=workspace1"></script><script src="kryft-home/kryft-quarterly.js?v=glass-preview1"></script><script src="kryft-home/kryft-gallery.js"></script><script src="kryft-home/kryft-booking.js"></script><script src="kryft-home/release.js"></script></body>
+<script src="kryft-home/preview.js"></script><script src="kryft-home/motion.js"></script><script src="kryft-home/kryft-scan-demo.js?v=workspace1"></script><script src="kryft-home/kryft-quarterly.js?v=glass-preview1"></script><script src="kryft-home/kryft-gallery.js"></script><script src="kryft-home/release.js"></script></body>
 </html>
