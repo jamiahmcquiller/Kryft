@@ -1,6 +1,6 @@
 [data-kryft-quarterly] .kq-player {
   --kq-selected:#e3e2e0; --kq-circle:#fff;
-  display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+  display:grid; grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);
   align-items:center; gap:clamp(24px,4.8vw,78px);
   padding:clamp(28px,3.6vw,46px) clamp(24px,3.4vw,44px);
   margin-top:clamp(32px,4vw,44px); background:var(--gc-card-surface);
@@ -11,7 +11,7 @@
 }
 [data-kryft-quarterly] .kq-stage {display:grid;place-items:center;min-width:0;padding-inline:clamp(0px,2.5vw,44px);}
 [data-kryft-quarterly] .kq-orb {
-  width:min(100%,440px);aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;
+  width:min(100%,420px);aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;
   background:#130f10; box-shadow:0 0 0 1px #8883;
 }
 [data-kryft-quarterly] .kq-orb-image {height:100%;filter:brightness(.66) saturate(.67);}
