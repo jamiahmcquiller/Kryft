@@ -51,3 +51,32 @@
   else window.addEventListener('resize',sync);
   sync();
 })();
+
+(() => {
+  const art = document.querySelector('[data-kryft-mascots]');
+  const card = art?.closest('.business-feature');
+  if (!art || !card) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+  function stop() {
+    clearTimeout(timer);
+    art.removeAttribute('data-mascot-active');
+  }
+  function play() {
+    if (reduced.matches || document.hidden || art.hasAttribute('data-mascot-active')) return;
+    art.setAttribute('data-mascot-active','');
+    timer = setTimeout(stop, 4800);
+  }
+  card.addEventListener('pointerenter', play);
+  card.addEventListener('focusin', play);
+  reduced.addEventListener?.('change', () => { if (reduced.matches) stop(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .35) return;
+      observer.disconnect();
+      play();
+    }, {threshold:.35});
+    observer.observe(art);
+  }
+})();
