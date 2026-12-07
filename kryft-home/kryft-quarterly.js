@@ -15,10 +15,10 @@
     'The public-facing service is still visible. It carries forward so it doesn’t get lost between scans.',
   ];
   const treatments = [
-    {main:[244,184,89], accent:[175,173,255], shade:[53,31,16], tint:-29, rim:5.5},
-    {main:[255,125,191], accent:[93,226,239], shade:[55,22,50], tint:12, rim:3.55},
-    {main:[108,167,255], accent:[178,236,106], shade:[18,33,66], tint:91, rim:5.15},
-    {main:[62,225,177], accent:[255,129,151], shade:[17,54,43], tint:144, rim:.19},
+    {main:[247,170,65], accent:[135,159,242], shade:[53,31,16], tint:-29, rim:.75},
+    {main:[255,125,191], accent:[93,226,239], shade:[55,22,50], tint:12, rim:2.52},
+    {main:[118,152,248], accent:[170,224,71], shade:[18,33,66], tint:91, rim:.80},
+    {main:[62,225,177], accent:[255,129,151], shade:[17,54,43], tint:144, rim:-.49},
   ];
   const title = i => buttons[i].querySelector('.kq-quarter-note').textContent;
   const meta = section.querySelector('[data-kq-meta]');
@@ -49,43 +49,85 @@
       void main(){ p=a; gl_Position=vec4(a,0.,1.); }
     `;
     const frag=`
-      precision mediump float;
+      precision highp float;
       varying vec2 p;
       uniform float time, phase, angle;
       uniform vec3 base, prism;
       mat2 turn(float t){ return mat2(cos(t),sin(t),-sin(t),cos(t)); }
-      float soft(float x,float radius){ return exp(-x*x/radius); }
-      vec3 film(float x){ return .52+.48*cos(x*6.283+vec3(.4,2.35,4.44)); }
+      vec3 film(float x){ return .53+.47*cos(x*6.283+vec3(.18,2.13,4.20)); }
+      float bell(float x,float spread){ return exp(-x*x/spread); }
+      float lobe(vec3 v,vec3 dir,float focus){ return exp((dot(v,normalize(dir))-1.)*focus); }
+      float hash(vec2 v){
+        vec3 s=fract(vec3(v.xyx)*.1031);
+        s+=dot(s,s.yzx+33.33);
+        return fract((s.x+s.y)*s.z);
+      }
+      float noise(vec2 v){
+        vec2 i=floor(v), f=fract(v);
+        f=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
+      }
       void main(){
-        float dist=length(p);
-        if(dist>=1.) discard;
-        float depth=sqrt(max(.0,1.-dot(p,p)));
-        vec2 q=turn(-angle-.22*sin(.63*time+phase))*p;
-        float wave=.6*sin(q.y*5.8+q.x*2.3-time*.74)
-          +.36*sin(q.x*7.4+q.y*1.8+time*.85)
-          +.18*sin((q.y-q.x)*12.+time*1.15);
-        float fine=sin(q.x*14.+q.y*12.-time*1.45)*.015;
-        vec3 n=normalize(vec3(q.x+.12*wave, q.y+.14*sin(q.x*4.5+q.y*2.+time*.55), depth+.025*wave));
-        vec3 ray=reflect(vec3(0.,0.,-1.),n);
-        float fres=pow(1.-depth,2.5);
-        float white=soft(ray.x-.55,.088)*soft(ray.y+.42,.20)*smoothstep(-.82,.38,ray.z);
-        float spill=soft(ray.x-.37,.33)*soft(ray.y+.28,.49)*smoothstep(-.98,.52,ray.z);
-        float blue=soft(ray.x+.77,.10)*soft(ray.y-.38,.29);
-        float cloud=soft(q.y+q.x*.63-.11-.37*wave,.14)*soft(q.x+.03,.58);
-        float ghost=soft(q.y-q.x*.47+.28+.28*wave,.043)*soft(q.x-.32,.53);
-        float band=q.x+.26*q.y*q.y+.13*wave+fine;
-        float iris=soft(band-.62,.017)*soft(q.y+.08,.41)*smoothstep(-.35,.72,q.x);
-        float rim=soft(dist-.92,.016);
-        float arc=soft(q.y+.14,.25)*smoothstep(.09,.95,q.x);
-        vec3 col=vec3(.016,.015,.019)+base*.041;
-        col+=base*(cloud*.20+spill*.36+rim*arc*.13);
-        col+=prism*(ghost*.28+blue*.22+fres*.10);
-        col+=film(band*7.1+q.y*.17+.067*time)*iris*(.13+.65*fres+.29*cloud);
-        col+=mix(base,vec3(.97,.98,1.),.64)*white*.85;
-        col+=vec3(.77,.83,.87)*smoothstep(.8,1.,dist)*(.15+.41*arc);
-        col*=.81+.19*soft(q.y+.2,.54);
-        col=1.-exp(-col*1.25);
-        gl_FragColor=vec4(col,1.-smoothstep(.995,1.,dist));
+        float d=length(p);
+        if(d>=1.) discard;
+        float z=sqrt(max(0.,1.-d*d));
+        float t=time+.3*phase;
+        float breath=.52+.28*sin(t*1.22)+.20*sin(t*2.63+.78);
+        vec2 q=turn(-angle-.36*sin(t*.56))*p;
+        // Organic thickness makes the front and back surfaces distort differently.
+        float fluid=(noise(q*3.8+vec2(t*.21,t*.15))-.5)*.23;
+        float fold=(.065+.064*breath)*sin(5.1*q.y+3.1*q.x-t*1.63)
+          +.048*sin(9.3*q.x-6.*q.y+t*.96);
+        vec3 front=normalize(vec3(q.x+fluid+fold,q.y+.09*sin(4.5*q.x+2.7*q.y-t*.84),z+.04*fluid));
+        vec3 eye=vec3(0.,0.,-1.);
+        vec3 mirrored=reflect(eye,front);
+        vec3 inside=refract(eye,front,1./1.49);
+        vec3 farFace=normalize(vec3(q,z)+inside*max(.1,-2.*dot(vec3(q,z),inside)));
+        vec3 transmitted=refract(inside,-farFace,1.49);
+        vec3 reflectedInside=reflect(inside,-farFace);
+        float f=.045+.955*pow(1.-z,4.4);
+        float edge=bell(d-.952,.007);
+        vec3 nearField=vec3(.013,.011,.011)+base*.018;
+        float chamber=lobe(reflectedInside,vec3(-.63,.52,-.8),5.4);
+        float deepSky=lobe(transmitted,vec3(-.71,-.39,-.9),14.);
+        float blueVault=lobe(mirrored,vec3(-.64,.14,-.75),7.0);
+        nearField+=base*(chamber*.13+deepSky*.13)+prism*(blueVault*.17+f*.028);
+        // One compact bright source and two long, dimmer edge reflections.
+        vec3 softLight=vec3(.85,-.16,.19);
+        float core=lobe(mirrored,softLight,43.);
+        float shell=lobe(mirrored,softLight,10.0);
+        float infill=lobe(mirrored,vec3(.35,.48,-.68),10.0);
+        float lower=lobe(mirrored,vec3(-.54,-.46,-.64),18.);
+        nearField+=base*(shell*.59+infill*.17);
+        nearField+=mix(base,vec3(1.,.99,.93),.74)*core*3.35;
+        nearField+=prism*(lower*.30+blueVault*.085);
+        // Interference follows a pinched, bent reflection, not the outline of the orb.
+        float warp=q.y+.36*q.x*q.x+.72*fluid+fold*.6;
+        float position=q.x+.24*warp+.16*sin(warp*4.-t*.9);
+        float thin=bell(position-.77,.003+abs(fluid)*.009)*bell(warp-.19,.16);
+        float slide=.36*sin(t*.98)+.14*sin(t*1.73);
+        float sweep=q.y+.48*q.x*q.x-slide+fold*.68;
+        float pearlescent=bell(sweep,.019+.013*breath)*bell(q.x-.02,.49);
+        float veil=bell(sweep-.064,.075)*bell(q.x+.31,.38);
+        nearField+=base*(pearlescent*(.15+.46*breath)+veil*.115);
+        nearField+=mix(base,prism,.72)*bell(sweep+.13,.047)*bell(q.x-.30,.42)*.27;
+        float refraction=bell(sweep-.017,.007)*bell(q.x+.39,.082);
+        nearField+=mix(base,vec3(.91,.77,.73),.55)*refraction*.31;
+        vec2 spark=vec2(.33*cos(.91*t+1.92),.24*sin(.82*t-1.6));
+        vec2 trail=turn(1.05+.63*sin(.6*t))*(p-spark);
+        float point=exp(-dot(trail,trail)*12500.);
+        float bloom=exp(-dot(trail,trail)*2700.);
+        float tail=exp(-trail.y*trail.y*5400.-(trail.x+.041)*(trail.x+.041)*560.)*smoothstep(-.007,.005,-trail.x);
+        nearField+=mix(base,vec3(1.,.99,.96),.9)*(point*3.1+bloom*.29+tail*.42);
+        float glassEdge=lobe(mirrored,vec3(.9,.26,-.61),8.);
+        nearField+=film(position*12.+warp*1.4+t*.22)*thin*(.08+.34*shell+f*.63);
+        nearField+=mix(prism,vec3(.77,.82,.88),.31)*glassEdge*(.11+.26*f);
+        nearField+=vec3(.48,.44,.40)*edge*f*(.13+.31*(.5+.5*q.y));
+        nearField+=prism*edge*(.019+.18*lobe(mirrored,vec3(.2,.91,-.24),8.));
+        float grain=hash(gl_FragCoord.xy)-.5;
+        nearField=max(vec3(.002),nearField+grain*.014);
+        vec3 outColor=1.-exp(-nearField);
+        gl_FragColor=vec4(outColor,1.-smoothstep(.995,1.,d));
       }
     `;
     function compile(kind,src){
@@ -134,7 +176,7 @@
     if (!ctx) return;
     const r=canvas.width/2;
     const {main:palette,accent,shade:tint,rim}=treatments[selected];
-    const angle=.65+clock*.46, cs=Math.cos(angle), sn=Math.sin(angle);
+    const angle=.65+clock*.11+Math.sin(clock*.61)*.08, cs=Math.cos(angle), sn=Math.sin(angle);
     ctx.clearRect(0,0,2*r,2*r);
     const hasOptics=optics?.(clock,treatments[selected],hue);
     ctx.globalCompositeOperation='source-over';
@@ -214,10 +256,10 @@
       if(depth<.015) continue;
       const px=sx*cs-sz*sn, py=sy;
       const glint=.62+.38*Math.sin(phase*17+clock*(.9+phase));
-      const alpha=glint*(.17+.85*depth);
+      const alpha=glint*(.28+.89*depth);
       const rad=size*(.54+.58*depth);
       const xx=(1+.975*px)*r, yy=(1+.975*py)*r;
-      if (rad>1.37) {
+      if (rad>1.31) {
         const halo=ctx.createRadialGradient(xx,yy,0,xx,yy,rad*2.7);
         halo.addColorStop(0,mix([235,248,255],alpha*.58));
         halo.addColorStop(1,'#faffff00');
@@ -235,7 +277,7 @@
           ctx.fill();
         });
       }
-      ctx.fillStyle=mix(kind>.87?palette:[235,248,255],alpha);
+      ctx.fillStyle=mix(kind>.92?palette:[249,247,241],alpha);
       ctx.beginPath();ctx.ellipse(xx,yy,rad,rad*(.66+depth*.34),0,0,Math.PI*2);ctx.fill();
     }
   }
