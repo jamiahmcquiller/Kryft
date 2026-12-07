@@ -54,29 +54,28 @@
 
 (() => {
   const art = document.querySelector('[data-kryft-mascots]');
-  const card = art?.closest('.business-feature');
-  if (!art || !card) return;
+  const control = document.querySelector('[data-mascot-control]');
+  if (!art || !control) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let timer;
-  function stop() {
-    clearTimeout(timer);
-    art.removeAttribute('data-mascot-active');
+  let visible = !('IntersectionObserver' in window);
+  let paused = false;
+  function sync() {
+    const label = paused ? 'Resume character motion' : 'Pause character motion';
+    art.toggleAttribute('data-mascot-active', visible && !paused && !reduced.matches && !document.hidden);
+    control.hidden = reduced.matches;
+    control.toggleAttribute('data-paused', paused);
+    control.setAttribute('aria-label', label);
+    control.title = label;
   }
-  function play() {
-    if (reduced.matches || document.hidden || art.hasAttribute('data-mascot-active')) return;
-    art.setAttribute('data-mascot-active','');
-    timer = setTimeout(stop, 4800);
-  }
-  card.addEventListener('pointerenter', play);
-  card.addEventListener('focusin', play);
-  reduced.addEventListener?.('change', () => { if (reduced.matches) stop(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  control.addEventListener('click', () => { paused = !paused; sync(); });
+  reduced.addEventListener?.('change', sync);
+  document.addEventListener('visibilitychange', sync);
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < .35) return;
-      observer.disconnect();
-      play();
-    }, {threshold:.35});
+      visible = entry.intersectionRatio >= .18;
+      sync();
+    }, {threshold:.18});
     observer.observe(art);
   }
+  sync();
 })();
