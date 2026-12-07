@@ -6,7 +6,7 @@
   const wide = matchMedia('(min-width: 1024px)');
 
   const sections = [
-    ['Products', true, [
+    ['Products', [
       ['Scan', 'Find external vulnerabilities.', 'index.html#app'],
       ['Report', 'Get a plain-language fix-first list.', 'index.html#bot'],
       ['Re-scan', 'Check that your fixes held.', 'index.html#build'],
@@ -14,13 +14,17 @@
       ['Sample gallery', 'See a scan, report, and re-scan.', 'index.html#image-video'],
       ['Book a scan', 'Choose a package and authorize your scope.', 'pricing.html#assess'],
     ]],
-    ['Business', true, [
+    ['Business', [
       ['Overview', 'External scanning for small businesses.', 'business.html'],
       ['Scan coverage', 'See what Kryft checks from the outside.', 'business.html#coverage'],
       ['Scope', 'Know what is included before you book.', 'business.html#security'],
       ['Sample work', 'See what comes back after a scan.', 'business.html#sample-work'],
     ]],
-    ['Resources', false, [
+    ['Developer', [
+      ['Integration inquiries', 'Talk to Kryft about your workflow.', 'contact-sales.html'],
+      ['Documentation and support', 'Browse scan and reporting guides.', 'resources.html#help-topics'],
+    ]],
+    ['Resources', [
       ['Help Center', 'Find answers about assessments and reports.', 'resources.html'],
       ['Browse topics', 'Explore common questions by topic.', 'resources.html#help-topics'],
     ]],
@@ -43,10 +47,9 @@
     return anchor;
   }
   const contents = document.createDocumentFragment();
-  for (const [title, initial, entries] of sections) {
+  for (const [title, entries] of sections) {
     const group = document.createElement('details');
     group.className = 'kn-group';
-    group.open = initial;
     const summary = document.createElement('summary');
     summary.textContent = title;
     const list = document.createElement('div');
@@ -57,11 +60,18 @@
   }
   for (const [label, href] of [['Pricing','pricing.html'],['Contact Sales','contact-sales.html']]) {
     const action = link(label,href);
-    action.className = 'kn-direct';
+    action.className = label === 'Contact Sales' ? 'kn-direct kn-sales-fallback' : 'kn-direct';
     contents.append(action);
   }
   menu.replaceChildren(contents);
   menu.classList.add('kn-fullscreen');
+  menu.querySelectorAll('.kn-group').forEach(group => {
+    group.addEventListener('toggle', () => {
+      if (group.open) menu.querySelectorAll('.kn-group[open]').forEach(other => {
+        if (other !== group) other.open = false;
+      });
+    });
+  });
 
   let background = [];
   function isolatePage(open) {
@@ -82,6 +92,10 @@
   function fit() {
     if (menu.hidden) return;
     menu.style.setProperty('--kn-menu-top', Math.ceil(header.getBoundingClientRect().bottom) + 'px');
+    const sales = header.querySelector('.kn-sales-fallback');
+    const saleLinks = [...header.querySelectorAll('a[href$="contact-sales.html"]')];
+    if (sales) sales.hidden = saleLinks.some(a => !menu.contains(a) &&
+      a.getClientRects().length > 0 && getComputedStyle(a).visibility !== 'hidden');
   }
   function set(open, restoreFocus = false) {
     if (open && !menu.hidden) return;
@@ -92,6 +106,7 @@
     button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     isolatePage(open);
     if (open) {
+      menu.querySelectorAll('.kn-group[open]').forEach(group => { group.open = false; });
       menu.scrollTop = 0;
       fit();
     }

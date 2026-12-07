@@ -101,22 +101,22 @@ html:not(.dark) body > .grok-com > .grok-home { background:var(--kn-bg)!importan
     border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
   }
   [data-kryft-topnav][data-kryft-menu-open] .kn-cta {
-    background:var(--kn-fg)!important;color:var(--kn-bg)!important;border-color:transparent!important
+    background:transparent!important;color:var(--kn-fg)!important;border-color:var(--kn-line)!important
   }
   header[data-kryft-topnav][data-kryft-menu-open].grok-home a.kn-cta.group.relative {
-    background:var(--kn-fg)!important;color:var(--kn-bg)!important;
+    background:transparent!important;color:var(--kn-fg)!important;
   }
   [data-kryft-topnav] .kn-menu.kn-fullscreen:not([hidden]) {
     position:fixed!important;inset:var(--kn-menu-top,58px) 0 0!important;
     display:block!important;gap:0;max-height:none;height:auto;
-    padding:0 max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))!important;
+    padding:6px max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))!important;
     overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
     border:0;border-radius:0;box-shadow:none;background:var(--kn-bg)!important;
     color:var(--kn-fg);text-align:left;
   }
-  .kn-group { border-bottom:1px solid var(--kn-line);padding:0 0 8px }
+  .kn-group { border-bottom:1px solid color-mix(in srgb,var(--kn-line) 70%,transparent);padding:0 }
   .kn-group summary,.kn-menu.kn-fullscreen .kn-direct {
-    min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:16px;
     margin:0;padding:0;font-size:17px;line-height:1.3;font-weight:500;
     list-style:none;cursor:pointer;color:var(--kn-fg);border-radius:0;
   }
@@ -135,5 +135,7 @@ html:not(.dark) body > .grok-com > .grok-home { background:var(--kn-bg)!importan
   }
   .kn-group-links a small {font-size:13px;line-height:1.35;color:var(--kn-fg);opacity:.67}
   .kn-group summary:focus-visible,.kn-menu.kn-fullscreen a:focus-visible {outline:2px solid currentColor;outline-offset:1px}
-  .kn-menu.kn-fullscreen .kn-direct {border-bottom:1px solid var(--kn-line);background:transparent}
+  .kn-menu.kn-fullscreen .kn-direct {border:0;background:transparent}
+  .kn-menu.kn-fullscreen .kn-direct[hidden] {display:none!important}
+  .kn-menu.kn-fullscreen .kn-sales-fallback:not([hidden]) {border-top:1px solid var(--kn-line)}
 }
