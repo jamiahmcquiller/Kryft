@@ -135,3 +135,62 @@
 @media(min-width:1024px) {
   .kpe-hero h1 {max-width:7.25em}
 }
+
+/* Recreate the reference’s two card compositions with original Kryft sample artwork. */
+#business-cards .kpv-notices {min-height:248px;padding:20px 0 18px}
+.kpv-scan-shapes {position:absolute;bottom:0;right:-27px;width:clamp(128px,39%,210px);height:auto}
+#business-cards .kpv-notices .kb-scan-notice {width:min(70%,355px);min-height:68px;padding:11px 12px;gap:10px}
+#business-cards .kpv-notices .kb-scan-checks {width:min(68%,343px);margin:13px 0 0 25px;padding:10px 12px}
+#business-cards .kpv-notices .kb-scan-checks>div {min-height:29px}
+#business-cards .kpv-report {margin-inline:0 -28px;min-height:248px;border-top-right-radius:0;border-right:0}
+.kpv-report .kb-report-toolbar {gap:11px;background:var(--kpe-surface);min-height:33px}
+.kpv-tool-glyphs {letter-spacing:.07em;color:var(--kpe-quiet);white-space:nowrap}
+.kpv-report-tab {padding:2px 8px;border-radius:4px;background:var(--kpe-raised);color:var(--fg);font-weight:570;white-space:nowrap}
+.kpv-report .kb-report-content {grid-template-columns:minmax(95px,.83fr) minmax(0,1.17fr);min-height:213px}
+.kpv-report .kb-report-side {background:color-mix(in srgb,var(--kpe-surface) 74%,var(--kpe-raised));gap:7px;padding:10px 5px}
+.kpv-report .kb-report-side small {margin-block:2px}
+.kpv-report .kb-report-side span {white-space:nowrap}
+.kpv-dot {width:6px;height:6px;border-radius:50%;display:inline-block;margin-inline-end:4px}
+.kpv-purple {background:#966df5}.kpv-green {background:#4aa88b}.kpv-blue {background:#2a8ee7}
+.kpv-report .kb-report-summary {background:color-mix(in srgb,var(--kpe-surface) 55%,var(--kpe-raised));padding-inline:14px}
+.kpv-report-request {font-size:11px;font-weight:550;background:var(--kpe-raised);border:1px solid var(--kpe-edge);border-radius:6px;padding:7px;margin-bottom:10px}
+.kpv-report .kb-report-summary p {background:var(--kpe-raised);margin-top:11px}
+.kpe-bars div:first-child i {height:62px;background:color-mix(in srgb,var(--kpe-quiet) 24%,transparent)}
+.kpe-bars div:nth-child(2) i {height:127px;background:#1686f7}
+.kpe-tls .kpe-lens {background:#151015;padding:0;overflow:hidden}
+.kpe-tls .kpe-lens img {width:100%;height:100%;object-fit:cover;filter:saturate(.76) brightness(.78)}
+.kpe-tls .kpe-bubble {margin:3px auto 0 0;max-width:220px}
+.kpe-tile .kpe-evidence {margin-inline:0 -22px;padding-inline:14px;border-radius:10px 0 0 0;border-right:0}
+.kpe-team-art-a > i {background:radial-gradient(ellipse at 64% 20%,#ccc,#979898 37%,#898989 72%);right:auto;left:-4px}
+.kpe-team-art-a > i::before,.kpe-team-art-a > i::after {content:"";width:12px;height:39px;border-radius:10px;position:absolute;background:#f9f8f4;transform:rotate(-32deg);top:35px;left:79px}
+.kpe-team-art-a > i::after {left:110px;top:26px}
+.kpv-team-desk {margin-inline:0 -22px;min-height:218px;display:flex;align-items:stretch;overflow:hidden}
+.kpv-team-desk svg {width:100%;min-height:218px;position:absolute;right:0;bottom:0}
+.kpv-team-note {z-index:1;position:relative;width:min(89%,205px);height:fit-content;margin:8px 0 0 0;padding:9px 11px;border:1px solid var(--kpe-edge);border-radius:11px;background:var(--kpe-raised);box-shadow:0 6px 17px #15191e2a;font-size:11px;line-height:1.43}
+.kpv-team-note strong,.kpv-team-note span,.kpv-team-note small {display:block}
+.kpv-team-note small,.kpv-team-note span {color:var(--kpe-quiet);font-size:10px}
+.kpe-team-art-c {justify-content:start;padding-top:11px}
+.kpe-team-art-c>span {align-self:flex-end;border-color:transparent;background:color-mix(in srgb,var(--kpe-quiet) 11%,var(--kpe-surface))}
+.kpe-team-art-c>strong {align-self:flex-start;display:flex;gap:7px;align-items:center;border:0;background:transparent;padding-left:0}
+.kpe-team-art-c>strong>b {display:grid;width:26px;height:26px;place-items:center;background:#1686f7;color:white;border-radius:50%}
+.kpe-team-art-c>small {align-self:center;color:var(--kpe-quiet);font-size:10px}
+@media(max-width:760px) {
+ #business-cards .kpv-report {margin-inline:0 -24px}
+ #business-cards .kpv-notices .kb-scan-notice {width:min(78%,355px)}
+ #business-cards .kpv-notices .kb-scan-checks {width:min(76%,343px);margin-inline-start:17px}
+}
+
+/* Lower Business: original glass-bokeh Scan banner and tighter supporting grids. */
+#kbd-banner-scan{background:linear-gradient(104deg,#077d9f 0%,#0c789e 31%,#0d517e 65%,#101c41 100%);min-height:clamp(306px,34vw,423px)}
+#kbd-banner-scan .kbd-banner-art{position:absolute;inset:0 0 0 36%;display:block;pointer-events:none;overflow:hidden}
+#kbd-banner-scan .kbd-blue-glass{display:block;width:100%;height:100%;max-height:none}
+#kbd-banner-scan .kbd-banner-content{max-width:40ch;box-sizing:content-box}
+.kbd-icon-grid .kbd-grid-row li{min-height:64px}
+.kbd-proof-grid article{min-height:156px}
+@media(max-width:680px){
+  #kbd-banner-scan{min-height:304px;align-items:start;background:linear-gradient(121deg,#086785 0%,#0a5076 54%,#102343 100%)}
+  #kbd-banner-scan .kbd-banner-content{padding-bottom:0}
+  #kbd-banner-scan .kbd-banner-art{position:relative;inset:auto;height:132px;margin-top:-3px;margin-inline-start:12%;opacity:.84}
+  .kbd-icon-grid .kbd-grid-row li{min-height:57px}
+}
+@media(max-width:420px){.kbd-proof-grid article{min-height:0}}
