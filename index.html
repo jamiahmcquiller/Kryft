@@ -51,7 +51,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 </style>
 <link rel="stylesheet" href="kryft-home/kryft-scan-demo.css">
 <link rel="stylesheet" href="kryft-home/kryft-gallery.css">
-<link rel="stylesheet" href="kryft-home/kryft-booking.css">
+<link rel="stylesheet" href="kryft-home/kryft-booking.css?v=plan-view1">
 <link rel="stylesheet" href="kryft-home/kryft-footer.css">
 <link rel="canonical" href="https://jamiahmcquiller.github.io/Kryft/"><link rel="stylesheet" href="kryft-home/release.css">
 <link rel="stylesheet" href="kryft-shared/device-mobile.css"><script src="kryft-shared/navigation.js" defer></script>
@@ -1103,43 +1103,6 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 <p class="kg-caption"><strong data-kg-name>Sample scan</strong><span>Sample visuals from a test scan. Select one to see it larger.</span></p>
 <dialog class="kg-dialog" aria-labelledby="kg-expanded-title"><div class="kg-dialog-header"><h3 id="kg-expanded-title">Sample scan</h3><form method="dialog"><button type="submit" autofocus>Close</button></form></div><img alt=""></dialog>
 </section>
-<span class="release-anchor" id="workflows"></span><section id="work" data-kryft-booking aria-labelledby="work-title" class="mx-auto w-full max-w-[1200px] px-6 sm:px-8 mt-24 sm:mt-32">
-<div aria-hidden="true" class="relative h-px w-full bg-border mb-6"><span class="bg-primary absolute left-0 top-0 h-px w-2"></span></div>
-<div class="kb-header">
-<div><p class="kb-kicker">Book your scan</p><h2 id="work-title">From booking to scan, in three steps.</h2>
-<p class="kb-intro">Choose a package, pay securely, and sign off on exactly what Kryft can scan.</p></div>
-<a href="#plans">View scan packages</a>
-</div>
-<div class="kb-tabs" role="tablist" aria-label="Booking preview steps"><button type="button" role="tab" aria-selected="true" aria-controls="kb-package" id="kb-tab-package" tabindex="0">Package</button>
-<button type="button" role="tab" aria-selected="false" aria-controls="kb-payment" id="kb-tab-payment" tabindex="-1">Payment</button>
-<button type="button" role="tab" aria-selected="false" aria-controls="kb-authorization" id="kb-tab-authorization" tabindex="-1">Authorization</button></div>
-<div class="kb-frame">
-<aside class="kb-rail" aria-label="Booking preview information"><strong>Kryft</strong><p class="kb-kicker">Booking preview</p><p>No payment, signature, or scan is submitted in this demo.</p></aside>
-<div class="kb-stage">
-<div id="kb-package" role="tabpanel" aria-labelledby="kb-tab-package" tabindex="0">
-<h3>Choose a package</h3>
-<fieldset><legend class="sr-only">Sample scan packages</legend><label class="kb-option"><input type="radio" name="preview-package" value="Basic" data-price="299" checked><span><strong>Basic</strong><small>External scan and plain-language report.</small></span><span class="kb-price">$299</span></label>
-<label class="kb-option"><input type="radio" name="preview-package" value="Standard" data-price="399"><span><strong>Standard</strong><small>Basic, plus a 30-minute debrief.</small></span><span class="kb-price">$399</span></label>
-<label class="kb-option"><input type="radio" name="preview-package" value="Premium" data-price="499"><span><strong>Premium</strong><small>Standard, plus one re-scan within 30 days.</small></span><span class="kb-price">$499</span></label></fieldset>
-<button class="kb-next" type="button" data-kb-next="1">Preview payment</button>
-</div>
-<div id="kb-payment" role="tabpanel" aria-labelledby="kb-tab-payment" tabindex="0" hidden>
-<h3>Review your payment</h3><p class="kb-dim">Sample checkout. No payment details are requested.</p>
-<div class="kb-detail"><span data-kb-plan>Basic external scan</span><strong data-kb-total>$299</strong></div>
-<p class="kb-dim">A real booking uses checkout. This preview never charges you.</p>
-<button class="kb-next" type="button" data-kb-next="2">Preview authorization</button>
-</div>
-<div id="kb-authorization" role="tabpanel" aria-labelledby="kb-tab-authorization" tabindex="0" hidden>
-<h3>Approve the scan scope</h3><p class="kb-dim">Example only. These are not real systems or a signed authorization.</p>
-<dl class="kb-scope">
-<div><dt>Public IP addresses</dt><dd><code>192.0.2.24</code></dd></div>
-<div><dt>Public hostnames</dt><dd><code>portal.example.com</code></dd></div>
-<div><dt>Website</dt><dd><code>example.com</code></dd></div>
-<div><dt>Written authorization</dt><dd>Required before scanning</dd></div>
-</dl>
-<p class="kb-dim">Kryft scans only the targets listed in your signed authorization.</p>
-</div>
-</div></div></section>
 <!-- Customer section intentionally omitted. -->
 <section aria-labelledby="plans-title" class="mx-auto w-full max-w-[1200px] px-6 sm:px-8 mt-24 sm:mt-32" id="plans" data-kryft-original-pricing>
 <div aria-hidden="true" class="relative h-px w-full bg-border mb-6">
@@ -1179,7 +1142,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 <p class="text-primary text-[15px] font-medium leading-6">External scan packages and follow-up options</p>
 <p class="text-secondary text-[13px] leading-5">Scanning starts only after written authorization.</p>
 </div>
-<div class="grid gap-x-3 gap-y-6 pt-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+<div class="kryft-home-plan-grid grid gap-x-3 gap-y-6 pt-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
 <div>
 <article aria-label="Basic" class="flex h-full min-w-0 scroll-mt-24 flex-col p-5 sm:p-6 bg-transparent xl:p-5 rounded-[24px] border border-border" id="plan-basic">
 <header class="border-b border-border pb-5">
@@ -1460,6 +1423,43 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 </div>
 </div>
 </section>
+<span class="release-anchor" id="workflows"></span><section id="work" data-kryft-booking aria-labelledby="work-title" class="mx-auto w-full max-w-[1200px] px-6 sm:px-8 mt-24 sm:mt-32">
+<div aria-hidden="true" class="relative h-px w-full bg-border mb-6"><span class="bg-primary absolute left-0 top-0 h-px w-2"></span></div>
+<div class="kb-header">
+<div><p class="kb-kicker">Book your scan</p><h2 id="work-title">From booking to scan, in three steps.</h2>
+<p class="kb-intro">Choose a package, pay securely, and sign off on exactly what Kryft can scan.</p></div>
+<a href="#plans">View scan packages</a>
+</div>
+<div class="kb-tabs" role="tablist" aria-label="Booking preview steps"><button type="button" role="tab" aria-selected="true" aria-controls="kb-package" id="kb-tab-package" tabindex="0">Package</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="kb-payment" id="kb-tab-payment" tabindex="-1">Payment</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="kb-authorization" id="kb-tab-authorization" tabindex="-1">Authorization</button></div>
+<div class="kb-frame">
+<aside class="kb-rail" aria-label="Booking preview information"><strong>Kryft</strong><p class="kb-kicker">Booking preview</p><p>No payment, signature, or scan is submitted in this demo.</p></aside>
+<div class="kb-stage">
+<div id="kb-package" role="tabpanel" aria-labelledby="kb-tab-package" tabindex="0">
+<h3>Choose a package</h3>
+<fieldset><legend class="sr-only">Sample scan packages</legend><label class="kb-option"><input type="radio" name="preview-package" value="Basic" data-price="299" checked><span><strong>Basic</strong><small>External scan and plain-language report.</small></span><span class="kb-price">$299</span></label>
+<label class="kb-option"><input type="radio" name="preview-package" value="Standard" data-price="399"><span><strong>Standard</strong><small>Basic, plus a 30-minute debrief.</small></span><span class="kb-price">$399</span></label>
+<label class="kb-option"><input type="radio" name="preview-package" value="Premium" data-price="499"><span><strong>Premium</strong><small>Standard, plus one re-scan within 30 days.</small></span><span class="kb-price">$499</span></label></fieldset>
+<button class="kb-next" type="button" data-kb-next="1">Preview payment</button>
+</div>
+<div id="kb-payment" role="tabpanel" aria-labelledby="kb-tab-payment" tabindex="0" hidden>
+<h3>Review your payment</h3><p class="kb-dim">Sample checkout. No payment details are requested.</p>
+<div class="kb-detail"><span data-kb-plan>Basic external scan</span><strong data-kb-total>$299</strong></div>
+<p class="kb-dim">A real booking uses checkout. This preview never charges you.</p>
+<button class="kb-next" type="button" data-kb-next="2">Preview authorization</button>
+</div>
+<div id="kb-authorization" role="tabpanel" aria-labelledby="kb-tab-authorization" tabindex="0" hidden>
+<h3>Approve the scan scope</h3><p class="kb-dim">Example only. These are not real systems or a signed authorization.</p>
+<dl class="kb-scope">
+<div><dt>Public IP addresses</dt><dd><code>192.0.2.24</code></dd></div>
+<div><dt>Public hostnames</dt><dd><code>portal.example.com</code></dd></div>
+<div><dt>Website</dt><dd><code>example.com</code></dd></div>
+<div><dt>Written authorization</dt><dd>Required before scanning</dd></div>
+</dl>
+<p class="kb-dim">Kryft scans only the targets listed in your signed authorization.</p>
+</div>
+</div></div></section>
 <section class="mx-auto w-full max-w-[1200px] px-6 sm:px-8 mt-24 sm:mt-32" aria-labelledby="home-ready">
   <div class="release-cta">
     <h2 id="home-ready">Ready to see what’s exposed?</h2>

@@ -49,3 +49,11 @@
 [data-kryft-original-pricing] article header h3 { min-height:2.5em; line-height:1.18; }
 @media(min-width:1024px) { [data-kryft-original-pricing] article { min-height:37rem; } }
 @media(min-width:1280px) { [data-kryft-original-pricing] article { min-height:48rem; } }
+
+/* Keep full-length cards readable in a split window, without changing phone stacking. */
+@media (min-width:640px) and (max-width:1023px) {
+ [data-kryft-original-pricing] .kryft-home-plan-grid > div { min-width:0; }
+ [data-kryft-original-pricing] .kryft-home-plan-grid article { min-height:36rem; }
+ [data-kryft-original-pricing] .kryft-home-plan-grid article header h3 { min-height:1.18em; }
+}
+[data-kryft-original-pricing] { scroll-margin-top:86px; }
