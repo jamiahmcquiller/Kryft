@@ -1,0 +1,34 @@
+[data-kryft-quarterly] .kq-player {
+  --kq-selected:#e3e2e0; --kq-circle:#fff;
+  display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+  align-items:center; gap:clamp(24px,4.8vw,78px);
+  padding:clamp(28px,3.6vw,46px) clamp(24px,3.4vw,44px);
+  margin-top:clamp(32px,4vw,44px); background:var(--gc-card-surface);
+  border-radius:28px;
+}
+@media(prefers-color-scheme:dark) {
+  [data-kryft-quarterly] .kq-player {--kq-selected:#282a2e;--kq-circle:#3a3c41;}
+}
+[data-kryft-quarterly] .kq-stage {display:grid;place-items:center;min-width:0;padding-inline:clamp(0px,2.5vw,44px);}
+[data-kryft-quarterly] .kq-orb {
+  width:min(100%,440px);aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;
+  background:#130f10; box-shadow:0 0 0 1px #8883;
+}
+[data-kryft-quarterly] .kq-orb-image {height:100%;filter:brightness(.66) saturate(.67);}
+.kq-orb-surface {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+#kq-timeline .kq-buttons {gap:4px;margin:12px 0 15px;}
+#kq-timeline .kq-buttons button {padding:10px 12px;min-height:57px;gap:16px;border-radius:16px;background:transparent;}
+#kq-timeline .kq-buttons button[aria-pressed="true"] {background:var(--kq-selected);}
+#kq-timeline .kq-buttons button:hover:not([aria-pressed="true"]) {background:var(--gc-bg-ghost-selected);}
+#kq-timeline button[aria-pressed="true"] .kq-quarter-icon {background:var(--kq-circle);border-color:transparent;}
+#kq-timeline .kq-quarter-icon {width:34px;height:34px;border-color:color-mix(in srgb,currentColor 18%,transparent);}
+#kq-timeline .kq-quarter-name {font-weight:550;font-size:15px;}
+#kq-timeline .kq-intro,#kq-timeline .kq-disclaimer {color:var(--gc-fg-secondary);font-size:13px;line-height:1.5;padding-inline:12px;}
+#kq-timeline .kq-sample {min-height:68px;padding-top:10px;}
+#kq-timeline [data-kq-text] {line-height:1.5;}
+#kq-timeline .kq-pause,#kq-timeline [data-playing="true"] .kq-play {display:none;}
+#kq-timeline [data-playing="true"] .kq-pause {display:block;}
+@media(max-width:767px) {
+  [data-kryft-quarterly] .kq-player {grid-template-columns:minmax(0,1fr);gap:25px;padding:24px 15px;border-radius:22px;}
+  [data-kryft-quarterly] .kq-orb {width:min(85%,310px);}
+}
