@@ -6,6 +6,7 @@
   const steps = [...root.querySelectorAll('.kd-steps li')];
   const result = root.querySelector('.kd-result');
   const announcement = root.querySelector('[data-demo-status]');
+  const stepSummary = root.querySelector('[data-kd-summary]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let timer;
   let started = false;
@@ -16,6 +17,7 @@
       step.lastElementChild.textContent = {done:'Complete',running:'Running…',queued:'Queued'}[step.dataset.state];
     });
     result.hidden = completed !== steps.length;
+    if (stepSummary) stepSummary.textContent = completed === steps.length ? `${steps.length} checks completed` : `${completed} of ${steps.length} checks completed`;
   }
 
   // This only replays supplied sample data. There is no scanner or network call.

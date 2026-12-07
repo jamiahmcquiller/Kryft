@@ -71,6 +71,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 }
 @keyframes kryftCardOrbSpin { to { transform:rotate(1turn); } }
 </style>
+<link rel="stylesheet" href="kryft-home/kryft-demo-workspace.css">
 </head>
 <body class="gqUfDa_variable A4Ha7q_variable bg-background text-primary font-sans antialiased">
 <div hidden="">
@@ -449,24 +450,40 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 <div class="kd-wrap">
 <div id="kd-scan" role="tabpanel" aria-labelledby="kd-tab-scan" tabindex="0">
 <div class="kd-layout">
-<div class="kd-rail"><span class="kd-label">Sample scan</span><span class="kd-target">scanme.nmap.org</span><span class="kd-dim">Recorded example</span></div>
+<aside class="kd-rail" aria-label="Sample workspace context">
+<div class="kd-rail-brand"><img class="kryft-mark" src="kryft-home/assets/kryft-mark.png" alt="Kryft" width="23" height="20"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h6L13 5v8.5H4zM7 7h3m-3 3h3"/></svg></span></div>
+<div class="kd-rail-session"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v3m0 8v3M1 8h3m8 0h3"/></svg><span>Sample workspace</span></div>
+<p class="kd-rail-heading">Workspace</p>
+<ul class="kd-rail-nav"><li class="kd-active"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v3m0 8v3M1 8h3m8 0h3"/></svg><span>Scan console</span></li><li class=""><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h6L13 5v8.5H4zM7 7h3m-3 3h3"/></svg><span>Findings report</span></li><li class=""><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 5A5 5 0 1 0 13 10M12.5 2.5v3h-3"/></svg><span>Re-scan comparison</span></li></ul>
+<p class="kd-rail-heading">Recorded target</p><p class="kd-target">scanme.nmap.org</p>
+<div class="kd-rail-foot"><span class="kd-rail-dot" aria-hidden="true"></span><span><strong>Sample scan</strong><span class="kd-dim">Recorded example</span></span></div>
+</aside>
 <div class="kd-content">
-<div class="kd-head"><h3>Scan console</h3><button type="button" class="kd-replay">Replay sample</button></div>
+<div class="kd-head"><h3>Scan console</h3><span class="kd-mode-badge">Recorded example</span></div><p class="kd-prompt">What did the sample scan find?</p>
 <p class="sr-only" role="status" data-demo-status></p>
-<ol class="kd-steps" aria-label="Sample scan steps">
+<details class="kd-step-panel" open><summary><span data-kd-summary>4 checks completed</span><span class="kd-step-arrow" aria-hidden="true">⌄</span></summary><ol class="kd-steps" aria-label="Sample scan steps">
 <li data-state="done"><span>Port scan</span><span>Complete</span></li>
 <li data-state="done"><span>Service detection</span><span>Complete</span></li>
 <li data-state="done"><span>TLS check</span><span>Complete</span></li>
 <li data-state="done"><span>CVE scan</span><span>Complete</span></li>
-</ol>
+</ol></details>
 <div class="kd-result">
 <p><strong>41 findings</strong></p>
 <p class="kd-dim">0 critical · 0 high · 4 medium · 10 low · 27 info</p>
 <p><span class="kd-label">Top finding</span><br>OpenSSH Terrapin Attack detection</p>
-</div></div></div></div>
+</div>
+<div class="kd-dock"><span><strong>Replay the recorded scan</strong><span>Walk through four recorded checks.</span></span><button type="button" class="kd-replay">Replay sample</button></div>
+</div></div></div>
 <div id="kd-report" role="tabpanel" aria-labelledby="kd-tab-report" tabindex="0" hidden>
 <div class="kd-layout">
-<div class="kd-rail"><span class="kd-label">Sample report</span><span class="kd-target">scanme.nmap.org</span><span class="kd-dim">Severity breakdown</span></div>
+<aside class="kd-rail" aria-label="Sample workspace context">
+<div class="kd-rail-brand"><img class="kryft-mark" src="kryft-home/assets/kryft-mark.png" alt="Kryft" width="23" height="20"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h6L13 5v8.5H4zM7 7h3m-3 3h3"/></svg></span></div>
+<div class="kd-rail-session"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v3m0 8v3M1 8h3m8 0h3"/></svg><span>Sample workspace</span></div>
+<p class="kd-rail-heading">Workspace</p>
+<ul class="kd-rail-nav"><li class=""><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v3m0 8v3M1 8h3m8 0h3"/></svg><span>Scan console</span></li><li class="kd-active"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h6L13 5v8.5H4zM7 7h3m-3 3h3"/></svg><span>Findings report</span></li><li class=""><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 5A5 5 0 1 0 13 10M12.5 2.5v3h-3"/></svg><span>Re-scan comparison</span></li></ul>
+<p class="kd-rail-heading">Recorded target</p><p class="kd-target">scanme.nmap.org</p>
+<div class="kd-rail-foot"><span class="kd-rail-dot" aria-hidden="true"></span><span><strong>Sample report</strong><span class="kd-dim">Severity breakdown</span></span></div>
+</aside>
 <div class="kd-content">
 <div class="kd-head"><h3>Report overview</h3><span class="kd-label">41 findings</span></div>
 <ul class="kd-bars" aria-label="Sample findings by severity"><li><span>Critical</span><span class="kd-track" aria-hidden="true"><span style="--fill:0.0%"></span></span><strong>0</strong></li>
@@ -478,7 +495,14 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 </div></div></div>
 <div id="kd-rescan" role="tabpanel" aria-labelledby="kd-tab-rescan" tabindex="0" hidden>
 <div class="kd-layout">
-<div class="kd-rail"><span class="kd-label">Sample re-scan</span><span class="kd-target">scanme.nmap.org</span><span class="kd-dim">Illustrative comparison</span></div>
+<aside class="kd-rail" aria-label="Sample workspace context">
+<div class="kd-rail-brand"><img class="kryft-mark" src="kryft-home/assets/kryft-mark.png" alt="Kryft" width="23" height="20"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h6L13 5v8.5H4zM7 7h3m-3 3h3"/></svg></span></div>
+<div class="kd-rail-session"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v3m0 8v3M1 8h3m8 0h3"/></svg><span>Sample workspace</span></div>
+<p class="kd-rail-heading">Workspace</p>
+<ul class="kd-rail-nav"><li class=""><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v3m0 8v3M1 8h3m8 0h3"/></svg><span>Scan console</span></li><li class=""><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h6L13 5v8.5H4zM7 7h3m-3 3h3"/></svg><span>Findings report</span></li><li class="kd-active"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 5A5 5 0 1 0 13 10M12.5 2.5v3h-3"/></svg><span>Re-scan comparison</span></li></ul>
+<p class="kd-rail-heading">Recorded target</p><p class="kd-target">scanme.nmap.org</p>
+<div class="kd-rail-foot"><span class="kd-rail-dot" aria-hidden="true"></span><span><strong>Sample re-scan</strong><span class="kd-dim">Illustrative comparison</span></span></div>
+</aside>
 <div class="kd-content">
 <h3>OpenSSH Terrapin Attack detection</h3>
 <div class="kd-comparison">
@@ -488,7 +512,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 <p class="kd-dim">This example shows how a fix would appear in a re-scan.</p>
 </div></div></div>
 </div>
-<p class="kd-caption kd-dim">Sample only. This demo does not run a live scan or contact the target.</p>
+<div class="kd-caption"><p>From exposed services to a fix-first list.</p><p class="kd-dim">Sample only. This demo does not run a live scan or contact the target.</p></div>
 </section>
 <span class="release-anchor" id="intel"></span><section aria-labelledby="bot-title" class="mx-auto w-full max-w-[1200px] px-6 sm:px-8 mt-24 sm:mt-32" id="bot">
 <div aria-hidden="true" class="relative h-px w-full bg-border mb-6">
@@ -529,267 +553,67 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 <article class="flex flex-col overflow-hidden rounded-[28px] bg-[var(--gc-card-surface)] p-6 sm:p-7">
 <h3 class="text-primary text-[24px] leading-[1.15] font-medium tracking-[-0.005em] text-pretty">Findings, with the fix beside the issue</h3>
 <p class="text-primary/75 mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-pretty">Each finding shows what it is, why it matters, and how to fix it.</p>
-<figure class="mt-auto pt-8">
-<div class="feature-card-stage">
-<div class="feature-card-snippet">
-<div class="relative h-[190px] sm:h-[230px]">
+<figure class="mt-auto pt-8" data-kryft-report-figure="finding">
+<div class="feature-card-stage"><div class="feature-card-snippet"><div class="relative h-[190px] sm:h-[230px]">
+
 <div class="absolute inset-x-0 top-0 -bottom-12 flex flex-col gap-2">
-<div class="bg-background shrink-0 rounded-[12px] px-3.5 py-3 text-[12.5px] leading-[18px] shadow-[0_0_0_1px_hsl(var(--border)),0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)] baby-grok-bot-entry-enter">
-<div class="flex items-center gap-1.5">
-<span aria-hidden="true" class="share-template-mark inline-flex shrink-0" style="width:16px;height:16px;--share-coat-light:#00C972;--share-coat-dark:#009957">
-<span class="grok-bot-lazy marketplace-bot-mark marketplace-bot-mark--flat" style="width:16px;height:16px">
-<svg aria-hidden="true" class="grok-bot-mark" viewbox="-15 -15 259 259" xmlns="http://www.w3.org/2000/svg">
-<g transform="translate(114.2705 114.2705) scale(1.122418920832743) translate(-114.2705 -114.2705)">
-<path class="grok-bot-mark__head" d="M220.14 112.91L220.04 111.40L219.90 109.90L219.46 106.92L219.15 105.44L218.82 103.97L218.46 102.50L216.95 96.71L216.09 93.86L215.60 92.45L215.07 91.06L214.48 89.68L213.22 86.98L211.79 84.36L210.99 83.08L209.37 80.57L207.58 78.16L206.61 77.01L204.67 74.74L202.58 72.59L200.37 70.54L197.05 67.62L195.94 66.69L194.82 65.77L193.67 64.89L192.49 64.04L191.29 63.22L188.82 61.68L187.53 60.98L186.25 60.29L184.89 59.68L182.17 58.53L180.82 57.99L180.05 57.04L179.43 55.97L178.43 53.63L176.63 50.29L175.98 49.21L174.60 47.07L172.36 44.00L170.73 42.05L169.90 41.09L168.15 39.24L167.24 38.35L165.37 36.62L164.41 35.78L162.43 34.18L161.41 33.42L159.33 31.95L158.27 31.23L156.10 29.91L154.97 29.30L152.71 28.13L151.55 27.58L149.22 26.57L145.63 25.28L143.18 24.59L141.94 24.27L139.44 23.78L138.19 23.55L135.66 23.26L133.11 23.10L131.83 23.09L129.28 23.17L127.99 23.27L126.71 23.41L125.44 23.58L120.45 24.34L116.79 25.08L114.39 25.78L113.20 26.20L110.85 27.13L109.70 27.66L107.43 28.85L106.32 29.17L105.23 28.87L104.13 28.61L97.35 27.14L95.02 26.67L93.85 26.46L90.29 25.99L87.91 25.82L86.71 25.79L84.31 25.78L83.12 25.85L80.73 26.02L72.25 26.99L68.54 27.51L66.09 28.01L64.88 28.32L62.49 29.04L61.31 29.43L58.99 30.33L50.90 33.86L49.74 34.40L47.42 35.50L44.11 37.43L42.03 38.91L41.02 39.70L34.15 45.45L32.17 47.12L31.18 47.96L29.36 49.81L28.51 50.79L26.87 52.79L26.12 53.84L24.66 55.97L19.64 63.50L17.73 66.87L16.65 69.23L16.19 70.43L15.31 72.88L14.92 74.11L12.72 81.50L12.37 82.74L12.05 83.98L11.73 85.22L11.06 89.00L10.82 91.54L10.76 92.83L10.72 94.11L10.71 95.39L11.15 106.74L11.25 107.98L11.55 110.45L12.23 114.13L12.85 116.54L13.21 117.73L13.97 120.09L14.40 121.25L15.31 123.55L14.94 124.80L14.31 126.09L13.71 127.40L11.59 132.81L10.51 135.65L10.04 137.08L9.26 139.98L8.74 142.86L8.59 144.31L8.36 147.21L8.36 150.09L8.46 151.52L8.69 154.38L9.01 157.26L9.19 158.72L9.65 161.60L10.33 164.43L10.71 165.84L11.61 168.60L12.67 171.31L13.90 173.93L14.54 175.23L15.96 177.77L17.53 180.20L18.34 181.40L20.07 183.73L22.88 187.05L24.89 189.14L28.08 192.10L30.34 193.92L31.51 194.79L33.86 196.47L36.32 198.01L37.58 198.72L38.85 199.42L40.14 200.08L42.76 201.29L44.10 201.86L45.46 202.37L46.81 202.86L49.59 203.70L50.99 204.07L52.40 204.41L53.82 204.70L56.70 205.14L58.16 205.29L59.62 205.40L61.09 205.45L64.03 205.46L66.99 205.21L71.42 204.55L74.29 204.07L75.70 203.77L77.13 203.40L78.54 203.00L79.96 202.50L81.36 201.99L84.14 200.73L85.54 199.95L86.86 199.33L92.41 201.32L93.54 201.69L95.83 202.36L96.98 202.68L99.31 203.20L100.49 203.41L102.85 203.79L104.04 203.92L106.42 204.14L108.82 204.22L110.02 204.24L112.41 204.14L119.57 203.51L123.18 203.15L126.74 202.55L127.92 202.26L129.09 201.97L130.25 201.64L132.54 200.87L133.67 200.46L135.90 199.52L143.56 196.07L144.64 195.53L146.75 194.42L147.80 193.82L149.82 192.54L152.69 190.36L159.91 184.18L161.67 182.60L162.50 181.78L164.13 180.07L164.90 179.18L166.37 177.33L167.61 176.94L170.31 176.30L171.61 175.91L172.91 175.46L174.17 174.99L176.62 173.88L177.84 173.30L186.79 168.97L188.06 168.26L189.33 167.53L190.53 166.73L191.72 165.90L192.84 165.03L199.53 159.42L201.84 157.44L202.97 156.43L204.01 155.34L205.03 154.25L206.84 151.92L207.69 150.71L211.75 144.46L213.38 141.89L214.12 140.56L215.48 137.85L216.55 135.05L217.36 132.18L217.72 130.73L219.27 123.39L219.81 120.42L220.09 117.42L220.17 115.92L220.18 114.42Z"></path>
-<path class="grok-bot-mark__eye" d="M110.71 66.09L113.30 66.29L115.82 66.97L118.19 68.13L120.21 69.81L121.95 71.76L123.39 73.97L124.49 76.36L125.60 78.75L126.70 81.14L127.82 83.53L128.92 85.92L130.03 88.31L131.14 90.71L132.24 93.10L133.36 95.49L134.46 97.88L135.44 100.32L136.19 102.84L136.12 105.48L135.41 107.98L134.07 110.19L132.15 111.95L129.80 113.14L127.19 113.48L124.59 113.27L122.05 112.59L119.70 111.42L117.68 109.75L115.93 107.80L114.50 105.59L113.39 103.21L112.29 100.82L111.18 98.43L110.07 96.04L108.96 93.64L107.85 91.25L106.75 88.86L105.64 86.47L104.53 84.08L103.42 81.69L102.45 79.25L101.70 76.71L101.77 74.09L102.47 71.58L103.81 69.36L105.73 67.60L108.09 66.42Z"></path>
-<path class="grok-bot-mark__eye" d="M152.08 54.50L154.64 54.35L157.15 54.78L159.55 55.66L161.78 56.94L163.67 58.69L165.30 60.66L166.67 62.83L167.75 65.18L168.84 67.51L169.94 69.84L171.02 72.17L172.11 74.51L173.19 76.84L174.28 79.18L175.36 81.52L176.45 83.85L177.53 86.18L178.59 88.53L179.34 91.00L179.55 93.53L179.16 96.04L178.04 98.32L176.20 100.09L173.87 101.15L171.29 101.31L168.78 100.89L166.39 100.00L164.15 98.72L162.27 96.97L160.64 95.00L159.26 92.83L158.18 90.49L157.09 88.15L156.01 85.82L154.92 83.49L153.84 81.14L152.74 78.82L151.66 76.48L150.57 74.15L149.49 71.81L148.40 69.48L147.36 67.13L146.59 64.68L146.38 62.13L146.79 59.62L147.90 57.34L149.73 55.57Z"></path>
-</g>
-</svg>
-</span>
-</span>
-<span class="text-primary font-medium">Sales Bot</span>
-<span class="text-secondary">8:02 AM</span>
+  <div class="bg-background shrink-0 rounded-[12px] px-3.5 py-3 text-[12.5px] leading-[18px] shadow-[0_0_0_1px_hsl(var(--border)),0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+    <p class="flex items-center gap-1.5 text-secondary"><span aria-hidden="true" class="inline-flex shrink-0 items-center justify-center" style="border-radius:5px;width:20px;height:20px;background:#d8fae8;color:#075039"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10Z M12 8v4m0 4h.01"/></svg></span> Sample finding</p>
+    <p class="text-primary mt-1.5 font-medium">OpenSSH Terrapin</p>
+    <p class="text-primary mt-1.5 text-pretty"><strong>Fix:</strong> Update OpenSSH to a version with the vendor’s fix.</p>
+  </div>
+  <ul class="bg-background shrink-0 rounded-[12px] text-[12px] leading-4 text-primary shadow-[0_0_0_1px_hsl(var(--border)),0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)]" style="padding:6px"><li class="flex h-7 items-center gap-2 px-2"><span aria-hidden="true" class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-white" style="background:#009957"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span>Finding explained</span></li><li class="flex h-7 items-center gap-2 px-2"><span aria-hidden="true" class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-white" style="background:#009957"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span>Recommended fix included</span></li><li class="flex h-7 items-center gap-2 px-2"><span aria-hidden="true" class="inline-flex size-4 shrink-0 items-center justify-center rounded-full text-white" style="background:#009957"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span>Re-scan recommended</span></li></ul>
 </div>
-<p class="text-primary mt-1 text-[13px] leading-[18px] text-pretty">Morning! Four of your accounts renew next month, so I pulled their usage, ran health checks, and drafted proposals.</p>
-</div>
-<div class="bg-background min-h-0 flex-1 overflow-hidden rounded-[12px] px-2 py-1.5 shadow-[0_0_0_1px_hsl(var(--border)),0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.1)]">
-<div class="flex h-7 items-center gap-3 px-2 text-[13px]">
-<span aria-hidden="true" class="flex size-4 shrink-0 items-center justify-center rounded-full transition-colors duration-300 bg-[#00c972]">
-<svg class="baby-grok-bot-receipt-check size-2.5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 12 12">
-<path d="M3 6.2 5 8l4-4.2"></path>
-</svg>
-</span>
-<span class="text-primary whitespace-nowrap">Northwind Studio</span>
-</div>
-<div class="flex h-7 items-center gap-3 px-2 text-[13px]">
-<span aria-hidden="true" class="flex size-4 shrink-0 items-center justify-center rounded-full transition-colors duration-300 bg-[#00c972]">
-<svg class="baby-grok-bot-receipt-check size-2.5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 12 12">
-<path d="M3 6.2 5 8l4-4.2"></path>
-</svg>
-</span>
-<span class="text-primary whitespace-nowrap">Helios Freight</span>
-</div>
-<div class="flex h-7 items-center gap-3 px-2 text-[13px]">
-<span aria-hidden="true" class="flex size-4 shrink-0 items-center justify-center rounded-full transition-colors duration-300 bg-[#00c972]">
-<svg class="baby-grok-bot-receipt-check size-2.5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 12 12">
-<path d="M3 6.2 5 8l4-4.2"></path>
-</svg>
-</span>
-<span class="text-primary whitespace-nowrap">Marlow &amp; Co</span>
-</div>
-<div class="flex h-7 items-center gap-3 px-2 text-[13px] max-sm:hidden">
-<span aria-hidden="true" class="flex size-4 shrink-0 items-center justify-center rounded-full transition-colors duration-300 bg-[#00c972]">
-<svg class="baby-grok-bot-receipt-check size-2.5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 12 12">
-<path d="M3 6.2 5 8l4-4.2"></path>
-</svg>
-</span>
-<span class="text-primary whitespace-nowrap">Atlas Robotics</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+</div></div></div>
 </figure>
 </article>
 <article class="flex flex-col overflow-hidden rounded-[28px] bg-[var(--gc-card-surface)] p-6 sm:p-7">
 <h3 class="text-primary text-[24px] leading-[1.15] font-medium tracking-[-0.005em] text-pretty">Executive summary</h3>
 <p class="text-primary/75 mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-pretty">One page your whole team can read, even if nobody on it does security.</p>
-<figure class="mt-auto pt-8">
-<div class="feature-card-stage">
-<div class="feature-card-snippet">
-<div class="relative h-[190px] sm:h-[230px]">
-<div class="absolute inset-x-0 top-0 -bottom-12 overflow-hidden rounded-[12px] bg-background flex shadow-[0_0_0_1px_hsl(var(--border)),0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.1)]">
-<div class="relative min-w-0 flex-1">
-<header class="hidden h-11 items-center border-b border-black/5 px-4 md:flex lg:h-[52px] lg:px-5 dark:border-white/10">
-<span class="text-primary flex items-center gap-2 text-[14px] font-medium lg:text-[15px]">
-<svg class="size-4" viewbox="-2.45 0 2452.5 2452.5" xmlns="http://www.w3.org/2000/svg">
-<g clip-rule="evenodd" fill-rule="evenodd">
-<path d="m897.4 0c-135.3.1-244.8 109.9-244.7 245.2-.1 135.3 109.5 245.1 244.8 245.2h244.8v-245.1c.1-135.3-109.5-245.1-244.9-245.3.1 0 .1 0 0 0m0 654h-652.6c-135.3.1-244.9 109.9-244.8 245.2-.2 135.3 109.4 245.1 244.7 245.3h652.7c135.3-.1 244.9-109.9 244.8-245.2.1-135.4-109.5-245.2-244.8-245.3z" fill="#36c5f0"></path>
-<path d="m2447.6 899.2c.1-135.3-109.5-245.1-244.8-245.2-135.3.1-244.9 109.9-244.8 245.2v245.3h244.8c135.3-.1 244.9-109.9 244.8-245.3zm-652.7 0v-654c.1-135.2-109.4-245-244.7-245.2-135.3.1-244.9 109.9-244.8 245.2v654c-.2 135.3 109.4 245.1 244.7 245.3 135.3-.1 244.9-109.9 244.8-245.3z" fill="#2eb67d"></path>
-<path d="m1550.1 2452.5c135.3-.1 244.9-109.9 244.8-245.2.1-135.3-109.5-245.1-244.8-245.2h-244.8v245.2c-.1 135.2 109.5 245 244.8 245.2zm0-654.1h652.7c135.3-.1 244.9-109.9 244.8-245.2.2-135.3-109.4-245.1-244.7-245.3h-652.7c-135.3.1-244.9 109.9-244.8 245.2-.1 135.4 109.4 245.2 244.7 245.3z" fill="#ecb22e"></path>
-<path d="m0 1553.2c-.1 135.3 109.5 245.1 244.8 245.2 135.3-.1 244.9-109.9 244.8-245.2v-245.2h-244.8c-135.3.1-244.9 109.9-244.8 245.2zm652.7 0v654c-.2 135.3 109.4 245.1 244.7 245.3 135.3-.1 244.9-109.9 244.8-245.2v-653.9c.2-135.3-109.4-245.1-244.7-245.3-135.4 0-244.9 109.8-244.8 245.1 0 0 0 .1 0 0" fill="#e01e5a"></path>
-</g>
-</svg>
-<svg aria-hidden="true" class="text-secondary size-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"></path>
-</svg>
-                                                                    invoices
-                                                                </span>
-</header>
-<svg class="absolute top-3.5 right-3.5 size-4 sm:hidden" viewbox="-2.45 0 2452.5 2452.5" xmlns="http://www.w3.org/2000/svg">
-<g clip-rule="evenodd" fill-rule="evenodd">
-<path d="m897.4 0c-135.3.1-244.8 109.9-244.7 245.2-.1 135.3 109.5 245.1 244.8 245.2h244.8v-245.1c.1-135.3-109.5-245.1-244.9-245.3.1 0 .1 0 0 0m0 654h-652.6c-135.3.1-244.9 109.9-244.8 245.2-.2 135.3 109.4 245.1 244.7 245.3h652.7c135.3-.1 244.9-109.9 244.8-245.2.1-135.4-109.5-245.2-244.8-245.3z" fill="#36c5f0"></path>
-<path d="m2447.6 899.2c.1-135.3-109.5-245.1-244.8-245.2-135.3.1-244.9 109.9-244.8 245.2v245.3h244.8c135.3-.1 244.9-109.9 244.8-245.3zm-652.7 0v-654c.1-135.2-109.4-245-244.7-245.2-135.3.1-244.9 109.9-244.8 245.2v654c-.2 135.3 109.4 245.1 244.7 245.3 135.3-.1 244.9-109.9 244.8-245.3z" fill="#2eb67d"></path>
-<path d="m1550.1 2452.5c135.3-.1 244.9-109.9 244.8-245.2.1-135.3-109.5-245.1-244.8-245.2h-244.8v245.2c-.1 135.2 109.5 245 244.8 245.2zm0-654.1h652.7c135.3-.1 244.9-109.9 244.8-245.2.2-135.3-109.4-245.1-244.7-245.3h-652.7c-135.3.1-244.9 109.9-244.8 245.2-.1 135.4 109.4 245.2 244.7 245.3z" fill="#ecb22e"></path>
-<path d="m0 1553.2c-.1 135.3 109.5 245.1 244.8 245.2 135.3-.1 244.9-109.9 244.8-245.2v-245.2h-244.8c-135.3.1-244.9 109.9-244.8 245.2zm652.7 0v654c-.2 135.3 109.4 245.1 244.7 245.3 135.3-.1 244.9-109.9 244.8-245.2v-653.9c.2-135.3-109.4-245.1-244.7-245.3-135.4 0-244.9 109.8-244.8 245.1 0 0 0 .1 0 0" fill="#e01e5a"></path>
-</g>
-</svg>
-<div class="flex flex-col gap-2.5 px-3.5 pt-3 md:gap-3 md:px-4 md:pt-3.5 lg:gap-3.5 lg:px-5 lg:pt-4">
-<div class="baby-grok-bot-entry-enter">
-<div class="flex gap-2.5">
-<span class="size-7 rounded-[7px] flex shrink-0 items-center justify-center" style="background:light-dark(color-mix(in srgb, #3C82F6 14%, #ffffff), color-mix(in srgb, #3C82F6 22%, #16161a))">
-<div class="relative shrink-0" style="width:20px;height:20px">
-<div class="flex h-full w-full items-center justify-center overflow-hidden rounded-full" style="--fg:#3C82F6;--bg:var(--grok-bot-bg-editor, #FFFFFF)">
-<svg aria-hidden="true" class="grok-bot-mark grok-bot-mark--fill" viewbox="-15 -15 259 259" xmlns="http://www.w3.org/2000/svg">
-<g transform="translate(114.2705 114.2705) scale(1.0403973220146152) translate(-114.2705 -114.2705)">
-<path class="grok-bot-mark__head" d="M221.23 74.07C226.83 88.96 229.26 104.98 228.35 120.86C227.48 135.80 223.65 150.55 217.14 164.02C194.82 210.17 144.19 235.89 93.76 226.68C81.80 224.50 70.20 220.40 59.53 214.58C48.04 208.31 37.64 200.05 28.94 190.27C19.60 179.80 12.24 167.61 7.30 154.47C1.70 139.58 -0.73 123.56 0.19 107.68C1.05 92.74 4.88 77.99 11.39 64.52C33.71 18.37 84.34 -7.35 134.77 1.86C146.73 4.04 158.33 8.14 169.00 13.96C180.49 20.23 190.89 28.49 199.59 38.27C208.93 48.74 216.29 60.94 221.23 74.07Z"></path>
-<path class="grok-bot-mark__eye" d="M114.40 49.45L117.68 49.47L120.89 50.12L123.90 51.40L126.58 53.29L128.75 55.74L130.74 58.36L132.67 61.01L134.59 63.67L136.49 66.35L138.35 69.06L140.18 71.78L142.00 74.52L143.78 77.26L145.55 80.03L147.28 82.82L148.81 85.72L149.71 88.87L149.89 92.13L149.32 95.36L148.01 98.37L146.02 100.97L143.47 103.02L140.51 104.41L137.29 105.07L134.02 104.98L130.85 104.17L127.92 102.70L125.36 100.64L123.30 98.10L121.55 95.33L119.76 92.57L117.96 89.83L116.15 87.09L114.30 84.37L112.46 81.67L110.58 78.97L108.68 76.29L106.77 73.62L104.84 70.97L102.97 68.27L101.76 65.23L101.43 61.98L101.99 58.76L103.39 55.80L105.52 53.30L108.17 51.38L111.18 50.09Z"></path>
-<path class="grok-bot-mark__eye" d="M162.75 26.43L165.71 26.73L168.56 27.58L171.28 28.83L173.81 30.37L176.18 32.19L178.32 34.27L180.29 36.51L182.20 38.81L184.06 41.14L185.86 43.52L187.60 45.92L189.30 48.39L190.93 50.88L192.51 53.41L194.03 55.98L195.50 58.58L196.90 61.20L198.23 63.86L199.23 66.68L199.80 69.60L199.77 72.58L198.95 75.42L197.05 77.70L194.30 78.76L191.34 78.55L188.56 77.49L186.06 75.88L183.84 73.88L181.92 71.60L180.29 69.11L178.90 66.47L177.46 63.87L175.98 61.27L174.43 58.72L172.84 56.20L171.20 53.71L169.51 51.25L167.76 48.85L165.96 46.47L164.11 44.12L162.20 41.84L160.24 39.58L158.50 37.16L157.21 34.48L156.69 31.56L157.51 28.74L159.83 26.94Z"></path>
-</g>
-</svg>
+<figure class="mt-auto pt-8" data-kryft-report-figure="summary">
+<div class="feature-card-stage"><div class="feature-card-snippet"><div class="relative h-[190px] sm:h-[230px]">
+
+<div class="absolute inset-x-0 top-0 -bottom-12 overflow-hidden rounded-[12px] bg-background shadow-[0_0_0_1px_hsl(var(--border)),0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+  <div class="flex h-10 items-center gap-2 border-b border-black/5 px-3.5 text-[12.5px] font-medium text-primary dark:border-white/10">
+    <span aria-hidden="true" class="inline-flex shrink-0 items-center justify-center" style="border-radius:5px;width:20px;height:20px;background:#e9edf4;color:#36415a"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7m-7 4h7"/></svg></span> Sample executive summary
+  </div>
+  <div class="flex flex-col gap-2 px-3.5 py-2 text-[12px] leading-4 text-primary sm:gap-3">
+    <div class="flex gap-2"><span aria-hidden="true" class="inline-flex shrink-0 items-center justify-center" style="border-radius:5px;width:20px;height:20px;background:#e9edf4;color:#36415a"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7m-7 4h7"/></svg></span><div class="min-w-0"><p class="font-medium">Kryft Report</p><p class="text-secondary">Sample scan: <span class="inline-block">scanme.nmap.org</span></p></div></div>
+    <p>41 findings. None were rated critical or high.</p>
+    <div class="flex flex-wrap gap-1" aria-label="4 medium, 10 low, 27 informational">
+      <span class="rounded-full px-1.5 py-0.5" style="background:#fff0d5;color:#683c00">4 medium</span>
+      <span class="rounded-full px-1.5 py-0.5" style="background:#e8eefd;color:#293b70">10 low</span>
+      <span class="rounded-full px-1.5 py-0.5" style="background:#ececf0;color:#41414a">27 info</span>
+    </div>
+    <p class="text-secondary">Start with the medium findings.</p>
+  </div>
 </div>
-</div>
-</span>
-<div class="min-w-0">
-<p class="text-primary flex items-center gap-1.5 text-[13px] leading-[18px]">
-<span class="font-bold">Invoice Bot</span>
-<span class="text-secondary rounded-[3px] bg-black/5 px-1 text-[10px] leading-[15px] font-semibold dark:bg-white/10">APP</span>
-<span class="text-secondary text-[12px]">9:14 AM</span>
-</p>
-<p class="text-primary text-[13px] leading-[18px] text-pretty">
-                                                                                Three new invoices came in.
-                                                                                <span class="rounded-[3px] bg-[#1264a3]/10 px-0.5 font-medium whitespace-nowrap text-[#1264a3]">
-                                                                                    @<!-- -->
-                                                                                    AP Bot
-                                                                                </span>
-                                                                                , can you check them against the POs?
-                                                                            </p>
-</div>
-</div>
-</div>
-<div class="feature-swap items-start baby-grok-bot-entry-enter">
-<div data-hidden="true">
-<div class="baby-grok-bot-pending text-secondary !gap-2.5 !p-0">
-<span aria-hidden="true" class="flex shrink-0 items-center justify-center size-7 rounded-[7px]" style="background:light-dark(color-mix(in srgb, #ED712E 14%, #ffffff), color-mix(in srgb, #ED712E 22%, #16161a));--fg:#ED712E;--bg:light-dark(color-mix(in srgb, #ED712E 14%, #ffffff), color-mix(in srgb, #ED712E 22%, #16161a))">
-<span class="size-5">
-<span class="grok-bot-lazy" style="display:block;width:100%">
-<svg aria-hidden="true" class="grok-bot-mark" viewbox="-15 -15 259 259" xmlns="http://www.w3.org/2000/svg">
-<g transform="translate(114.2705 114.2705) scale(0.9230249621491519) translate(-114.2705 -114.2705)">
-<path class="grok-bot-mark__head" d="M221.19 74.09C224.38 82.57 228.52 93.65 230.70 99.56C232.87 105.47 233.23 106.62 234.23 109.55C235.25 112.49 236.01 114.83 236.75 117.17C237.48 119.50 238.10 121.56 238.66 123.56C239.22 125.56 239.70 127.39 240.14 129.17C240.58 130.96 240.94 132.62 241.27 134.25C241.59 135.87 241.87 137.41 242.11 138.91C242.35 140.41 242.52 141.84 242.66 143.24C242.82 144.65 242.93 146.00 242.99 147.32C243.05 148.63 243.08 149.90 243.07 151.15C243.06 152.40 243.00 153.62 242.93 154.81C242.85 155.99 242.72 157.14 242.57 158.29C242.41 159.41 242.21 160.53 242.00 161.61C241.77 162.70 241.51 163.76 241.20 164.80C240.91 165.85 240.57 166.88 240.20 167.88C239.84 168.88 239.43 169.87 238.99 170.85C238.54 171.83 238.07 172.79 237.56 173.72C237.04 174.66 236.50 175.59 235.90 176.50C235.31 177.41 234.69 178.31 234.02 179.20C233.34 180.08 232.64 180.96 231.89 181.82C231.13 182.69 230.35 183.54 229.51 184.38C228.66 185.22 227.79 186.06 226.86 186.89C225.92 187.73 224.95 188.54 223.92 189.36C222.88 190.18 221.79 190.99 220.63 191.80C219.49 192.61 218.30 193.42 217.01 194.24C215.72 195.04 214.38 195.85 212.95 196.67C211.51 197.50 210.02 198.32 208.38 199.17C206.76 200.01 205.07 200.85 203.19 201.75C201.32 202.65 199.35 203.53 197.12 204.52C194.87 205.51 192.62 206.47 189.73 207.64C186.87 208.82 185.76 209.30 179.88 211.57C174.00 213.82 162.94 218.00 154.45 221.19C145.97 224.38 134.90 228.52 128.98 230.70C123.07 232.87 121.92 233.23 118.99 234.23C116.06 235.25 113.71 236.01 111.38 236.75C109.04 237.48 107.00 238.09 104.98 238.66C102.98 239.22 101.16 239.70 99.37 240.14C97.58 240.58 95.92 240.94 94.29 241.27C92.67 241.59 91.13 241.87 89.64 242.11C88.14 242.34 86.70 242.52 85.30 242.66C83.89 242.82 82.55 242.93 81.23 242.98C79.91 243.05 78.64 243.08 77.39 243.07C76.14 243.06 74.92 243.00 73.74 242.92C72.55 242.85 71.40 242.72 70.25 242.57C69.13 242.41 68.02 242.21 66.93 242.00C65.84 241.77 64.78 241.51 63.74 241.20C62.69 240.91 61.66 240.57 60.66 240.20C59.66 239.84 58.67 239.43 57.69 238.99C56.71 238.54 55.76 238.07 54.82 237.56C53.88 237.04 52.95 236.50 52.04 235.90C51.13 235.31 50.23 234.69 49.35 234.02C48.46 233.34 47.58 232.64 46.72 231.89C45.85 231.13 45.01 230.35 44.16 229.51C43.32 228.66 42.48 227.79 41.66 226.85C40.82 225.92 40.00 224.95 39.18 223.92C38.37 222.88 37.55 221.79 36.74 220.63C35.94 219.48 35.13 218.29 34.31 217.01C33.51 215.72 32.69 214.38 31.87 212.95C31.04 211.51 30.23 210.02 29.37 208.38C28.53 206.76 27.69 205.07 26.79 203.19C25.90 201.31 25.01 199.35 24.02 197.12C23.03 194.87 22.07 192.62 20.90 189.73C19.72 186.87 19.24 185.76 16.97 179.89C14.72 174.00 10.54 162.94 7.35 154.45C4.16 145.97 0.02 134.90 -2.16 128.98C-4.33 123.07 -4.69 121.92 -5.69 118.99C-6.71 116.06 -7.47 113.71 -8.21 111.38C-8.94 109.04 -9.55 107.00 -10.12 104.98C-10.68 102.98 -11.16 101.16 -11.60 99.37C-12.03 97.58 -12.40 95.92 -12.73 94.29C-13.05 92.67 -13.32 91.13 -13.56 89.64C-13.79 88.13 -13.97 86.69 -14.12 85.30C-14.28 83.89 -14.38 82.54 -14.44 81.23C-14.51 79.91 -14.53 78.64 -14.52 77.38C-14.52 76.14 -14.46 74.92 -14.38 73.74C-14.30 72.55 -14.18 71.40 -14.03 70.25C-13.87 69.13 -13.67 68.02 -13.45 66.93C-13.23 65.84 -12.97 64.78 -12.66 63.74C-12.37 62.69 -12.03 61.66 -11.66 60.66C-11.29 59.65 -10.89 58.67 -10.45 57.69C-10.00 56.71 -9.53 55.76 -9.02 54.82C-8.50 53.88 -7.96 52.95 -7.36 52.04C-6.77 51.13 -6.15 50.23 -5.48 49.35C-4.80 48.47 -4.10 47.58 -3.35 46.72C-2.59 45.85 -1.81 45.01 -0.96 44.16C-0.12 43.32 0.75 42.48 1.69 41.66C2.62 40.82 3.59 40.00 4.63 39.18C5.66 38.37 6.75 37.55 7.91 36.74C9.06 35.94 10.26 35.12 11.54 34.31C12.82 33.51 14.16 32.70 15.59 31.87C17.03 31.04 18.52 30.23 20.16 29.37C21.79 28.52 23.47 27.69 25.35 26.79C27.25 25.90 29.19 25.01 31.43 24.01C33.67 23.03 35.93 22.07 38.81 20.90C41.67 19.72 42.78 19.24 48.65 16.97C54.55 14.72 65.60 10.54 74.09 7.35C82.57 4.16 93.65 0.02 99.56 -2.16C105.47 -4.33 106.62 -4.69 109.55 -5.69C112.49 -6.71 114.83 -7.47 117.16 -8.21C119.50 -8.94 121.56 -9.55 123.56 -10.12C125.56 -10.68 127.39 -11.16 129.17 -11.60C130.96 -12.03 132.62 -12.40 134.25 -12.73C135.87 -13.05 137.41 -13.32 138.91 -13.56C140.42 -13.80 141.85 -13.97 143.24 -14.12C144.65 -14.28 146.00 -14.38 147.32 -14.45C148.63 -14.51 149.90 -14.53 151.16 -14.52C152.40 -14.52 153.62 -14.46 154.81 -14.39C155.99 -14.30 157.14 -14.18 158.29 -14.03C159.41 -13.87 160.52 -13.67 161.61 -13.45C162.70 -13.23 163.76 -12.97 164.80 -12.66C165.85 -12.37 166.88 -12.03 167.88 -11.66C168.89 -11.29 169.87 -10.89 170.85 -10.45C171.83 -10.00 172.79 -9.53 173.72 -9.02C174.66 -8.50 175.59 -7.96 176.50 -7.36C177.41 -6.77 178.31 -6.15 179.20 -5.48C180.07 -4.80 180.96 -4.10 181.82 -3.35C182.69 -2.59 183.54 -1.81 184.38 -0.96C185.22 -0.12 186.06 0.76 186.89 1.68C187.73 2.62 188.54 3.59 189.36 4.63C190.18 5.66 190.99 6.75 191.80 7.91C192.61 9.05 193.43 10.25 194.24 11.54C195.04 12.82 195.84 14.16 196.67 15.59C197.50 17.03 198.32 18.52 199.17 20.16C200.02 21.79 200.85 23.47 201.75 25.35C202.65 27.24 203.53 29.19 204.53 31.43C205.51 33.67 206.47 35.93 207.64 38.81C208.82 41.67 209.30 42.78 211.57 48.66C213.82 54.55 218.00 65.60 221.19 74.09Z"></path>
-<path class="grok-bot-mark__eye" d="M90.22 79.57L93.03 80.06L95.78 81.07L98.40 82.58L100.75 84.63L102.70 87.11L104.32 89.85L105.77 92.67L107.19 95.52L108.61 98.37L110.01 101.22L111.40 104.08L112.75 106.95L114.08 109.83L115.38 112.74L116.64 115.64L117.86 118.57L118.81 121.57L119.16 124.62L118.83 127.57L117.79 130.20L116.12 132.35L113.94 133.90L111.41 134.78L108.66 134.97L105.86 134.47L103.14 133.33L100.59 131.63L98.36 129.43L96.53 126.84L95.04 124.04L93.74 121.14L92.46 118.23L91.15 115.34L89.83 112.46L88.48 109.57L87.11 106.71L85.73 103.85L84.31 101.00L82.81 98.20L81.35 95.37L80.15 92.45L79.56 89.40L79.79 86.42L80.84 83.80L82.57 81.71L84.84 80.33L87.45 79.63Z"></path>
-<path class="grok-bot-mark__eye" d="M139.90 65.68L143.14 65.72L146.16 66.37L148.90 67.49L151.42 68.97L153.66 70.77L155.59 72.88L157.28 75.20L158.80 77.65L160.24 80.17L161.65 82.70L163.02 85.27L164.33 87.87L165.58 90.50L166.79 93.16L167.93 95.87L169.02 98.60L170.03 101.38L170.98 104.20L171.61 107.17L171.71 110.34L171.21 113.61L169.80 116.86L167.17 119.47L163.85 120.73L160.59 120.81L157.62 120.04L155.02 118.68L152.80 116.88L150.98 114.67L149.51 112.17L148.33 109.50L147.27 106.75L146.23 103.98L145.12 101.25L143.99 98.54L142.78 95.88L141.52 93.24L140.23 90.63L138.87 88.06L137.46 85.53L135.99 83.04L134.48 80.58L133.07 78.05L132.15 75.22L132.15 72.05L133.62 68.84L136.53 66.57Z"></path>
-</g>
-</svg>
-</span>
-</span>
-</span>
-<span class="baby-grok-bot-pending__label text-[13px]">Thinking</span>
-</div>
-</div>
-<div>
-<div class="flex gap-2.5">
-<span class="size-7 rounded-[7px] flex shrink-0 items-center justify-center" style="background:light-dark(color-mix(in srgb, #ED712E 14%, #ffffff), color-mix(in srgb, #ED712E 22%, #16161a))">
-<div class="relative shrink-0" style="width:20px;height:20px">
-<div class="flex h-full w-full items-center justify-center overflow-visible" style="--fg:#ED712E;--bg:var(--grok-bot-bg-editor, #FFFFFF)">
-<svg aria-hidden="true" class="grok-bot-mark" viewbox="-15 -15 259 259" xmlns="http://www.w3.org/2000/svg">
-<g transform="translate(114.2705 114.2705) scale(0.9230249621491519) translate(-114.2705 -114.2705)">
-<path class="grok-bot-mark__head" d="M221.19 74.09C224.38 82.57 228.52 93.65 230.70 99.56C232.87 105.47 233.23 106.62 234.23 109.55C235.25 112.49 236.01 114.83 236.75 117.17C237.48 119.50 238.10 121.56 238.66 123.56C239.22 125.56 239.70 127.39 240.14 129.17C240.58 130.96 240.94 132.62 241.27 134.25C241.59 135.87 241.87 137.41 242.11 138.91C242.35 140.41 242.52 141.84 242.66 143.24C242.82 144.65 242.93 146.00 242.99 147.32C243.05 148.63 243.08 149.90 243.07 151.15C243.06 152.40 243.00 153.62 242.93 154.81C242.85 155.99 242.72 157.14 242.57 158.29C242.41 159.41 242.21 160.53 242.00 161.61C241.77 162.70 241.51 163.76 241.20 164.80C240.91 165.85 240.57 166.88 240.20 167.88C239.84 168.88 239.43 169.87 238.99 170.85C238.54 171.83 238.07 172.79 237.56 173.72C237.04 174.66 236.50 175.59 235.90 176.50C235.31 177.41 234.69 178.31 234.02 179.20C233.34 180.08 232.64 180.96 231.89 181.82C231.13 182.69 230.35 183.54 229.51 184.38C228.66 185.22 227.79 186.06 226.86 186.89C225.92 187.73 224.95 188.54 223.92 189.36C222.88 190.18 221.79 190.99 220.63 191.80C219.49 192.61 218.30 193.42 217.01 194.24C215.72 195.04 214.38 195.85 212.95 196.67C211.51 197.50 210.02 198.32 208.38 199.17C206.76 200.01 205.07 200.85 203.19 201.75C201.32 202.65 199.35 203.53 197.12 204.52C194.87 205.51 192.62 206.47 189.73 207.64C186.87 208.82 185.76 209.30 179.88 211.57C174.00 213.82 162.94 218.00 154.45 221.19C145.97 224.38 134.90 228.52 128.98 230.70C123.07 232.87 121.92 233.23 118.99 234.23C116.06 235.25 113.71 236.01 111.38 236.75C109.04 237.48 107.00 238.09 104.98 238.66C102.98 239.22 101.16 239.70 99.37 240.14C97.58 240.58 95.92 240.94 94.29 241.27C92.67 241.59 91.13 241.87 89.64 242.11C88.14 242.34 86.70 242.52 85.30 242.66C83.89 242.82 82.55 242.93 81.23 242.98C79.91 243.05 78.64 243.08 77.39 243.07C76.14 243.06 74.92 243.00 73.74 242.92C72.55 242.85 71.40 242.72 70.25 242.57C69.13 242.41 68.02 242.21 66.93 242.00C65.84 241.77 64.78 241.51 63.74 241.20C62.69 240.91 61.66 240.57 60.66 240.20C59.66 239.84 58.67 239.43 57.69 238.99C56.71 238.54 55.76 238.07 54.82 237.56C53.88 237.04 52.95 236.50 52.04 235.90C51.13 235.31 50.23 234.69 49.35 234.02C48.46 233.34 47.58 232.64 46.72 231.89C45.85 231.13 45.01 230.35 44.16 229.51C43.32 228.66 42.48 227.79 41.66 226.85C40.82 225.92 40.00 224.95 39.18 223.92C38.37 222.88 37.55 221.79 36.74 220.63C35.94 219.48 35.13 218.29 34.31 217.01C33.51 215.72 32.69 214.38 31.87 212.95C31.04 211.51 30.23 210.02 29.37 208.38C28.53 206.76 27.69 205.07 26.79 203.19C25.90 201.31 25.01 199.35 24.02 197.12C23.03 194.87 22.07 192.62 20.90 189.73C19.72 186.87 19.24 185.76 16.97 179.89C14.72 174.00 10.54 162.94 7.35 154.45C4.16 145.97 0.02 134.90 -2.16 128.98C-4.33 123.07 -4.69 121.92 -5.69 118.99C-6.71 116.06 -7.47 113.71 -8.21 111.38C-8.94 109.04 -9.55 107.00 -10.12 104.98C-10.68 102.98 -11.16 101.16 -11.60 99.37C-12.03 97.58 -12.40 95.92 -12.73 94.29C-13.05 92.67 -13.32 91.13 -13.56 89.64C-13.79 88.13 -13.97 86.69 -14.12 85.30C-14.28 83.89 -14.38 82.54 -14.44 81.23C-14.51 79.91 -14.53 78.64 -14.52 77.38C-14.52 76.14 -14.46 74.92 -14.38 73.74C-14.30 72.55 -14.18 71.40 -14.03 70.25C-13.87 69.13 -13.67 68.02 -13.45 66.93C-13.23 65.84 -12.97 64.78 -12.66 63.74C-12.37 62.69 -12.03 61.66 -11.66 60.66C-11.29 59.65 -10.89 58.67 -10.45 57.69C-10.00 56.71 -9.53 55.76 -9.02 54.82C-8.50 53.88 -7.96 52.95 -7.36 52.04C-6.77 51.13 -6.15 50.23 -5.48 49.35C-4.80 48.47 -4.10 47.58 -3.35 46.72C-2.59 45.85 -1.81 45.01 -0.96 44.16C-0.12 43.32 0.75 42.48 1.69 41.66C2.62 40.82 3.59 40.00 4.63 39.18C5.66 38.37 6.75 37.55 7.91 36.74C9.06 35.94 10.26 35.12 11.54 34.31C12.82 33.51 14.16 32.70 15.59 31.87C17.03 31.04 18.52 30.23 20.16 29.37C21.79 28.52 23.47 27.69 25.35 26.79C27.25 25.90 29.19 25.01 31.43 24.01C33.67 23.03 35.93 22.07 38.81 20.90C41.67 19.72 42.78 19.24 48.65 16.97C54.55 14.72 65.60 10.54 74.09 7.35C82.57 4.16 93.65 0.02 99.56 -2.16C105.47 -4.33 106.62 -4.69 109.55 -5.69C112.49 -6.71 114.83 -7.47 117.16 -8.21C119.50 -8.94 121.56 -9.55 123.56 -10.12C125.56 -10.68 127.39 -11.16 129.17 -11.60C130.96 -12.03 132.62 -12.40 134.25 -12.73C135.87 -13.05 137.41 -13.32 138.91 -13.56C140.42 -13.80 141.85 -13.97 143.24 -14.12C144.65 -14.28 146.00 -14.38 147.32 -14.45C148.63 -14.51 149.90 -14.53 151.16 -14.52C152.40 -14.52 153.62 -14.46 154.81 -14.39C155.99 -14.30 157.14 -14.18 158.29 -14.03C159.41 -13.87 160.52 -13.67 161.61 -13.45C162.70 -13.23 163.76 -12.97 164.80 -12.66C165.85 -12.37 166.88 -12.03 167.88 -11.66C168.89 -11.29 169.87 -10.89 170.85 -10.45C171.83 -10.00 172.79 -9.53 173.72 -9.02C174.66 -8.50 175.59 -7.96 176.50 -7.36C177.41 -6.77 178.31 -6.15 179.20 -5.48C180.07 -4.80 180.96 -4.10 181.82 -3.35C182.69 -2.59 183.54 -1.81 184.38 -0.96C185.22 -0.12 186.06 0.76 186.89 1.68C187.73 2.62 188.54 3.59 189.36 4.63C190.18 5.66 190.99 6.75 191.80 7.91C192.61 9.05 193.43 10.25 194.24 11.54C195.04 12.82 195.84 14.16 196.67 15.59C197.50 17.03 198.32 18.52 199.17 20.16C200.02 21.79 200.85 23.47 201.75 25.35C202.65 27.24 203.53 29.19 204.53 31.43C205.51 33.67 206.47 35.93 207.64 38.81C208.82 41.67 209.30 42.78 211.57 48.66C213.82 54.55 218.00 65.60 221.19 74.09Z"></path>
-<path class="grok-bot-mark__eye" d="M90.22 79.57L93.03 80.06L95.78 81.07L98.40 82.58L100.75 84.63L102.70 87.11L104.32 89.85L105.77 92.67L107.19 95.52L108.61 98.37L110.01 101.22L111.40 104.08L112.75 106.95L114.08 109.83L115.38 112.74L116.64 115.64L117.86 118.57L118.81 121.57L119.16 124.62L118.83 127.57L117.79 130.20L116.12 132.35L113.94 133.90L111.41 134.78L108.66 134.97L105.86 134.47L103.14 133.33L100.59 131.63L98.36 129.43L96.53 126.84L95.04 124.04L93.74 121.14L92.46 118.23L91.15 115.34L89.83 112.46L88.48 109.57L87.11 106.71L85.73 103.85L84.31 101.00L82.81 98.20L81.35 95.37L80.15 92.45L79.56 89.40L79.79 86.42L80.84 83.80L82.57 81.71L84.84 80.33L87.45 79.63Z"></path>
-<path class="grok-bot-mark__eye" d="M139.90 65.68L143.14 65.72L146.16 66.37L148.90 67.49L151.42 68.97L153.66 70.77L155.59 72.88L157.28 75.20L158.80 77.65L160.24 80.17L161.65 82.70L163.02 85.27L164.33 87.87L165.58 90.50L166.79 93.16L167.93 95.87L169.02 98.60L170.03 101.38L170.98 104.20L171.61 107.17L171.71 110.34L171.21 113.61L169.80 116.86L167.17 119.47L163.85 120.73L160.59 120.81L157.62 120.04L155.02 118.68L152.80 116.88L150.98 114.67L149.51 112.17L148.33 109.50L147.27 106.75L146.23 103.98L145.12 101.25L143.99 98.54L142.78 95.88L141.52 93.24L140.23 90.63L138.87 88.06L137.46 85.53L135.99 83.04L134.48 80.58L133.07 78.05L132.15 75.22L132.15 72.05L133.62 68.84L136.53 66.57Z"></path>
-</g>
-</svg>
-</div>
-</div>
-</span>
-<div class="min-w-0">
-<p class="text-primary flex items-center gap-1.5 text-[13px] leading-[18px]">
-<span class="font-bold">AP Bot</span>
-<span class="text-secondary rounded-[3px] bg-black/5 px-1 text-[10px] leading-[15px] font-semibold dark:bg-white/10">APP</span>
-<span class="text-secondary text-[12px]">9:14 AM</span>
-</p>
-<p class="text-primary text-[13px] leading-[18px] text-pretty">
-                                                                                    On it. Two match. Flagging the third for
-                                                                                    <span class="rounded-[3px] bg-[#1264a3]/10 px-0.5 font-medium whitespace-nowrap text-[#1264a3]">
-                                                                                        @<!-- -->
-                                                                                        alex
-                                                                                    </span>
-                                                                                    .
-                                                                                </p>
-</div>
-</div>
-</div>
-</div>
-<div class="baby-grok-bot-entry-enter">
-<div class="flex gap-2.5">
-<img alt="" class="size-7 rounded-[7px] shrink-0 object-cover" data-nimg="1" decoding="async" height="56" loading="lazy" src="kryft-home/assets/kryft-mark.png" style="color:transparent" width="56"/>
-<div class="min-w-0">
-<p class="text-primary flex items-center gap-1.5 text-[13px] leading-[18px]">
-<span class="font-bold">Alex</span>
-<span class="text-secondary text-[12px]">9:15 AM</span>
-</p>
-<p class="text-primary text-[13px] leading-[18px] text-pretty">Thanks, I’ll take a look.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+</div></div></div>
 </figure>
 </article>
 <article class="flex flex-col overflow-hidden rounded-[28px] bg-[var(--gc-card-surface)] p-6 sm:p-7">
 <h3 class="text-primary text-[24px] leading-[1.15] font-medium tracking-[-0.005em] text-pretty">Fix-first priority list</h3>
 <p class="text-primary/75 mt-2.5 max-w-[52ch] text-[14.5px] leading-[1.5] text-pretty">Ordered by CVSS severity, so the most dangerous issues come first.</p>
-<figure class="mt-auto pt-8">
-<div class="feature-card-stage">
-<div class="feature-card-snippet">
-<div class="relative h-[190px] sm:h-[230px]">
-<div class="absolute inset-x-0 top-0 -bottom-12 overflow-hidden rounded-[12px] bg-background" style="background-image:radial-gradient(130% 110% at 12% 0%, color-mix(in oklab, light-dark(#B792FE, #9159FE) 14%, transparent), transparent 75%), radial-gradient(120% 100% at 92% 100%, color-mix(in oklab, light-dark(#804EE0, #5C39A1) 9%, transparent), transparent 75%), linear-gradient(140deg, color-mix(in oklab, light-dark(#B792FE, #9159FE) 13%, transparent), color-mix(in oklab, light-dark(#804EE0, #5C39A1) 10%, transparent))"></div>
-<div class="absolute inset-x-4 inset-y-0 flex flex-col justify-center gap-2.5 text-[13px] leading-[18px] sm:inset-x-5 sm:gap-3">
-<div class="bg-background rounded-[12px] px-3.5 py-3 shadow-[0_0_0_1px_hsl(var(--border)),0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)] baby-grok-bot-entry-enter">
-<p class="flex items-center gap-1.5 text-[11.5px] leading-4 font-medium">
-<span aria-hidden="true" class="share-template-mark inline-flex shrink-0" style="width:16px;height:16px;--share-coat-light:#A97EFE;--share-coat-dark:#804EE0">
-<span class="grok-bot-lazy marketplace-bot-mark marketplace-bot-mark--flat" style="width:16px;height:16px">
-<svg aria-hidden="true" class="grok-bot-mark" viewbox="-15 -15 259 259" xmlns="http://www.w3.org/2000/svg">
-<g transform="translate(114.2705 114.2705) scale(1.0403973220146152) translate(-114.2705 -114.2705)">
-<path class="grok-bot-mark__head" d="M221.23 74.07C226.83 88.96 229.26 104.98 228.35 120.86C227.48 135.80 223.65 150.55 217.14 164.02C194.82 210.17 144.19 235.89 93.76 226.68C81.80 224.50 70.20 220.40 59.53 214.58C48.04 208.31 37.64 200.05 28.94 190.27C19.60 179.80 12.24 167.61 7.30 154.47C1.70 139.58 -0.73 123.56 0.19 107.68C1.05 92.74 4.88 77.99 11.39 64.52C33.71 18.37 84.34 -7.35 134.77 1.86C146.73 4.04 158.33 8.14 169.00 13.96C180.49 20.23 190.89 28.49 199.59 38.27C208.93 48.74 216.29 60.94 221.23 74.07Z"></path>
-<path class="grok-bot-mark__eye" d="M114.40 49.45L117.68 49.47L120.89 50.12L123.90 51.40L126.58 53.29L128.75 55.74L130.74 58.36L132.67 61.01L134.59 63.67L136.49 66.35L138.35 69.06L140.18 71.78L142.00 74.52L143.78 77.26L145.55 80.03L147.28 82.82L148.81 85.72L149.71 88.87L149.89 92.13L149.32 95.36L148.01 98.37L146.02 100.97L143.47 103.02L140.51 104.41L137.29 105.07L134.02 104.98L130.85 104.17L127.92 102.70L125.36 100.64L123.30 98.10L121.55 95.33L119.76 92.57L117.96 89.83L116.15 87.09L114.30 84.37L112.46 81.67L110.58 78.97L108.68 76.29L106.77 73.62L104.84 70.97L102.97 68.27L101.76 65.23L101.43 61.98L101.99 58.76L103.39 55.80L105.52 53.30L108.17 51.38L111.18 50.09Z"></path>
-<path class="grok-bot-mark__eye" d="M162.75 26.43L165.71 26.73L168.56 27.58L171.28 28.83L173.81 30.37L176.18 32.19L178.32 34.27L180.29 36.51L182.20 38.81L184.06 41.14L185.86 43.52L187.60 45.92L189.30 48.39L190.93 50.88L192.51 53.41L194.03 55.98L195.50 58.58L196.90 61.20L198.23 63.86L199.23 66.68L199.80 69.60L199.77 72.58L198.95 75.42L197.05 77.70L194.30 78.76L191.34 78.55L188.56 77.49L186.06 75.88L183.84 73.88L181.92 71.60L180.29 69.11L178.90 66.47L177.46 63.87L175.98 61.27L174.43 58.72L172.84 56.20L171.20 53.71L169.51 51.25L167.76 48.85L165.96 46.47L164.11 44.12L162.20 41.84L160.24 39.58L158.50 37.16L157.21 34.48L156.69 31.56L157.51 28.74L159.83 26.94Z"></path>
-</g>
-</svg>
-</span>
-</span>
-<span style="color:#7c3aed">Chief of Staff</span>
-</p>
-<p class="text-primary mt-1.5 text-pretty">I noticed you add an exec summary to anything longer than 600 words. Want me to start doing that for you?</p>
-<span class="mt-2.5 flex items-center gap-1.5 text-[12px] font-medium">
-<span class="relative">
-<span class="block rounded-full bg-black px-2.5 py-1 text-white transition-transform duration-150 dark:bg-white dark:text-black">Yes, do that</span>
-<span class="pointer-events-none absolute top-1/2 left-1/2 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none" style="transform:translate(6px, 2px);opacity:1">
-<svg aria-hidden="true" class="h-5 w-4 drop-shadow-sm" viewbox="0 0 16 20">
-<path d="M1.5 1.5v14l3.8-3.6 2.5 5.6 2.3-1-2.5-5.5h5.2L1.5 1.5Z" fill="#0a0a0a" stroke="#ffffff" stroke-linejoin="round" stroke-width="1.2"></path>
-</svg>
-</span>
-</span>
-<span class="text-secondary px-1.5 py-1">Not now</span>
-</span>
+<figure class="mt-auto pt-8" data-kryft-report-figure="priority">
+<div class="feature-card-stage"><div class="feature-card-snippet"><div class="relative h-[190px] sm:h-[230px]">
+
+<div class="absolute inset-x-0 top-0 -bottom-12 overflow-hidden rounded-[12px] bg-background" style="background-image:radial-gradient(130% 110% at 12% 0%, color-mix(in oklab, light-dark(#B792FE, #9159FE) 14%, transparent), transparent 75%), radial-gradient(120% 100% at 92% 100%, color-mix(in oklab, light-dark(#804EE0, #5C39A1) 9%, transparent), transparent 75%), linear-gradient(140deg, color-mix(in oklab, light-dark(#B792FE, #9159FE) 13%, transparent), color-mix(in oklab, light-dark(#804EE0, #5C39A1) 10%, transparent))">
+  <div class="absolute inset-x-4 flex flex-col gap-2.5 text-[12.5px] leading-[18px] sm:inset-x-5 sm:gap-3" style="top:clamp(16px,3vw,32px)">
+    <div class="bg-background rounded-[12px] px-3 py-3 shadow-[0_0_0_1px_hsl(var(--border)),0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+      <p class="flex items-center gap-1.5 text-[11.5px] font-medium text-primary"><span aria-hidden="true" class="inline-flex shrink-0 items-center justify-center" style="border-radius:5px;width:20px;height:20px;background:#eadfff;color:#502d9a"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h12m-12 6h8m-8 6h5 M16 16l2 2 4-4"/></svg></span> Sample fix-first note</p>
+      <p class="text-primary mt-1.5 text-pretty">Patch the OpenSSH finding first, then request a re-scan to verify the fix.</p>
+      <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium">
+        <span class="rounded-full px-2 py-1" style="background:#eadfff;color:#482680">Patch OpenSSH</span>
+        <span class="text-secondary px-1.5 py-1">Then re-scan</span>
+      </div>
+    </div>
+    <div class="flex h-7 items-center gap-2">
+      <span aria-hidden="true" class="inline-flex shrink-0 items-center justify-center" style="border-radius:5px;width:20px;height:20px;background:#eadfff;color:#502d9a"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h12m-12 6h8m-8 6h5 M16 16l2 2 4-4"/></svg></span>
+      <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium" style="background:#eadfff;color:#482680"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg> Suggested next step</span>
+    </div>
+  </div>
 </div>
-<div class="flex h-7 items-center gap-2 baby-grok-bot-entry-enter">
-<span aria-hidden="true" class="share-template-mark inline-flex shrink-0" style="width:20px;height:20px;--share-coat-light:#A97EFE;--share-coat-dark:#804EE0">
-<span class="grok-bot-lazy marketplace-bot-mark marketplace-bot-mark--flat" style="width:20px;height:20px">
-<svg aria-hidden="true" class="grok-bot-mark" viewbox="-15 -15 259 259" xmlns="http://www.w3.org/2000/svg">
-<g transform="translate(114.2705 114.2705) scale(1.0403973220146152) translate(-114.2705 -114.2705)">
-<path class="grok-bot-mark__head" d="M221.23 74.07C226.83 88.96 229.26 104.98 228.35 120.86C227.48 135.80 223.65 150.55 217.14 164.02C194.82 210.17 144.19 235.89 93.76 226.68C81.80 224.50 70.20 220.40 59.53 214.58C48.04 208.31 37.64 200.05 28.94 190.27C19.60 179.80 12.24 167.61 7.30 154.47C1.70 139.58 -0.73 123.56 0.19 107.68C1.05 92.74 4.88 77.99 11.39 64.52C33.71 18.37 84.34 -7.35 134.77 1.86C146.73 4.04 158.33 8.14 169.00 13.96C180.49 20.23 190.89 28.49 199.59 38.27C208.93 48.74 216.29 60.94 221.23 74.07Z"></path>
-<path class="grok-bot-mark__eye" d="M114.40 49.45L117.68 49.47L120.89 50.12L123.90 51.40L126.58 53.29L128.75 55.74L130.74 58.36L132.67 61.01L134.59 63.67L136.49 66.35L138.35 69.06L140.18 71.78L142.00 74.52L143.78 77.26L145.55 80.03L147.28 82.82L148.81 85.72L149.71 88.87L149.89 92.13L149.32 95.36L148.01 98.37L146.02 100.97L143.47 103.02L140.51 104.41L137.29 105.07L134.02 104.98L130.85 104.17L127.92 102.70L125.36 100.64L123.30 98.10L121.55 95.33L119.76 92.57L117.96 89.83L116.15 87.09L114.30 84.37L112.46 81.67L110.58 78.97L108.68 76.29L106.77 73.62L104.84 70.97L102.97 68.27L101.76 65.23L101.43 61.98L101.99 58.76L103.39 55.80L105.52 53.30L108.17 51.38L111.18 50.09Z"></path>
-<path class="grok-bot-mark__eye" d="M162.75 26.43L165.71 26.73L168.56 27.58L171.28 28.83L173.81 30.37L176.18 32.19L178.32 34.27L180.29 36.51L182.20 38.81L184.06 41.14L185.86 43.52L187.60 45.92L189.30 48.39L190.93 50.88L192.51 53.41L194.03 55.98L195.50 58.58L196.90 61.20L198.23 63.86L199.23 66.68L199.80 69.60L199.77 72.58L198.95 75.42L197.05 77.70L194.30 78.76L191.34 78.55L188.56 77.49L186.06 75.88L183.84 73.88L181.92 71.60L180.29 69.11L178.90 66.47L177.46 63.87L175.98 61.27L174.43 58.72L172.84 56.20L171.20 53.71L169.51 51.25L167.76 48.85L165.96 46.47L164.11 44.12L162.20 41.84L160.24 39.58L158.50 37.16L157.21 34.48L156.69 31.56L157.51 28.74L159.83 26.94Z"></path>
-</g>
-</svg>
-</span>
-</span>
-<span class="bg-background inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-medium" style="color:#7c3aed">
-<svg aria-hidden="true" class="size-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 12 12">
-<path d="M2.5 6.2 5 8.5l4.5-5"></path>
-</svg>
-                                                                Saved to memory
-                                                            </span>
-</div>
-</div>
-</div>
-</div>
-</div>
+</div></div></div>
 </figure>
 </article>
 </div>
@@ -1682,5 +1506,5 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 </div>
 </div>
 </div>
-<script src="kryft-home/preview.js"></script><script src="kryft-home/motion.js"></script><script src="kryft-home/kryft-scan-demo.js"></script><script src="kryft-home/kryft-quarterly.js"></script><script src="kryft-home/kryft-gallery.js"></script><script src="kryft-home/kryft-booking.js"></script><script src="kryft-home/release.js"></script></body>
+<script src="kryft-home/preview.js"></script><script src="kryft-home/motion.js"></script><script src="kryft-home/kryft-scan-demo.js?v=workspace1"></script><script src="kryft-home/kryft-quarterly.js"></script><script src="kryft-home/kryft-gallery.js"></script><script src="kryft-home/kryft-booking.js"></script><script src="kryft-home/release.js"></script></body>
 </html>
