@@ -26,3 +26,46 @@
     });
   });
 })();
+
+(() => {
+  const panel = document.querySelector('[data-kryft-sample-cta]');
+  if (!panel) return;
+  const picker = panel.querySelector('[data-sample-choice]');
+  const prompt = panel.querySelector('[data-prompt]');
+  const go = panel.querySelector('[data-sample-go]');
+  const choices = {
+    scan: ['Show me what an external scan finds.', 'scan'],
+    report: ['Show me which findings to fix first.', 'report'],
+    rescan: ['Show me what changed after a fix.', 're-scan'],
+  };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer, visible = false;
+  function refresh(animate) {
+    const key = Object.hasOwn(choices,picker.value) ? picker.value : 'scan';
+    const [text,name] = choices[key];
+    const chars = Array.from(text);
+    go.href = 'index.html?demo=' + key + '#app';
+    go.setAttribute('aria-label','Open the sample ' + name);
+    clearTimeout(timer);
+    prompt.removeAttribute('data-typing');
+    if (!animate || reduced.matches || document.hidden) {prompt.textContent = text; return;}
+    let count = 5;
+    prompt.dataset.typing = '';
+    const draw = () => {
+      prompt.textContent = chars.slice(0,count++).join('');
+      if (count <= chars.length) timer = setTimeout(draw,24);
+      else prompt.removeAttribute('data-typing');
+    };
+    draw();
+  }
+  picker.closest('label').hidden = false;
+  picker.addEventListener('change', () => refresh(visible));
+  reduced.addEventListener?.('change', () => refresh(false));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || visible) return;
+      visible = true; observer.disconnect(); refresh(true);
+    },{threshold:.33});
+    observer.observe(panel);
+  }
+})();
