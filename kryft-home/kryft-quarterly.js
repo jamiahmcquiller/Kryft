@@ -44,18 +44,49 @@
       ctx.fillStyle=light;ctx.fillRect(-size,-size,2*size,2*size);ctx.restore();
     }
     const mix=(rgb,a)=>'rgba('+rgb.join(',')+','+a+')';
-    const x=r*(1+Math.cos(hue+clock*.75)*.75), y=r*(.78+Math.sin(hue+clock*.61)*.31);
-    glow(x,y,1.24,r*.44,[[0,'#faffffdd'],[.12,'#f6fff0b0'],[.32,mix(palette,.66)],[.64,mix(palette,.18)],[1,mix(palette,0)]]);
-    glow(r*(.91+Math.sin(clock*.32+hue)*.42),r*(1.38+Math.cos(clock*.5)*.18),.78,r*.75,[[0,mix(palette,.31)],[.53,mix(palette,.11)],[1,mix(palette,0)]]);
+    // The reflection follows the curved shell, rather than crossing its face.
+    const rimAngle=3.86+Math.sin(clock*.51+hue*.36)*.8+Math.sin(clock*.26)*.67;
+    const breathe=.83+.17*Math.sin(clock*2.2+hue);
+    function reflection(at, radius, length, width, colors, intensity) {
+      ctx.save();
+      ctx.translate(r,r);
+      ctx.rotate(at);
+      ctx.scale(1,length/width);
+      const spread=ctx.createRadialGradient(radius,0,0,radius,0,width);
+      for (const [stop,rgb,alpha] of colors) spread.addColorStop(stop,mix(rgb,alpha*intensity));
+      ctx.fillStyle=spread;
+      ctx.fillRect(radius-width,-width,width*2,width*2);
+      ctx.restore();
+    }
+    reflection(rimAngle-.13,r*.83,r*.55,r*.28,[
+      [0,palette,.28],[.53,palette,.15],[1,palette,0]
+    ],breathe);
+    reflection(rimAngle,r*.87,r*.52,r*.16,[
+      [0,[255,231,219],.96],[.29,palette,.78],[.55,[232,108,154],.32],[1,palette,0]
+    ],breathe);
+    reflection(rimAngle+.08,r*.99,r*.51,r*.091,[
+      [0,[107,217,249],.56],[.51,[80,181,237],.20],[1,palette,0]
+    ],breathe);
+    reflection(rimAngle+2.96,r*.93,r*.44,r*.17,[
+      [0,[217,151,142],.54],[.39,palette,.28],[1,palette,0]
+    ],1);
+    // Muted interior caustics drift at a different speed from the outer shell.
+    const drift=clock*.44+hue;
+    glow(r*(.86+.25*Math.cos(drift)),r*(1.07+.28*Math.sin(drift)),1.18,r*.57,[
+      [0,mix(palette,.23)],[.48,mix(palette,.13)],[1,mix(palette,0)]
+    ]);
+    glow(r*(1.36-.36*Math.sin(drift*.8)),r*(.84+.32*Math.cos(drift*.9)),.71,r*.39,[
+      [0,'#d78a7054'],[.35,'#b8708843'],[1,'#b8708800']
+    ]);
     for (const [sx,sy,sz,size,kind,phase] of stars) {
       const depth=sz*cs+sx*sn;
       if(depth<.015) continue;
       const px=sx*cs-sz*sn, py=sy;
       const glint=.62+.38*Math.sin(phase*17+clock*(.9+phase));
-      const alpha=glint*(.14+.72*depth);
+      const alpha=glint*(.17+.72*depth);
       const rad=size*(.54+.58*depth);
       const xx=(1+.975*px)*r, yy=(1+.975*py)*r;
-      if (rad>1.55) glow(xx,yy,1,rad*2.8,[[0,mix([235,248,255],alpha*.48)],[1,'#faffff00']]);
+      if (rad>1.37) glow(xx,yy,1,rad*2.8,[[0,mix([235,248,255],alpha*.48)],[1,'#faffff00']]);
       ctx.fillStyle=mix(kind>.81?palette:[235,248,255],alpha);
       ctx.beginPath();ctx.ellipse(xx,yy,rad,rad*(.66+depth*.34),0,0,Math.PI*2);ctx.fill();
     }
