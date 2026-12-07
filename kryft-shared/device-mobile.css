@@ -139,3 +139,39 @@ html:not(.dark) body > .grok-com > .grok-home { background:var(--kn-bg)!importan
   .kn-menu.kn-fullscreen .kn-direct[hidden] {display:none!important}
   .kn-menu.kn-fullscreen .kn-sales-fallback:not([hidden]) {border-top:1px solid var(--kn-line)}
 }
+
+/* Desktop menu panel is positioned outside page-specific headers to avoid clipping. */
+.kn-desktop-dropdown[hidden] {display:none!important}
+.kn-desktop-dropdown {
+ display:block;position:fixed;z-index:10040;width:min(595px,calc(100vw - 24px));
+ max-height:min(72vh,600px);overflow:auto;overscroll-behavior:contain;
+ border:1px solid var(--kn-line);border-radius:17px;
+ background:var(--kn-bg);color:var(--kn-fg);box-shadow:0 10px 30px #0002;
+ text-align:left;font:inherit;box-sizing:border-box;
+}
+.kn-desktop-columns {display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:7px;padding:7px}
+.kn-desktop-links {display:grid;gap:1px;align-content:start}
+.kn-desktop-links a {display:block;padding:10px 11px;border-radius:9px;text-decoration:none;color:inherit}
+.kn-desktop-links a:is(:hover,:focus-visible,.kn-desktop-selected) {background:var(--kn-hover)}
+.kn-desktop-links strong,.kn-desktop-links small {display:block}
+.kn-desktop-links strong {font-size:12px;font-weight:600;line-height:1.2}
+.kn-desktop-links small {font-size:13px;line-height:1.35;margin-top:4px;font-weight:400}
+.kn-desktop-scene {
+ min-height:155px;display:flex;flex-direction:column;justify-content:end;align-items:stretch;gap:15px;
+ border-radius:12px;padding:15px;background:color-mix(in srgb,var(--kn-hover) 66%,var(--kn-bg));
+}
+.kn-desktop-preview-label {font-size:12px;align-self:flex-end;background:var(--kn-hover);padding:7px 10px;border-radius:12px}
+.kn-desktop-preview {
+ border:1px solid var(--kn-line);border-radius:15px;background:var(--kn-bg);padding:12px 13px;
+ box-shadow:0 8px 17px -12px #0005;
+}
+.kn-desktop-preview > :is(small,strong,p) {display:block;margin:0}
+.kn-desktop-preview small {font-size:10.5px;opacity:.7}
+.kn-desktop-preview strong {font-size:15px;margin:3px 0}
+.kn-desktop-preview p {font-size:12.5px;line-height:1.4}
+.kn-desktop-footer {display:flex;gap:8px;align-items:center;border-top:1px solid var(--kn-line);padding:12px 13px;color:inherit;text-decoration:none}
+.kn-desktop-footer strong,.kn-desktop-footer small {font-size:12px}
+.kn-desktop-footer small {opacity:.68}
+.kn-desktop-footer span {margin-inline-start:auto}
+.kn-desktop-dropdown a:focus-visible {outline:2px solid currentColor;outline-offset:-3px}
+@media(max-width:1023px){.kn-desktop-dropdown{display:none!important}}
