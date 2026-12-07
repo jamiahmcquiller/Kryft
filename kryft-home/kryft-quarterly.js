@@ -3,6 +3,7 @@
   if (!section) return;
   const orb = section.querySelector('.kq-orb');
   const canvas = orb.querySelector('canvas');
+  const art = orb.querySelector('img');
   let ctx;
   try { ctx = canvas.getContext('2d'); } catch { /* The original artwork is the fallback. */ }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -13,7 +14,12 @@
     'A previously reported website configuration issue was no longer visible in the comparison.',
     'The public-facing service is still visible. It carries forward so it doesn’t get lost between scans.',
   ];
-  const colors = [[130,198,245],[247,169,81],[110,226,200],[197,150,247]];
+  const treatments = [
+    {main:[244,184,89], accent:[175,173,255], shade:[53,31,16], tint:-29, rim:5.5},
+    {main:[255,125,191], accent:[93,226,239], shade:[55,22,50], tint:12, rim:3.55},
+    {main:[108,167,255], accent:[178,236,106], shade:[18,33,66], tint:91, rim:5.15},
+    {main:[62,225,177], accent:[255,129,151], shade:[17,54,43], tint:144, rim:.19},
+  ];
   const title = i => buttons[i].querySelector('.kq-quarter-note').textContent;
   const meta = section.querySelector('[data-kq-meta]');
   const heading = section.querySelector('[data-kq-title]');
@@ -29,12 +35,13 @@
   function render() {
     if (!ctx) return;
     const r=canvas.width/2;
-    const palette=colors[selected];
+    const {main:palette,accent,shade:tint,rim}=treatments[selected];
     const angle=.65+clock*.46, cs=Math.cos(angle), sn=Math.sin(angle);
     ctx.clearRect(0,0,2*r,2*r);
     ctx.globalCompositeOperation='source-over';
     const shade=ctx.createRadialGradient(r*.77,r*.65,r*.22,r,r,r);
-    shade.addColorStop(0,'#06070913');shade.addColorStop(.83,'#0a080e6e');shade.addColorStop(1,'#11101506');
+    shade.addColorStop(0,'rgba('+tint.join(',')+',.25)');
+    shade.addColorStop(.72,'#05050974');shade.addColorStop(1,'#110d1799');
     ctx.fillStyle=shade;ctx.fillRect(0,0,2*r,2*r);
     ctx.globalCompositeOperation='screen';
     function glow(x,y,stretch,size,stops) {
@@ -45,7 +52,7 @@
     }
     const mix=(rgb,a)=>'rgba('+rgb.join(',')+','+a+')';
     // The reflection follows the curved shell, rather than crossing its face.
-    const rimAngle=3.86+Math.sin(clock*.51+hue*.36)*.8+Math.sin(clock*.26)*.67;
+    const rimAngle=rim+Math.sin(clock*.51+hue*.36)*.8+Math.sin(clock*.26)*.67;
     const breathe=.83+.17*Math.sin(clock*2.2+hue);
     function reflection(at, radius, length, width, colors, intensity) {
       ctx.save();
@@ -61,22 +68,44 @@
     reflection(rimAngle-.13,r*.83,r*.55,r*.28,[
       [0,palette,.28],[.53,palette,.15],[1,palette,0]
     ],breathe);
-    reflection(rimAngle,r*.87,r*.52,r*.16,[
-      [0,[255,231,219],.96],[.29,palette,.78],[.55,[232,108,154],.32],[1,palette,0]
+    reflection(rimAngle,r*.87,r*.57,r*.21,[
+      [0,[255,231,219],.96],[.29,palette,.78],[.55,accent,.47],[1,palette,0]
     ],breathe);
     reflection(rimAngle+.08,r*.99,r*.51,r*.091,[
-      [0,[107,217,249],.56],[.51,[80,181,237],.20],[1,palette,0]
+      [0,accent,.64],[.51,accent,.23],[1,palette,0]
     ],breathe);
     reflection(rimAngle+2.96,r*.93,r*.44,r*.17,[
       [0,[217,151,142],.54],[.39,palette,.28],[1,palette,0]
     ],1);
+    // Short prismatic ribbons stretch down the curved surface from the rim.
+    const spectrum=[[233,122,137],[248,208,113],[154,231,191],[108,183,253],[174,154,252]];
+    const curl=.14*Math.sin(clock*1.24+hue);
+    ctx.save();
+    ctx.translate(r,r);
+    ctx.rotate(rimAngle+.16);
+    ctx.lineCap='round';
+    ctx.filter='blur(2.5px)';
+    for(let i=0;i<spectrum.length;i++) {
+      const shift=(i-2)*r*.027;
+      const spec=ctx.createLinearGradient(r*.95,0,r*.46,0);
+      spec.addColorStop(0,mix(spectrum[i],0));
+      spec.addColorStop(.19,mix(spectrum[i],.33*breathe));
+      spec.addColorStop(.46,mix(spectrum[i],.49*breathe));
+      spec.addColorStop(1,mix(spectrum[i],0));
+      ctx.strokeStyle=spec;ctx.lineWidth=r*.032;
+      ctx.beginPath();
+      ctx.moveTo(r*.98,r*.24+shift);
+      ctx.bezierCurveTo(r*.8,r*(.21+curl)+shift,r*.65,-r*.12+shift,r*.46,-r*.23+shift);
+      ctx.stroke();
+    }
+    ctx.restore();
     // Muted interior caustics drift at a different speed from the outer shell.
     const drift=clock*.44+hue;
     glow(r*(.86+.25*Math.cos(drift)),r*(1.07+.28*Math.sin(drift)),1.18,r*.57,[
       [0,mix(palette,.23)],[.48,mix(palette,.13)],[1,mix(palette,0)]
     ]);
     glow(r*(1.36-.36*Math.sin(drift*.8)),r*(.84+.32*Math.cos(drift*.9)),.71,r*.39,[
-      [0,'#d78a7054'],[.35,'#b8708843'],[1,'#b8708800']
+      [0,mix(accent,.27)],[.35,mix(accent,.17)],[1,mix(accent,0)]
     ]);
     for (const [sx,sy,sz,size,kind,phase] of stars) {
       const depth=sz*cs+sx*sn;
@@ -112,6 +141,7 @@
       if (reduced.matches || !ctx) button.removeAttribute('aria-label');
       else button.setAttribute('aria-label',`Q${i+1}: ${title(i)}. ${i===selected && playing?'Pause':'Play'} orb animation`);
     });
+    if(ctx) art.style.filter=`brightness(.54) saturate(.84) hue-rotate(${treatments[selected].tint}deg)`;
     render();
     schedule();
   }
