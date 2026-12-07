@@ -16,6 +16,7 @@ CHECKOUT = {
     "basic": (299, "5kQ3cugFu4rXakpae50x203"),
     "standard": (399, "8x27sK1KAgaFcsx1Hz0x200"),
     "premium": (499, "6oUdR83SIcYt649cmd0x204"),
+    "re-scan": (149, "bJe5kCah61fLgINgCt0x201"),
     "quarterly-monitoring": (129, "7sYfZgblabUpgIN85X0x202"),
 }
 MENU = ["Products", "Business", "Developer", "Resources"]
@@ -94,10 +95,6 @@ def run_matrix(browser, base, width, theme):
                     assert button.count() == 1, (stem, plan)
                     assert button.get_attribute("href") == "https://buy.stripe.com/" + key, (stem, plan)
                     assert f"${amount}" in card.inner_text(), (stem, plan)
-                rescan = page.locator("#plan-re-scan")
-                assert "$149" in rescan.inner_text()
-                assert not rescan.locator('a[href^="https://buy.stripe.com/"]').count()
-                assert rescan.locator('[aria-disabled="true"]').inner_text() == "Checkout unavailable"
                 assert page.locator('a[href^="https://buy.stripe.com/"]').count() == len(CHECKOUT)
             if stem in LEGACY:
                 scores = page.locator("main :is(p,label,summary,small,h1,h2,h3)").evaluate_all(CONTRAST)
