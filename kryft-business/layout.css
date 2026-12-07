@@ -257,3 +257,32 @@
 }
 @media(max-width:420px) {.kpe-mascot-control {top:9px;right:11px}}
 @media(prefers-reduced-motion:reduce) {.kpe-mascot-control {display:none!important}}
+
+/* Gray Ajar takes the old visual slot: dip, tilt, spring back, and settle. */
+.kpe-team-art-a .kpe-gray-ajar {position:absolute;left:-9px;bottom:-32px;width:183px;height:auto;aspect-ratio:1;overflow:visible;pointer-events:none}
+.kpe-gray-card .kpe-mascot-control {top:auto;right:12px;bottom:8px}
+.kpe-gray-ajar .gray-ajar-body {transform-origin:119px 144px;animation:gray-ajar-rock 3.7s cubic-bezier(.39,.02,.30,1) infinite}
+.kpe-gray-ajar .gray-ajar-eyes {transform-origin:96px 91px;animation:gray-ajar-look 3.7s ease-in-out infinite}
+.kpe-gray-ajar .gray-ajar-door {transform-origin:187px 154px;animation:gray-ajar-edge 3.7s cubic-bezier(.39,.02,.30,1) infinite}
+@keyframes gray-ajar-rock {
+ 0%,100% {transform:none}
+ 12% {transform:translate(-2px,5px) rotate(-6deg) scale(.96)}
+ 27%,34% {transform:translate(-1px,16px) rotate(13deg) scale(.81)}
+ 52% {transform:translate(0,-5px) rotate(-2deg) scale(1.035)}
+ 62%,81% {transform:none}
+ 93% {transform:translate(2px,-1px) rotate(-10deg) scale(1.015)}
+}
+@keyframes gray-ajar-look {
+ 0%,100% {transform:none}
+ 14%,34% {transform:translate(-4px,8px) scale(1.15,.65)}
+ 52%,81% {transform:none}
+ 94% {transform:translate(7px,-2px) rotate(-9deg)}
+}
+@keyframes gray-ajar-edge {
+ 0%,100% {transform:none}
+ 27%,34% {transform:translate(2px,2px) rotate(3deg)}
+ 53%,81% {transform:none}
+ 94% {transform:translate(3px,-1px) rotate(-2deg)}
+}
+.kpe-gray-ajar:not([data-mascot-active]) [class^="gray-ajar-"] {animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.kpe-gray-ajar [class^="gray-ajar-"]{animation:none!important}}

@@ -53,29 +53,34 @@
 })();
 
 (() => {
-  const art = document.querySelector('[data-kryft-mascots]');
-  const control = document.querySelector('[data-mascot-control]');
-  if (!art || !control) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = !('IntersectionObserver' in window);
-  let paused = false;
-  function sync() {
-    const label = paused ? 'Resume character motion' : 'Pause character motion';
-    art.toggleAttribute('data-mascot-active', visible && !paused && !reduced.matches && !document.hidden);
-    control.hidden = reduced.matches;
-    control.toggleAttribute('data-paused', paused);
-    control.setAttribute('aria-label', label);
-    control.title = label;
-  }
-  control.addEventListener('click', () => { paused = !paused; sync(); });
-  reduced.addEventListener?.('change', sync);
-  document.addEventListener('visibilitychange', sync);
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= .18;
-      sync();
-    }, {threshold:.18});
-    observer.observe(art);
-  }
-  sync();
+  const instances = new Map();
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const state = instances.get(entry.target);
+      if (!state) continue;
+      state.visible = entry.intersectionRatio >= .18;
+      state.sync();
+    }
+  }, {threshold:.18}) : null;
+  document.querySelectorAll('[data-kryft-mascots]').forEach(art => {
+    const control = art.closest('.kpe-mascot-card')?.querySelector('[data-mascot-control]');
+    if (!control) return;
+    const name = control.dataset.mascotName || 'character motion';
+    const state = {visible:!observer, paused:false, sync() {
+      const label = (state.paused ? 'Resume ' : 'Pause ') + name;
+      art.toggleAttribute('data-mascot-active', state.visible && !state.paused && !reduced.matches && !document.hidden);
+      control.hidden = reduced.matches;
+      control.toggleAttribute('data-paused', state.paused);
+      control.setAttribute('aria-label', label);
+      control.title = label;
+    }};
+    instances.set(art,state);
+    control.addEventListener('click', () => { state.paused = !state.paused; state.sync(); });
+    observer?.observe(art);
+    state.sync();
+  });
+  const syncAll = () => instances.forEach(state => state.sync());
+  reduced.addEventListener?.('change', syncAll);
+  document.addEventListener('visibilitychange', syncAll);
 })();
