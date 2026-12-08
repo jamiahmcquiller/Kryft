@@ -12,10 +12,13 @@
 [data-kryft-quarterly] .kq-stage {display:grid;place-items:center;min-width:0;padding-inline:clamp(0px,2.5vw,44px);}
 [data-kryft-quarterly] .kq-orb {
   width:min(100%,420px);aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;
-  background:#130f10; box-shadow:0 0 0 1px #4b293d66;
+  background:#130f10; box-shadow:0 0 0 1px #4b293d66;position:relative;
 }
-[data-kryft-quarterly] .kq-orb-image {height:100%;}
-[data-moon-ready="true"] .kq-orb-image {visibility:hidden;}
+[data-kaeru-moon-mini] {background:#100a10;}
+:is(.kq-orb,[data-kaeru-moon-mini]) > img {
+  display:block;position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;
+}
+[data-moon-ready="true"] > img {visibility:hidden;}
 .kq-orb-surface {visibility:hidden;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 [data-moon-ready="true"] .kq-orb-surface {visibility:visible;}
 #kq-timeline .kq-buttons {gap:4px;margin:12px 0 15px;}
