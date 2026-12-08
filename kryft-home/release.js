@@ -44,7 +44,7 @@
     const key = Object.hasOwn(choices,picker.value) ? picker.value : 'scan';
     const [text,name] = choices[key];
     const chars = Array.from(text);
-    go.href = 'index.html?demo=' + key + '#app';
+    go.href = './?demo=' + key + '#app';
     go.setAttribute('aria-label','Open the sample ' + name);
     clearTimeout(timer);
     prompt.removeAttribute('data-typing');

@@ -7,11 +7,11 @@
 
   const sections = [
     ['Products', [
-      ['Scan', 'Find external vulnerabilities.', 'index.html#app'],
-      ['Report', 'Get a plain-language fix-first list.', 'index.html#bot'],
-      ['Re-scan', 'Check that your fixes held.', 'index.html#build'],
-      ['Quarterly monitoring', 'Check for new exposure each quarter.', 'index.html#voice'],
-      ['Sample gallery', 'See a scan, report, and re-scan.', 'index.html#image-video'],
+      ['Scan', 'Find external vulnerabilities.', './#app'],
+      ['Report', 'Get a plain-language fix-first list.', './#bot'],
+      ['Re-scan', 'Check that your fixes held.', './#build'],
+      ['Quarterly monitoring', 'Check for new exposure each quarter.', './#voice'],
+      ['Sample gallery', 'See a scan, report, and re-scan.', './#image-video'],
       ['Book a scan', 'Choose a package and authorize your scope.', 'pricing.html#assess'],
     ]],
     ['Business', [
@@ -157,11 +157,11 @@
   const models = {
     products: {
       name:'Products', items:[
-        ['Scan','Find external vulnerabilities.','index.html#app','Recorded sample','External exposure overview'],
-        ['Report','Get a plain-language fix-first list.','index.html?demo=report#app','Sample report','Know what to fix first'],
-        ['Re-scan','Check that your fixes held.','index.html?demo=rescan#app','Sample comparison','See what changed after a fix'],
-        ['Quarterly','Check for new exposures each quarter.','index.html#voice','Quarterly monitoring','New, resolved, and still open'],
-        ['Sample gallery','See what you get before you book.','index.html#image-video','Sample work','Scan, report, and re-scan'],
+        ['Scan','Find external vulnerabilities.','./#app','Recorded sample','External exposure overview'],
+        ['Report','Get a plain-language fix-first list.','./?demo=report#app','Sample report','Know what to fix first'],
+        ['Re-scan','Check that your fixes held.','./?demo=rescan#app','Sample comparison','See what changed after a fix'],
+        ['Quarterly','Check for new exposures each quarter.','./#voice','Quarterly monitoring','New, resolved, and still open'],
+        ['Sample gallery','See what you get before you book.','./#image-video','Sample work','Scan, report, and re-scan'],
       ],
       footer:['Book a scan','Compare the scan packages.','pricing.html#assess'],
     },
@@ -185,7 +185,7 @@
       name:'Resources', items:[
         ['Help Center','Read about assessments and reports.','resources.html','Help Center','Find an answer before you book'],
         ['Browse topics','Explore common questions by topic.','resources.html#help-topics','Guides and topics','Scope, reporting, and follow-up'],
-        ['Sample gallery','Review example deliverables.','index.html#image-video','Sample work','See what a report looks like'],
+        ['Sample gallery','Review example deliverables.','./#image-video','Sample work','See what a report looks like'],
       ],
       footer:['Written authorization','Learn what you need to approve.','pricing.html#written-authorization'],
     },
