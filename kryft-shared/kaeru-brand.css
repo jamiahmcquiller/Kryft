@@ -65,9 +65,9 @@ body,.grok-home.min-h-dvh{background-color:var(--kaeru-page)!important;color:var
 .dark #plan-premium{border-color:var(--kaeru-jade)!important}
 .kd-page a.kd-solid{background-color:var(--kaeru-accent);color:var(--kaeru-accent-ink);border-color:var(--kaeru-accent)}
 :where(a,button,input,summary):focus-visible{outline-color:var(--kaeru-focus)}
-.kaeru-header-logo,.kaeru-compact-logo{object-fit:contain;background:#21191a}
+.kaeru-header-logo,.kaeru-compact-logo{object-fit:contain;background:transparent}
 .kaeru-header-logo{border-radius:4px}
-.kaeru-compact-logo,.kd-rail-brand .kryft-mark,#kryft-footer .kryft-footer-mark{
+.kd-rail-brand .kryft-mark,#kryft-footer .kryft-footer-mark{
   object-fit:contain;border-radius:4px;background:#21191a
 }
 :root:not(.dark) #kryft-footer .kryft-footer-mark,.dark [data-business-nav] .kryft-mark{filter:none}
@@ -83,3 +83,5 @@ main a.bg-primary[href="#app"],a.release-action[href="#app"]{
 [data-preview-product="bots"] .grok-bot-mark[style*="#ff781f"]{--bot-color:var(--kaeru-gold)!important}
 [data-preview-product="bots"] .grok-bot-mark[style*="#00c771"]{--bot-color:var(--kaeru-jade)!important}
 [data-preview-product="bots"] .grok-bot-mark[style*="#a679f5"]{--bot-color:var(--kaeru-sakura)!important}
+/* Keep the pale details readable against the white header. */
+:root:not(.dark) img.kaeru-header-logo{filter:brightness(.72) contrast(1.08)!important}
