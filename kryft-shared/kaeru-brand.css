@@ -84,4 +84,9 @@ main a.bg-primary[href="#app"],a.release-action[href="#app"]{
 [data-preview-product="bots"] .grok-bot-mark[style*="#00c771"]{--bot-color:var(--kaeru-jade)!important}
 [data-preview-product="bots"] .grok-bot-mark[style*="#a679f5"]{--bot-color:var(--kaeru-sakura)!important}
 /* Keep the pale details readable against the white header. */
-:root:not(.dark) img.kaeru-header-logo{filter:brightness(.72) contrast(1.08)!important}
+/* Give the complete transparent wordmark room to read within the existing header. */
+img.kaeru-header-logo{width:62px;height:34px;object-fit:contain}
+:root:not(.dark) img.kaeru-header-logo{
+  filter:brightness(.65) contrast(1.18) drop-shadow(0 0 .36px #574343)!important;
+}
+@media(max-width:360px){img.kaeru-header-logo{width:56px;height:31px}}
