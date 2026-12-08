@@ -82,7 +82,12 @@ def check_sample_gallery(page, base):
         assert enlarged.evaluate("(img) => img.src") == base + "kryft-home/assets/" + asset
         assert enlarged.get_attribute("alt") == card.locator("img").get_attribute("alt")
         expect(dialog.get_by_role("button", name="Close", exact=True)).to_be_focused()
+        dialog.evaluate("""node => {
+            delete node.dataset.testClosed;
+            node.addEventListener('close', () => { node.dataset.testClosed = 'true'; }, {once: true});
+        }""")
         page.keyboard.press("Escape")
+        expect(gallery.locator("dialog")).to_have_attribute("data-test-closed", "true")
         expect(dialog).not_to_be_visible()
         expect(card).to_be_focused()
 
