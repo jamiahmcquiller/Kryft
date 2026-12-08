@@ -83,5 +83,5 @@ main a.bg-primary[href="#app"],a.release-action[href="#app"]{
 [data-preview-product="bots"] .grok-bot-mark[style*="#ff781f"]{--bot-color:var(--kaeru-gold)!important}
 [data-preview-product="bots"] .grok-bot-mark[style*="#00c771"]{--bot-color:var(--kaeru-jade)!important}
 [data-preview-product="bots"] .grok-bot-mark[style*="#a679f5"]{--bot-color:var(--kaeru-sakura)!important}
-/* Use a simple blossom at navigation size; keep the original artwork for sharing. */
-img.kaeru-header-logo, img.kaeru-compact-logo{width:28px;height:28px;flex:none}
+/* Keep the pale details readable against the white header. */
+:root:not(.dark) img.kaeru-header-logo{filter:brightness(.72) contrast(1.08)!important}
