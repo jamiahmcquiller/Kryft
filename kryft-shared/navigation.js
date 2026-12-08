@@ -21,6 +21,7 @@
       ['Sample work', 'See what comes back after a scan.', 'business.html#sample-work'],
     ]],
     ['Developer', [
+      ['Developer overview', 'Browse offline examples and integration notes.', 'developers.html'],
       ['Integration inquiries', 'Talk to Kryft about your workflow.', 'contact-sales.html'],
       ['Documentation and support', 'Browse scan and reporting guides.', 'resources.html#help-topics'],
     ]],
@@ -150,7 +151,7 @@
    still own their existing desktop menus; the mobile menu is independent. */
 (() => {
   const header = document.querySelector('[data-kryft-topnav]');
-  const list = header?.querySelector('nav[aria-label="Sections"]');
+  const list = header?.querySelector('[aria-label="Sections"]');
   const triggers = [...(list?.querySelectorAll('a[data-card]') || [])];
   if (!triggers.length) return;
 
@@ -176,6 +177,7 @@
     },
     developer: {
       name:'Developer', items:[
+        ['Developer overview','Browse offline examples and integration notes.','developers.html','Developer preview','See the example workflows'],
         ['Integration inquiries','Talk to Kryft about your workflow.','contact-sales.html','Integration inquiries','Tell us what you need'],
         ['Documentation and support','Browse scan and reporting guidance.','resources.html#help-topics','Documentation','Get help with Kryft'],
       ],

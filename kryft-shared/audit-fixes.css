@@ -1,0 +1,24 @@
+/* Theme corrections for the older marketing views. */
+.kn-legacy-page {--ka-copy:#555555}
+.dark .kn-legacy-page {--ka-copy:#aeaaa6}
+.kn-legacy-page :is(main,footer) :is(p,small){color:var(--ka-copy)}
+.kn-legacy-page :is(main,footer) :is(h1,h2,h3){color:var(--kl-ink)}
+.kn-legacy-page .help-contact{background:var(--kl-surface);border-color:var(--kl-border)}
+.kn-legacy-page .salesform :is(input,select,textarea){border-color:var(--kl-muted)}
+.kn-legacy-page .salesform :is(input,textarea)::placeholder{color:var(--ka-copy);opacity:1}
+.kn-legacy-page .salesactions{flex-wrap:wrap}
+.kn-legacy-page .salesactions small{text-align:start}
+.kn-legacy-page .salesactions button:disabled{opacity:.64;cursor:not-allowed}
+.kn-legacy-page #sales-email[hidden]{display:none}
+[data-kryft-legacy="scan"] #scan h1{font-size:clamp(36px,4vw,52px);line-height:1.08;letter-spacing:-.045em;margin:10px 0}
+[data-kryft-legacy="scan"] #scan > p a{text-decoration:underline;text-underline-offset:3px}
+[data-kryft-legacy="scan"] .metric b{color:var(--kl-ink)}
+.kn-legacy-page [data-kryft-topnav] .links a[aria-current="page"]{font-weight:650;color:var(--kl-ink)}
+@media(max-width:1023px){
+  .kn-legacy-page [data-kryft-topnav]{min-height:58px;flex-wrap:nowrap}
+  .kn-legacy-page [data-kryft-topnav] > div:not(.links){margin-left:auto}
+}
+@media(max-width:480px){
+  .kn-legacy-page [data-kryft-topnav]{padding-inline:16px}
+  .kn-legacy-page [data-kryft-topnav] > div:not(.links) a:not(.btn){display:none}
+}

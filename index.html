@@ -54,7 +54,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 <link rel="stylesheet" href="kryft-home/kryft-booking.css?v=plan-view1">
 <link rel="stylesheet" href="kryft-home/kryft-footer.css">
 <link rel="canonical" href="https://jamiahmcquiller.github.io/Kryft/"><link rel="stylesheet" href="kryft-home/release.css?v=sample-cta1">
-<link rel="stylesheet" href="kryft-shared/device-mobile.css?v=desktop-hover1"><script src="kryft-shared/navigation.js?v=desktop-hover1" defer></script>
+<link rel="stylesheet" href="kryft-shared/device-mobile.css?v=desktop-hover1"><script src="kryft-shared/navigation.js?v=site-audit2" defer></script>
 <style id="kryft-service-visual-fidelity">
 #product-grid-preview { --gc-bg-brand:#0d8aff; }
 #product-grid-preview [data-preview-product] [class~="bg-background"] { background:#fbfbfa; }
@@ -115,8 +115,8 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 <button type="button" data-kryft-menu-button aria-label="Open menu" aria-expanded="false" aria-controls="kryft-device-nav"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
 </div>
 </div>
-<div id="kryft-device-nav" class="kn-menu" role="navigation" aria-label="Mobile navigation" hidden><a href="index.html" aria-current="page">Home</a><a href="products.html">Products</a><a href="business.html">Business</a><a href="resources.html">Resources</a><a href="pricing.html">Pricing</a><a href="contact-sales.html">Contact Sales</a></div></header>
-<div class="flex-1 overflow-x-clip">
+<div id="kryft-device-nav" class="kn-menu" role="navigation" aria-label="Mobile navigation" hidden><a href="index.html" aria-current="page">Home</a><a href="index.html#products">Products</a><a href="business.html">Business</a><a href="resources.html">Resources</a><a href="pricing.html">Pricing</a><a href="contact-sales.html">Contact Sales</a></div></header>
+<div class="flex-1 overflow-x-clip"><main id="main">
 <header class="mx-auto w-full max-w-[1200px] px-6 sm:px-8 pt-28 sm:pt-32 kryft-front-hero">
 <div>
 <div class="text-secondary mb-7 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px]" style="opacity:1;transform:none">
@@ -335,7 +335,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 <span class="absolute -right-12 -bottom-20 block">
 <div aria-hidden="true" class="relative block shrink-0" style="width:260px;height:260px">
 <div style="position:absolute;inset:0;border-radius:50%;overflow:hidden;clip-path:circle(50% at 50% 50%);-webkit-clip-path:circle(50% at 50% 50%);mask-image:radial-gradient(closest-side, #000 calc(100% - 0.5px), transparent);-webkit-mask-image:radial-gradient(closest-side, #000 calc(100% - 0.5px), transparent)">
-<img class="kryft-card-orb-art" src="kryft-home/assets/quarterly-orb.png" alt="" width="260" height="260" loading="lazy" decoding="async"/>
+<img class="kryft-card-orb-art" src="kryft-home/assets/quarterly-orb.webp" alt="" width="260" height="260" loading="lazy" decoding="async"/>
 </div>
 <div style="position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0.35;box-shadow:inset 0 1px 1px rgba(255,255,255,0.7), inset 0 -1px 1px rgba(255,255,255,0.45), inset 0 0 0 1px rgba(255,255,255,0.22), inset 0 0 15.6px rgba(255,255,255,0.18)"></div>
 </div>
@@ -1065,7 +1065,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 <div class="kq-player">
 <div class="kq-stage" aria-hidden="true">
 <div class="kq-orb">
-<img class="kq-orb-image" src="kryft-home/assets/quarterly-orb.png" alt="" width="840" height="840" loading="lazy" decoding="async">
+<img class="kq-orb-image" src="kryft-home/assets/quarterly-orb.webp" alt="" width="840" height="840" loading="lazy" decoding="async">
 <canvas class="kq-orb-surface" width="480" height="480"></canvas>
 </div>
 </div>
@@ -1141,7 +1141,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
 <div class="mt-8 sm:mt-10" style="opacity:1;transform:none">
 <div class="mb-4 flex flex-col gap-2 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
 <p class="text-primary text-[15px] font-medium leading-6">External scan packages and follow-up options</p>
-<p class="text-secondary text-[13px] leading-5">Scanning starts only after written authorization.</p>
+<p class="text-secondary text-[13px] leading-5">Checkout opens on Stripe. Payment does not replace written authorization.</p>
 </div>
 <div class="kryft-home-plan-grid grid gap-x-3 gap-y-6 pt-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
 <div>
@@ -1326,7 +1326,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
                                                 </span>
 <span class="text-secondary text-[13px]">/re-scan</span>
 </p>
-<a class="inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-sm font-[550] leading-[1.4] tracking-[-0.2px] transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/30 h-10 px-4 ring-1 ring-inset ring-primary/[0.12] text-primary hover:bg-primary/[0.05] mt-5 w-full" href="https://buy.stripe.com/bJe5kCah61fLgINgCT0x201">Book re-scan</a>
+<a class="inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-sm font-[550] leading-[1.4] tracking-[-0.2px] transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/30 h-10 px-4 ring-1 ring-inset ring-primary/[0.12] text-primary hover:bg-primary/[0.05] mt-5 w-full" href="https://buy.stripe.com/bJe5kCah61fLgINgCt0x201">Book re-scan</a>
 </header>
    <div class="pt-4">
    <p class="font-display text-primary mt-2 text-[24px] font-[525] leading-7">Verify your fixes</p>
@@ -1459,6 +1459,7 @@ header.grok-home{background:var(--bg)!important;border-bottom:1px solid var(--li
     </nav>
   </div>
 </section>
+</main>
 <footer id="kryft-footer" class="mx-auto w-full max-w-[1200px] px-6 sm:px-8 mt-20 pb-10 sm:mt-24">
 <div aria-hidden="true" class="relative h-px w-full bg-border"><span class="bg-primary absolute left-0 top-0 h-px w-2"></span></div>
 <div class="flex flex-col gap-3 border-b border-border py-5 text-[14px] leading-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
