@@ -7,7 +7,7 @@ from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit, unquote
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("index", "business", "developers", "pricing", "contact-sales", "resources", "scan", "products")
@@ -58,6 +58,35 @@ def fixture_site():
             worker.join()
 
 
+def check_sample_gallery(page, base):
+    gallery = page.locator("[data-kryft-gallery]")
+    featured = gallery.locator("[data-kg-name]")
+    dialog = gallery.get_by_role("dialog")
+    for label, asset in (
+        ("Sample scan", "sample-scan.svg"),
+        ("Sample report", "sample-report.svg"),
+        ("Sample re-scan", "sample-rescan.svg"),
+    ):
+        card = gallery.locator(f'button[data-sample="{label}"]')
+        card.focus()
+        expect(card).to_be_focused()
+        if card.get_attribute("aria-haspopup") != "dialog":
+            page.keyboard.press("Enter")
+            expect(featured).to_have_text(label)
+            expect(card).to_have_attribute("aria-haspopup", "dialog")
+            expect(dialog).not_to_be_visible()
+        page.keyboard.press("Enter")
+        expect(dialog).to_be_visible()
+        expect(dialog.get_by_role("heading", name=label, exact=True)).to_be_visible()
+        enlarged = dialog.get_by_role("img")
+        assert enlarged.evaluate("(img) => img.src") == base + "kryft-home/assets/" + asset
+        assert enlarged.get_attribute("alt") == card.locator("img").get_attribute("alt")
+        expect(dialog.get_by_role("button", name="Close", exact=True)).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(dialog).not_to_be_visible()
+        expect(card).to_be_focused()
+
+
 def run_matrix(browser, base, width, theme):
     context = browser.new_context(viewport={"width": width, "height": 950},
                                   color_scheme=theme, reduced_motion="reduce")
@@ -88,6 +117,8 @@ def run_matrix(browser, base, width, theme):
             assert page.locator('meta[property="og:image"]').count() == 1, stem
             anchors[stem + ".html"] = set(page.locator("[id]").evaluate_all("(nodes)=>nodes.map(e=>e.id)"))
 
+            if stem == "index":
+                check_sample_gallery(page, base)
             if stem in {"index", "pricing"}:
                 for plan, (amount, key) in CHECKOUT.items():
                     card = page.locator("#plan-" + plan)
