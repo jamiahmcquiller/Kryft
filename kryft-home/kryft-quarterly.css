@@ -12,9 +12,8 @@
 [data-kryft-quarterly] .kq-stage {display:grid;place-items:center;min-width:0;padding-inline:clamp(0px,2.5vw,44px);}
 [data-kryft-quarterly] .kq-orb {
   width:min(100%,420px);aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;
-  background:#130f10; box-shadow:0 0 0 1px #4b293d66;position:relative;
+  position:relative;
 }
-[data-kaeru-moon-mini] {background:#100a10;}
 :is(.kq-orb,[data-kaeru-moon-mini]) > img {
   display:block;position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;
 }

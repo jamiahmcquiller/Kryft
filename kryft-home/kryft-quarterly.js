@@ -21,18 +21,13 @@
     let running = true, visible = !('IntersectionObserver' in window);
     let frame = 0, elapsed = 0, lastFrame = 0, previous = 0;
     let phase = mini ? Math.PI * .83 : starts[0];
-    let seed = 531;
-    const rand = () => ((seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-    const stars = Array.from({length:55}, () => [rand()*n,rand()*n,rand()]);
     const clamp = x => Math.max(0, Math.min(1, x));
-    const bg = document.createElement('canvas');
-    bg.width = bg.height = n;
 
     function draw() {
       if (!points) return;
       const angle = phase + elapsed * (mini ? .000195 : .000235);
       const sx = Math.sin(angle) * .97, sy = -.24, sz = -Math.cos(angle) * .97;
-      ctx.drawImage(bg,0,0);
+      ctx.clearRect(0,0,n,n);
       const data = pixels.data;
       for (const [i,x,y,z,r,g,b,a] of points) {
         // Illuminate one projected sphere. Its curved terminator comes from
@@ -68,7 +63,7 @@
     art.onload = () => {
       try {
         canvas.width = canvas.height = n;
-        ctx = canvas.getContext('2d',{alpha:false});
+        ctx = canvas.getContext('2d');
         const layer = document.createElement('canvas');
         layer.width = layer.height = n;
         surface = layer.getContext('2d');
@@ -80,14 +75,6 @@
           if (!a) continue;
           const x=(px+.5-mid)/radius, y=(py+.5-mid)/radius;
           coords.push([i,x,y,Math.sqrt(Math.max(0,1-x*x-y*y)),pixels.data[i],pixels.data[i+1],pixels.data[i+2],a]);
-        }
-        const g = bg.getContext('2d');
-        const sky = g.createRadialGradient(mid,mid,0,mid,mid,mid);
-        sky.addColorStop(0,'#28121a'); sky.addColorStop(1,'#0e0a10');
-        g.fillStyle = sky; g.fillRect(0,0,n,n);
-        for (const [x,y,s] of stars) {
-          g.fillStyle = `rgba(235,198,191,${.13 + .36*s})`;
-          g.beginPath(); g.arc(x,y,.35+.7*s,0,2*Math.PI); g.fill();
         }
         points = coords;
         draw();
