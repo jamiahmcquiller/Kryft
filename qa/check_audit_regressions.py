@@ -92,6 +92,46 @@ def check_sample_gallery(page, base):
         expect(card).to_be_focused()
 
 
+def check_sample_demo(page):
+    demo = page.locator(".kryft-demo")
+    tablist = demo.get_by_role("tablist", name="Kryft sample demo")
+    scan, report, rescan = [tablist.get_by_role("tab", name=n, exact=True)
+                            for n in ("Scan", "Report", "Re-scan")]
+    expect(demo.get_by_text("Sample only. This demo does not run a live scan or contact the target.")).to_be_visible()
+    scan.focus()
+    for key, tab, label in (
+        ("ArrowRight", report, "Report"),
+        ("ArrowRight", rescan, "Re-scan"),
+        ("ArrowRight", scan, "Scan"),
+        ("ArrowLeft", rescan, "Re-scan"),
+        ("Home", scan, "Scan"),
+        ("End", rescan, "Re-scan"),
+    ):
+        page.keyboard.press(key)
+        expect(tab).to_be_focused()
+        expect(tab).to_have_attribute("aria-selected", "true")
+        expect(tab).to_have_attribute("tabindex", "0")
+        assert tablist.locator('[role="tab"][aria-selected=true]').count() == 1
+        assert tablist.locator('[role="tab"][tabindex="0"]').count() == 1
+        expect(demo.get_by_role("tabpanel", name=label, exact=True)).to_be_visible()
+        assert demo.get_by_role("tabpanel").count() == 1
+    page.keyboard.press("Tab")
+    expect(demo.get_by_role("tabpanel", name="Re-scan")).to_be_focused()
+    expect(demo.get_by_text("This example shows how a fix would appear in a re-scan.")).to_be_visible()
+    expect(demo.get_by_text("✓ Fixed", exact=True)).to_be_visible()
+
+    report.click()
+    expect(demo.locator(".kd-bars li strong")).to_have_text(["0", "0", "4", "10", "27"])
+    expect(demo.get_by_role("heading", name="Report overview")).to_be_visible()
+
+    scan.click()
+    demo.get_by_role("button", name="Replay sample").click()
+    expect(demo.locator("[data-demo-status]")).to_have_text("Sample replay complete. 41 findings.")
+    expect(demo.locator(".kd-steps li[data-state=done]")).to_have_count(4)
+    expect(demo.locator(".kd-steps li[data-state=running]")).to_have_count(0)
+    expect(demo.get_by_role("tabpanel", name="Scan", exact=True).get_by_text("41 findings", exact=True)).to_be_visible()
+
+
 def run_matrix(browser, base, width, theme):
     context = browser.new_context(viewport={"width": width, "height": 950},
                                   color_scheme=theme, reduced_motion="reduce")
@@ -123,6 +163,7 @@ def run_matrix(browser, base, width, theme):
             anchors[stem + ".html"] = set(page.locator("[id]").evaluate_all("(nodes)=>nodes.map(e=>e.id)"))
 
             if stem == "index":
+                check_sample_demo(page)
                 check_sample_gallery(page, base)
             if stem in {"index", "pricing"}:
                 for plan, (amount, key) in CHECKOUT.items():
