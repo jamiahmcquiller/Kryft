@@ -286,3 +286,54 @@
 }
 .kpe-gray-ajar:not([data-mascot-active]) [class^="gray-ajar-"] {animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.kpe-gray-ajar [class^="gray-ajar-"]{animation:none!important}}
+
+/* Keep the full character group in its own lane within the existing Scan artwork. */
+#business-cards .kpv-notices {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(70px,28%,145px);
+  grid-template-rows:auto auto;
+  align-content:end;
+  align-items:start;
+  gap:12px clamp(5px,2%,12px);
+}
+#business-cards .kpv-notices .kb-scan-notice {
+  grid-area:1 / 1;
+  min-width:0;
+  width:min(100%,355px);
+}
+#business-cards .kpv-notices .kb-scan-checks {
+  grid-area:2 / 1;
+  min-width:0;
+  width:min(calc(100% - 8px),343px);
+  margin:0 0 0 8px;
+}
+#business-cards .kpv-notices .kpe-mascots {
+  grid-area:1 / 2 / 3;
+  position:relative;
+  inset:auto;
+  align-self:end;
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  justify-items:center;
+  align-items:end;
+  gap:2px;
+  padding:4px 3px 3px;
+}
+#business-cards .kpe-mascots .kaeru-character {
+  position:static;
+  width:100%;
+  height:auto;
+  max-width:64px;
+}
+#business-cards .kpe-mascots .kaeru-character[data-figure="kaeru"] {
+  grid-column:1 / -1;
+  width:78%;
+  max-width:102px;
+}
+@media(max-width:380px) {
+  #business-cards .kpv-notices .kb-scan-notice {padding-inline:8px;gap:6px}
+  #business-cards .kpv-notices .kb-scan-checks {margin-inline-start:0;width:100%;padding-inline:7px}
+}
