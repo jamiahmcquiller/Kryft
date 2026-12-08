@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="KAERU cherry blossom">
+ <style>
+ .petals{fill:#ba2c38}.seed{stroke:#fff}.center{fill:#d3af35}
+ @media(prefers-color-scheme:dark){.petals{fill:#e5afbc}.seed{stroke:#21191a}}
+ </style>
+ <g class="petals">
+  <path id="petal" d="M24 25C18 21 13 14 14 8c.6-3.5 3-5.5 6-6l4 5.8L28 2c3 .5 5.4 2.5 6 6 1 6-4 13-10 17Z"/>
+  <use href="#petal" transform="rotate(72 24 24)"/>
+  <use href="#petal" transform="rotate(144 24 24)"/>
+  <use href="#petal" transform="rotate(216 24 24)"/>
+  <use href="#petal" transform="rotate(288 24 24)"/>
+ </g>
+ <g class="seed" fill="none" stroke-width="1.55" stroke-linecap="round">
+  <path d="M24 24v-8m0 8 7.6-2.5m-7.6 2.5 4.7 6.5M24 24l-4.7 6.5M24 24l-7.6-2.5"/>
+ </g><circle class="center" cx="24" cy="24" r="2.8"/>
+</svg>
