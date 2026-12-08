@@ -21,14 +21,14 @@
   @keyframes kaeru-wave{0%,30%,75%,100%{transform:none}38%,56%{transform:rotate(-9deg)}47%,66%{transform:rotate(3deg)}}
 }
 
-/* Ink and paper treatment from the owner's reference; decorative, not a status signal. */
+/* Graphite ink and paper treatment from the owner's reference; decorative, not a status signal. */
 .kaeru-character{
-  --kaeru-art-ink:#355443;
-  --kaeru-art-wash:#e8f0e6;
-  --kaeru-art-detail:#adcbb1;
+  --kaeru-art-ink:#414746;
+  --kaeru-art-wash:#f7f5ef;
+  --kaeru-art-detail:#e1e4df;
 }
 .dark .kaeru-character{
-  --kaeru-art-ink:#bdd7bd;
-  --kaeru-art-wash:#25372d;
-  --kaeru-art-detail:#5e8268;
+  --kaeru-art-ink:#e6e8e0;
+  --kaeru-art-wash:#29302e;
+  --kaeru-art-detail:#505955;
 }

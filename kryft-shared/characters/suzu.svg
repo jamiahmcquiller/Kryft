@@ -1,10 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Suzu, a jade-ink bell with a Mount Fuji engraving">
- <g class="kaeru-character-body" fill="var(--kaeru-art-wash,#dce7da)" stroke="var(--kaeru-art-ink,#355443)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Suzu, a wind bell with a bow, Fuji landscape and blossom wish tag">
+ <g class="kaeru-character-body" fill="var(--kaeru-art-wash,#f7f5ef)" stroke="var(--kaeru-art-ink,#414746)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
   <g class="kaeru-jingle">
-   <path d="M119 88c-17-17-20-46-5-48 15-3 25 18 11 44" fill="none"/>
-   <path d="M119 84c-32 0-54 21-59 46l-5 24-15 19q-3 7 8 7h142q11 0 8-7l-15-19-5-24c-5-25-27-46-59-46Z"/>
-   <path fill="none" stroke-width="4" d="M61 151q58 13 116 0m-93-14 37-33 40 32m-52-20 12 5 13-5"/>
-   <path fill="var(--kaeru-art-detail,#98bb9d)" stroke-width="5" d="M102 180h34q-3 17-17 17t-17-17Z"/>
+   <path d="M120 57C104 47 103 18 116 14c15-5 20 25 4 43Zm-1 0C98 37 75 39 79 53c2 13 22 13 40 4Zm2 0c21-20 44-18 40-4-2 13-22 13-40 4Z" fill="none"/>
+   <path d="M110 74c-4-11 2-19 10-19s14 8 10 19" fill="none"/>
+   <path d="M120 73c-36 0-59 28-68 63l-5 19c-2 10 29 21 73 21s75-11 73-21l-5-19c-9-35-32-63-68-63Z"/>
+   <path fill="none" stroke-width="4" d="M53 151q67-24 134 0m-91-32 26-25 30 27m-39-18 9 5 8-6"/>
+   <path fill="none" stroke-width="3.4" d="M59 127q9 3 17-3 11-8 20 0 5 5-1 8-5 2-7-2m14 0q9-4 17 3 8 6 16 3m21-3q10-8 18 1l8 5"/>
+   <path d="m104 175 45 6-12 49-47-7Z" fill="var(--kaeru-art-detail,#e1e4df)" stroke-width="5"/>
+   <path d="M120 158v29" fill="none" stroke-width="4"/><circle cx="120" cy="172" r="4.5" fill="var(--kaeru-art-ink,#414746)" stroke="none"/>
+   <path d="M120 204c-11-10-5-16 1-7 7-8 13-2 4 7 11-1 14 7 4 8 1 10-7 11-9 1-3 10-10 7-8-2-10-2-8-10 2-7Z" fill="var(--kaeru-art-ink,#414746)" stroke="none"/>
   </g>
  </g>
 </svg>

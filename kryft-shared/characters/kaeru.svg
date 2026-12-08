@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="KAERU, a seated jade frog drawn in bold ink">
- <g class="kaeru-character-body" fill="var(--kaeru-art-wash,#dce7da)" stroke="var(--kaeru-art-ink,#355443)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="KAERU, a seated frog with stylized cloud waves">
+ <g class="kaeru-character-body" fill="var(--kaeru-art-wash,#f7f5ef)" stroke="var(--kaeru-art-ink,#414746)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
   <path d="M57 141c-15 3-34 26-35 45-1 19 16 25 35 25h25m101-70c15 3 34 26 35 45 1 19-16 25-35 25h-25"/>
   <path d="M71 132c-15 13-24 32-19 49 4 16 20 23 38 28 16 4 44 4 60 0 18-5 34-12 38-28 5-17-4-36-19-49"/>
   <path d="M55 94c-5-7-8-15-6-24 2-14 14-24 27-22 11 1 17 8 21 17 15-4 31-4 46 0 4-9 10-16 21-17 13-2 25 8 27 22 2 9-1 17-6 24 13 12 23 27 17 40-4 10-19 16-33 23l-49 29-49-29c-14-7-29-13-33-23-6-13 4-28 17-40Z"/>
   <g class="kaeru-blink" fill="none" stroke-width="5"><path d="M61 78q10-14 21-1m76 0q11-13 21 1"/></g>
   <path fill="none" d="M55 124q65-38 130 0m-130 0 5 3m125-3-5 3"/>
-  <path fill="var(--kaeru-art-ink,#355443)" stroke="none" d="M110 102a3 3 0 1 0 0-6 3 3 0 0 0 0 6m20 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+  <path fill="var(--kaeru-art-ink,#414746)" stroke="none" d="M110 102a3 3 0 1 0 0-6 3 3 0 0 0 0 6m20 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
   <path fill="none" stroke-width="4" opacity=".78" d="M57 174q18 1 35 21m91-21q-18 1-35 21m-37 12 9 5 9-5"/>
+   <g fill="none" stroke-width="3.8"><path d="M96 167q11-9 19-7-2-12 9-15 11-3 14 6 1 5-5 7-5 1-6-2m10 5q11-5 21 0m-47 13q13-7 22-5"/></g>
  </g>
 </svg>
