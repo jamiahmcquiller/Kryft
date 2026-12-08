@@ -1,20 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="KAERU, a jade frog with a vermilion cord and gold bell">
- <defs>
-  <linearGradient id="frog-glaze" x2="0.85" y2="1"><stop stop-color="#cbdac0"/><stop offset=".48" stop-color="#98bb9d"/><stop offset="1" stop-color="#4f775e"/></linearGradient>
-  <linearGradient id="frog-bell" x2=".8" y2="1"><stop stop-color="#ffe489"/><stop offset="1" stop-color="#b88625"/></linearGradient>
- </defs>
- <ellipse cx="120" cy="210" rx="91" ry="11" fill="#21191a" opacity=".14"/>
- <g class="kaeru-character-body" stroke="#294a39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-  <path fill="#729e7e" d="M70 149c-23-2-42 11-47 27-3 13 11 28 30 28h37m80-55c23-2 42 11 47 27 3 13-11 28-30 28h-37"/>
-  <path fill="url(#frog-glaze)" d="M72 118c-25-12-23-47-2-58 16-9 34-1 43 13h14c9-14 27-22 43-13 21 11 23 46-2 58 13 12 22 27 22 44 0 36-30 46-70 46s-70-10-70-46c0-17 9-32 22-44Z"/>
-  <path fill="#e4ebd8" stroke="none" d="M120 137c36 0 55 16 54 36-1 21-22 31-54 31s-53-10-54-31c-1-20 18-36 54-36Z"/>
-  <path fill="none" stroke="#f7f5e7" opacity=".55" d="M64 85c6-12 17-16 25-14m61 0c10-4 21 3 26 11"/>
-  <g class="kaeru-blink" fill="none" stroke="#23382b" stroke-width="5"><path d="M73 98q9-12 19 0m56 0q10-12 19 0"/></g>
-  <path fill="none" d="M101 116q19 13 38 0"/>
-  <path fill="#e5afbc" stroke="none" opacity=".9" d="M67 111q12-5 19 3-3 8-17 5-7-2-2-8Zm106 0q-12-5-19 3 3 8 17 5 7-2 2-8Z"/>
-  <path fill="none" stroke="#7f2630" stroke-width="9" d="M66 137q54 37 108 0"/>
-  <path fill="none" stroke="#d15554" stroke-width="3" d="M66 135q54 36 108 0"/>
-  <g class="kaeru-jingle" stroke="#81591f" stroke-width="3"><circle cx="120" cy="172" r="12" fill="url(#frog-bell)"/><path d="M109 171h22m-11 4v6" fill="none"/><circle cx="120" cy="176" r="2" fill="#81591f"/></g>
-  <path fill="none" stroke="#365b43" d="M66 192q-10 2-15 9m123-9q10 2 15 9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="KAERU, a seated jade frog drawn in bold ink">
+ <g class="kaeru-character-body" fill="var(--kaeru-art-wash,#dce7da)" stroke="var(--kaeru-art-ink,#355443)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M57 141c-15 3-34 26-35 45-1 19 16 25 35 25h25m101-70c15 3 34 26 35 45 1 19-16 25-35 25h-25"/>
+  <path d="M71 132c-15 13-24 32-19 49 4 16 20 23 38 28 16 4 44 4 60 0 18-5 34-12 38-28 5-17-4-36-19-49"/>
+  <path d="M55 94c-5-7-8-15-6-24 2-14 14-24 27-22 11 1 17 8 21 17 15-4 31-4 46 0 4-9 10-16 21-17 13-2 25 8 27 22 2 9-1 17-6 24 13 12 23 27 17 40-4 10-19 16-33 23l-49 29-49-29c-14-7-29-13-33-23-6-13 4-28 17-40Z"/>
+  <g class="kaeru-blink" fill="none" stroke-width="5"><path d="M61 78q10-14 21-1m76 0q11-13 21 1"/></g>
+  <path fill="none" d="M55 124q65-38 130 0m-130 0 5 3m125-3-5 3"/>
+  <path fill="var(--kaeru-art-ink,#355443)" stroke="none" d="M110 102a3 3 0 1 0 0-6 3 3 0 0 0 0 6m20 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+  <path fill="none" stroke-width="4" opacity=".78" d="M57 174q18 1 35 21m91-21q-18 1-35 21m-37 12 9 5 9-5"/>
  </g>
 </svg>
