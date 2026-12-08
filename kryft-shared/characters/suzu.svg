@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Suzu, a gold bell with a sakura charm">
+ <defs>
+  <linearGradient id="suzu-gold" x1=".15" y1=".06" x2=".86" y2="1"><stop stop-color="#ffedaa"/><stop offset=".47" stop-color="#d3af35"/><stop offset="1" stop-color="#a96a29"/></linearGradient>
+ </defs>
+ <ellipse cx="120" cy="211" rx="66" ry="10" fill="#21191a" opacity=".14"/>
+ <g class="kaeru-character-body" stroke-linecap="round" stroke-linejoin="round">
+  <g class="kaeru-jingle">
+   <path fill="none" stroke="#8e2e36" stroke-width="11" d="M120 79c-19-24-20-47-2-50 14-3 26 13 17 31l-10 17"/>
+   <path fill="none" stroke="#e57271" stroke-width="3" d="M118 71c-13-19-14-37 0-40"/>
+   <path fill="url(#suzu-gold)" stroke="#795323" stroke-width="4.5" d="M120 78c-38 0-66 26-66 61v19c0 31 28 50 66 50s66-19 66-50v-19c0-35-28-61-66-61Z"/>
+   <path fill="none" stroke="#fff0b6" stroke-width="4" opacity=".85" d="M67 132c5-18 17-29 29-34"/>
+   <path fill="#945f24" opacity=".55" d="M59 157q61 21 122 0v11q-60 21-122 0z"/>
+   <path fill="none" stroke="#ffe3a0" stroke-width="3" d="M59 157q61 21 122 0"/>
+   <g class="kaeru-blink" fill="none" stroke="#5a361d" stroke-width="4.5"><path d="M84 132q7-9 15 0m42 0q8-9 15 0"/></g>
+   <path d="M111 143q9 9 18 0m-9 33v19" fill="none" stroke="#70451e" stroke-width="4"/><circle cx="120" cy="179" r="4.5" fill="#70451e"/>
+   <g transform="translate(171 94)" fill="#e5afbc" stroke="#8f4c58" stroke-width="2.5"><path d="M0-5c-10-14 0-23 7-12 8-10 18-2 12 8 12 0 14 12 3 15 7 11-2 20-11 12-5 11-17 7-17-5-13 1-17-11-6-16Z"/><circle cx="6" cy="3" r="3.5" fill="#d3af35" stroke="none"/></g>
+  </g>
+ </g>
+</svg>

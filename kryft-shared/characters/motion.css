@@ -1,0 +1,22 @@
+.kaeru-character{display:block;width:100%;height:100%;overflow:visible}
+.kpe-mascot.kaeru-character,.kpe-gray-ajar.kaeru-character{height:auto}
+.kpe-gray-ajar.kaeru-character{filter:grayscale(1)}
+@media (prefers-reduced-motion:no-preference){
+  .kaeru-character :is(.kaeru-blink,.kaeru-jingle,.kaeru-paw,.kaeru-character-body){
+    transform-box:fill-box;transform-origin:center;
+    animation-play-state:paused;
+  }
+  .kaeru-character-body{animation:kaeru-idle 5.7s ease-in-out infinite paused}
+  .kaeru-blink{animation:kaeru-blink 6s linear infinite paused}
+  .kaeru-jingle{animation:kaeru-jingle 6.4s ease-in-out infinite paused;transform-origin:center top}
+  .kaeru-paw{animation:kaeru-wave 5.8s ease-in-out infinite paused;transform-origin:right bottom}
+  .kaeru-character[data-figure="maneki"] :is(.kaeru-blink,.kaeru-character-body){animation-delay:-1.8s}
+  .kaeru-character[data-figure="suzu"] .kaeru-character-body{animation-delay:-.8s}
+  .motion-active .kaeru-character :is(.kaeru-blink,.kaeru-jingle,.kaeru-paw,.kaeru-character-body),
+  .kpe-mascots[data-mascot-active] .kaeru-character :is(.kaeru-blink,.kaeru-jingle,.kaeru-paw,.kaeru-character-body),
+  .kaeru-character[data-mascot-active] :is(.kaeru-blink,.kaeru-jingle,.kaeru-paw,.kaeru-character-body){animation-play-state:running}
+  @keyframes kaeru-idle{0%,100%{transform:none}44%{transform:translateY(-6px) rotate(-1.5deg)}70%{transform:translateY(-2px) rotate(1deg)}}
+  @keyframes kaeru-blink{0%,39%,44%,82%,87%,100%{transform:scaleY(1)}42%,85%{transform:scaleY(.12)}}
+  @keyframes kaeru-jingle{0%,34%,61%,100%{transform:none}43%{transform:rotate(-5deg)}51%{transform:rotate(4deg)}}
+  @keyframes kaeru-wave{0%,30%,75%,100%{transform:none}38%,56%{transform:rotate(-9deg)}47%,66%{transform:rotate(3deg)}}
+}
