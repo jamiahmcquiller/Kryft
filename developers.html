@@ -10,15 +10,15 @@
   <script src="kryft-shared/device-theme.js"></script>
   <link rel="stylesheet" href="kryft-shared/device-mobile.css?v=desktop-hover1">
   <link rel="stylesheet" href="kryft-developers/page.css">
-  <script src="kryft-shared/navigation.js?v=clean-home1" defer></script>
+  <script src="kryft-shared/navigation.js?v=pretty-routes1" defer></script>
   <script src="kryft-developers/page.js" defer></script>
 <link rel="stylesheet" href="kryft-shared/kaeru-brand.css?v=jade-symbol1"></head>
 <body class="kd-page">
 <a class="kd-skip" href="#main">Skip to content</a>
 <header class="kd-top" data-kryft-topnav>
   <a class="kd-logo" href="./" aria-label="KAERU home"><img class="kaeru-header-logo" src="kryft-shared/kaeru-logo.webp" width="62" height="34" alt=""></a>
-  <nav class="kd-nav" aria-label="Sections"><a data-card="products" href="./#app">Products</a><a data-card="enterprise" href="business.html">Business</a><a data-card="developer" href="developers.html" aria-current="page">Developer</a><a data-card="resources" href="resources.html">Resources</a><a href="pricing.html">Pricing</a></nav>
-  <div class="kd-head-actions"><a class="kd-contact" href="contact-sales.html">Contact Sales</a><a class="kd-pill kn-cta" href="scan.html">Try KAERU</a><button type="button" data-kryft-menu-button aria-label="Open menu" aria-expanded="false" aria-controls="kryft-device-nav"><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div>
+  <nav class="kd-nav" aria-label="Sections"><a data-card="products" href="./#app">Products</a><a data-card="enterprise" href="business/">Business</a><a data-card="developer" href="developers.html" aria-current="page">Developer</a><a data-card="resources" href="resources/">Resources</a><a href="pricing/">Pricing</a></nav>
+  <div class="kd-head-actions"><a class="kd-contact" href="contact-sales/">Contact Sales</a><a class="kd-pill kn-cta" href="scan.html">Try KAERU</a><button type="button" data-kryft-menu-button aria-label="Open menu" aria-expanded="false" aria-controls="kryft-device-nav"><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div>
   <nav id="kryft-device-nav" class="kn-menu" aria-label="Mobile navigation" hidden></nav>
 </header>
 <main id="main" class="kd-wrap">
@@ -26,7 +26,7 @@
     <div class="kd-eyebrow"><strong>KAERU API</strong><span>Developer preview</span></div>
     <div class="kd-hero-grid"><h1 id="kd-title">Build<br class="kd-desktop-break"> with KAERU.</h1>
       <p><strong>External exposure, in your workflow.</strong> Preview scan scope, asset coverage, and findings in the tools you already use. No live API.</p>
-      <div class="kd-actions"><a class="kd-pill kd-solid" href="contact-sales.html?interest=General%20inquiry">Discuss integration</a><a class="kd-pill" href="#quickstart">Read the guide</a></div>
+      <div class="kd-actions"><a class="kd-pill kd-solid" href="contact-sales/?interest=General%20inquiry">Discuss integration</a><a class="kd-pill" href="#quickstart">Read the guide</a></div>
     </div>
   </section>
   <section id="api" class="kd-demo" aria-label="Illustrative request and response">
@@ -65,7 +65,7 @@ const request = {
     <div class="kd-quick-head">
       <div class="kd-kicker">Quickstart</div>
       <h2>From scope to a usable report.</h2><p class="kd-lead">Start with written authorization for your public-facing assets. Then review the sample request and see how the report could fit into your existing workflow.</p>
-      <a class="kd-text-link" href="pricing.html#written-authorization">Review authorization <span aria-hidden="true">↗</span></a>
+      <a class="kd-text-link" href="pricing/#written-authorization">Review authorization <span aria-hidden="true">↗</span></a>
     </div>
     <div>
       <div class="kd-window kd-quick-code"><div class="kd-window-bar"><span>Sample handoff</span><a href="#api">View examples ↗</a></div><pre><code><span class="kd-kw">const</span> handoff = {
@@ -73,7 +73,7 @@ const request = {
   deliverable: <span class="kd-str">"prioritized report"</span>,
   followUp: <span class="kd-str">"optional re-scan"</span>
 };</code></pre></div>
-      <p class="kd-note">Example only. No key, SDK, or developer account is required to explore this page.</p><a class="kd-pill kd-solid" href="contact-sales.html?interest=General%20inquiry">Talk to KAERU</a>
+      <p class="kd-note">Example only. No key, SDK, or developer account is required to explore this page.</p><a class="kd-pill kd-solid" href="contact-sales/?interest=General%20inquiry">Talk to KAERU</a>
     </div>
     <div class="kd-scene" aria-label="Illustrated scan handoff">
       <div class="kd-window kd-scene-console"><div class="kd-window-bar"><i class="kd-dots" aria-hidden="true"></i> Scope review <span>Illustration</span></div><div class="kd-window-body"><h3>Assessment scope</h3><p>Include only public systems you’re authorized to assess.</p><div class="kd-ui-row"><span>Public IPs or hostnames</span><strong>Up to 16</strong></div><div class="kd-ui-row"><span>Website</span><strong>One</strong></div><div class="kd-ui-row"><span>Written authorization</span><strong>Required</strong></div></div></div>
@@ -96,10 +96,10 @@ const request = {
 
   <section class="kd-section" id="pricing">
     <div class="kd-kicker">Pricing</div>
-    <div class="kd-section-heading"><div><h2>Pricing for your assessment.</h2><p class="kd-lead">Book a managed external scan today. Developer access and API pricing are not available.</p></div><a class="kd-text-link" href="pricing.html">Full pricing <span aria-hidden="true">↗</span></a></div>
+    <div class="kd-section-heading"><div><h2>Pricing for your assessment.</h2><p class="kd-lead">Book a managed external scan today. Developer access and API pricing are not available.</p></div><a class="kd-text-link" href="pricing/">Full pricing <span aria-hidden="true">↗</span></a></div>
     <div class="kd-price-list">
       <div class="kd-price kd-price-head" aria-hidden="true"><strong>Package</strong><span>Details</span><b>Price</b><small>Billing</small></div>
-      <div class="kd-price-group">External assessments <a href="pricing.html#assess">Compare plans ↗</a></div>
+      <div class="kd-price-group">External assessments <a href="pricing/#assess">Compare plans ↗</a></div>
       <div class="kd-price"><strong>Basic</strong><span>External scan and plain-language report</span><b>$299</b><small>one time</small></div>
       <div class="kd-price"><strong>Standard</strong><span>Scan, report, and 30-minute debrief</span><b>$399</b><small>one time</small></div>
       <div class="kd-price"><strong>Premium</strong><span>Scan, report, debrief, and one re-scan</span><b>$499</b><small>one time</small></div>
@@ -116,7 +116,7 @@ const request = {
       <article class="kd-card"><h3>Reporting</h3><p>Know which findings to fix first, and share the plan with whoever owns the work.</p><div class="kd-preview"><span class="kd-micro">Report contents</span><div class="kd-ui-row"><span>Executive summary</span><strong>01</strong></div><div class="kd-ui-row"><span>Prioritized findings</span><strong>02</strong></div><div class="kd-ui-row"><span>Fix guidance</span><strong>03</strong></div></div><div class="kd-card-foot"><span>Report turnaround</span><b>Within 5 business days</b></div></article>
       <article class="kd-card"><h3>Follow-up</h3><p>Have KAERU re-check changes after remediation, or schedule quarterly scans.</p><div class="kd-preview"><span class="kd-micro">Verification workflow</span><div class="kd-ui-row"><span>Initial report</span><strong>Baseline</strong></div><div class="kd-ui-row"><span>Apply your fixes</span><strong>Your team</strong></div><div class="kd-ui-row"><span>Verify what changed</span><strong>Re-scan</strong></div></div><div class="kd-card-foot"><span>Periodic review</span><b>Quarterly monitoring</b></div></article>
     </div>
-    <div class="kd-actions"><a class="kd-pill kd-solid" href="business.html">KAERU for Business</a><a class="kd-pill" href="contact-sales.html">Contact Sales</a></div>
+    <div class="kd-actions"><a class="kd-pill kd-solid" href="business/">KAERU for Business</a><a class="kd-pill" href="contact-sales/">Contact Sales</a></div>
   </section>
 
   <section class="kd-section" id="console">
@@ -135,18 +135,18 @@ const request = {
   <aside class="kd-more" aria-label="Related KAERU resources">
     <p>Take the next step with KAERU.</p>
     <a href="./#image-video"><span aria-hidden="true">▤</span><div>Sample deliverables<small>Scan, report, and re-scan</small></div><i aria-hidden="true">↗</i></a>
-    <a href="pricing.html#written-authorization"><span aria-hidden="true">⊙</span><div>Written authorization<small>Review the requirements</small></div><i aria-hidden="true">↗</i></a>
-    <a href="resources.html"><span aria-hidden="true">◫</span><div>Help Center<small>Guides and common questions</small></div><i aria-hidden="true">↗</i></a>
+    <a href="pricing/#written-authorization"><span aria-hidden="true">⊙</span><div>Written authorization<small>Review the requirements</small></div><i aria-hidden="true">↗</i></a>
+    <a href="resources/"><span aria-hidden="true">◫</span><div>Help Center<small>Guides and common questions</small></div><i aria-hidden="true">↗</i></a>
   </aside>
   <section class="kd-closing" aria-label="Talk about an integration">
-    <div class="kd-close-grid"><div><h2>Make security fit<br>your workflow.</h2><div class="kd-actions"><a class="kd-pill kd-solid" href="contact-sales.html?interest=General%20inquiry">Discuss integration</a><a class="kd-pill" href="#quickstart">Read the guide</a></div></div><div class="kd-window"><div class="kd-window-bar"><i class="kd-dots" aria-hidden="true"></i> KAERU · Example handoff</div><pre><code><span class="kd-kw">01</span> Approved external scope
+    <div class="kd-close-grid"><div><h2>Make security fit<br>your workflow.</h2><div class="kd-actions"><a class="kd-pill kd-solid" href="contact-sales/?interest=General%20inquiry">Discuss integration</a><a class="kd-pill" href="#quickstart">Read the guide</a></div></div><div class="kd-window"><div class="kd-window-bar"><i class="kd-dots" aria-hidden="true"></i> KAERU · Example handoff</div><pre><code><span class="kd-kw">01</span> Approved external scope
 <span class="kd-kw">02</span> Prioritized findings and fix guidance
 <span class="kd-kw">03</span> Optional verification after remediation</code></pre></div></div>
-    <div class="kd-close-links"><a href="#quickstart">Guide ↗</a><a href="#api">Examples ↗</a><a href="pricing.html">Pricing ↗</a><a href="resources.html">Help Center ↗</a></div>
+    <div class="kd-close-links"><a href="#quickstart">Guide ↗</a><a href="#api">Examples ↗</a><a href="pricing/">Pricing ↗</a><a href="resources/">Help Center ↗</a></div>
   </section>
 </main>
 <footer class="kd-footer kd-wrap">
-  <div class="kd-footer-grid"><div><a class="kd-wordmark" href="./">KAERU</a><p>External vulnerability scans for small businesses.</p><a class="kd-pill kd-solid" href="scan.html">Try KAERU</a></div><div><b>Products</b><a href="./#app">Scan</a><a href="./?demo=report#app">Report</a><a href="./?demo=rescan#app">Re-scan</a></div><div><b>Business</b><a href="business.html">Overview</a><a href="pricing.html">Pricing</a><a href="pricing.html#plan-quarterly-monitoring">Quarterly</a></div><div><b>Developers</b><a href="#api">API preview</a><a href="#quickstart">Quickstart</a><a href="#endpoints">Proposed routes</a></div><div><b>Resources</b><a href="resources.html">Help Center</a><a href="./#image-video">Sample gallery</a><a href="pricing.html#written-authorization">Authorization</a></div><div><b>Company</b><a href="contact-sales.html">Contact Sales</a></div></div>
+  <div class="kd-footer-grid"><div><a class="kd-wordmark" href="./">KAERU</a><p>External vulnerability scans for small businesses.</p><a class="kd-pill kd-solid" href="scan.html">Try KAERU</a></div><div><b>Products</b><a href="./#app">Scan</a><a href="./?demo=report#app">Report</a><a href="./?demo=rescan#app">Re-scan</a></div><div><b>Business</b><a href="business/">Overview</a><a href="pricing/">Pricing</a><a href="pricing/#plan-quarterly-monitoring">Quarterly</a></div><div><b>Developers</b><a href="#api">API preview</a><a href="#quickstart">Quickstart</a><a href="#endpoints">Proposed routes</a></div><div><b>Resources</b><a href="resources/">Help Center</a><a href="./#image-video">Sample gallery</a><a href="pricing/#written-authorization">Authorization</a></div><div><b>Company</b><a href="contact-sales/">Contact Sales</a></div></div>
   <div class="kd-footer-end">© 2026 KAERU <span>Developer preview</span></div>
 </footer>
 </body>

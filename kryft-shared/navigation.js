@@ -12,21 +12,21 @@
       ['Re-scan', 'Check that your fixes held.', './#build'],
       ['Quarterly monitoring', 'Check for new exposure each quarter.', './#voice'],
       ['Sample gallery', 'See a scan, report, and re-scan.', './#image-video'],
-      ['Book a scan', 'Choose a package and authorize your scope.', 'pricing.html#assess'],
+      ['Book a scan', 'Choose a package and authorize your scope.', 'pricing/#assess'],
     ]],
     ['Business', [
-      ['Overview', 'External scanning for small businesses.', 'business.html'],
-      ['Scan coverage', 'See what KAERU checks from the outside.', 'business.html#coverage'],
-      ['Scope', 'Know what is included before you book.', 'business.html#security'],
-      ['Sample work', 'See what comes back after a scan.', 'business.html#sample-work'],
+      ['Overview', 'External scanning for small businesses.', 'business/'],
+      ['Scan coverage', 'See what KAERU checks from the outside.', 'business/#coverage'],
+      ['Scope', 'Know what is included before you book.', 'business/#security'],
+      ['Sample work', 'See what comes back after a scan.', 'business/#sample-work'],
     ]],
     ['Developer', [
-      ['Integration inquiries', 'Talk to KAERU about your workflow.', 'contact-sales.html'],
-      ['Documentation and support', 'Browse scan and reporting guides.', 'resources.html#help-topics'],
+      ['Integration inquiries', 'Talk to KAERU about your workflow.', 'contact-sales/'],
+      ['Documentation and support', 'Browse scan and reporting guides.', 'resources/#help-topics'],
     ]],
     ['Resources', [
-      ['Help Center', 'Find answers about assessments and reports.', 'resources.html'],
-      ['Browse topics', 'Explore common questions by topic.', 'resources.html#help-topics'],
+      ['Help Center', 'Find answers about assessments and reports.', 'resources/'],
+      ['Browse topics', 'Explore common questions by topic.', 'resources/#help-topics'],
     ]],
   ];
 
@@ -58,7 +58,7 @@
     group.append(summary,list);
     contents.append(group);
   }
-  for (const [label, href] of [['Pricing','pricing.html'],['Contact Sales','contact-sales.html']]) {
+  for (const [label, href] of [['Pricing','pricing/'],['Contact Sales','contact-sales/']]) {
     const action = link(label,href);
     action.className = label === 'Contact Sales' ? 'kn-direct kn-sales-fallback' : 'kn-direct';
     contents.append(action);
@@ -93,7 +93,7 @@
     if (menu.hidden) return;
     menu.style.setProperty('--kn-menu-top', Math.ceil(header.getBoundingClientRect().bottom) + 'px');
     const sales = header.querySelector('.kn-sales-fallback');
-    const saleLinks = [...header.querySelectorAll('a[href$="contact-sales.html"]')];
+    const saleLinks = [...header.querySelectorAll('a[href$="contact-sales/"]')];
     if (sales) sales.hidden = saleLinks.some(a => !menu.contains(a) &&
       a.getClientRects().length > 0 && getComputedStyle(a).visibility !== 'hidden');
   }
@@ -163,31 +163,31 @@
         ['Quarterly','Check for new exposures each quarter.','./#voice','Quarterly monitoring','New, resolved, and still open'],
         ['Sample gallery','See what you get before you book.','./#image-video','Sample work','Scan, report, and re-scan'],
       ],
-      footer:['Book a scan','Compare the scan packages.','pricing.html#assess'],
+      footer:['Book a scan','Compare the scan packages.','pricing/#assess'],
     },
     enterprise: {
       name:'Business', items:[
-        ['Overview','External scanning for small businesses.','business.html','KAERU for business','Know where you’re exposed'],
-        ['Scan coverage','See what KAERU checks from outside.','business.html#coverage','Scan coverage','Public-facing systems only'],
-        ['Scan scope','Understand the rules before you book.','business.html#security','Scan scope','Written authorization required'],
-        ['Sample work','See what comes back after a scan.','business.html#sample-work','Sample deliverables','Get a report you can act on'],
+        ['Overview','External scanning for small businesses.','business/','KAERU for business','Know where you’re exposed'],
+        ['Scan coverage','See what KAERU checks from outside.','business/#coverage','Scan coverage','Public-facing systems only'],
+        ['Scan scope','Understand the rules before you book.','business/#security','Scan scope','Written authorization required'],
+        ['Sample work','See what comes back after a scan.','business/#sample-work','Sample deliverables','Get a report you can act on'],
       ],
-      footer:['Contact Sales','Talk through your scope.','contact-sales.html'],
+      footer:['Contact Sales','Talk through your scope.','contact-sales/'],
     },
     developer: {
       name:'Developer', items:[
-        ['Integration inquiries','Talk to KAERU about your workflow.','contact-sales.html','Integration inquiries','Tell us what you need'],
-        ['Documentation and support','Browse scan and reporting guidance.','resources.html#help-topics','Documentation','Get help with KAERU'],
+        ['Integration inquiries','Talk to KAERU about your workflow.','contact-sales/','Integration inquiries','Tell us what you need'],
+        ['Documentation and support','Browse scan and reporting guidance.','resources/#help-topics','Documentation','Get help with KAERU'],
       ],
-      footer:['Help Center','Browse more resources.','resources.html'],
+      footer:['Help Center','Browse more resources.','resources/'],
     },
     resources: {
       name:'Resources', items:[
-        ['Help Center','Read about assessments and reports.','resources.html','Help Center','Find an answer before you book'],
-        ['Browse topics','Explore common questions by topic.','resources.html#help-topics','Guides and topics','Scope, reporting, and follow-up'],
+        ['Help Center','Read about assessments and reports.','resources/','Help Center','Find an answer before you book'],
+        ['Browse topics','Explore common questions by topic.','resources/#help-topics','Guides and topics','Scope, reporting, and follow-up'],
         ['Sample gallery','Review example deliverables.','./#image-video','Sample work','See what a report looks like'],
       ],
-      footer:['Written authorization','Learn what you need to approve.','pricing.html#written-authorization'],
+      footer:['Written authorization','Learn what you need to approve.','pricing/#written-authorization'],
     },
   };
 
