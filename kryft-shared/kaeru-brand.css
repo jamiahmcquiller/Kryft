@@ -90,3 +90,7 @@ img.kaeru-header-logo{width:62px;height:34px;object-fit:contain}
   filter:brightness(.65) contrast(1.18) drop-shadow(0 0 .36px #574343)!important;
 }
 @media(max-width:360px){img.kaeru-header-logo{width:56px;height:31px}}
+
+/* Use the complete transparent artwork in the shared footer. */
+#kryft-footer .kaeru-footer-logo{display:block;width:88px;height:48px;object-fit:contain;background:transparent}
+:root:not(.dark) img.kaeru-footer-logo{filter:brightness(.65) contrast(1.18) drop-shadow(0 0 .36px #574343)!important}
