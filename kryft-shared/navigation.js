@@ -16,12 +16,12 @@
     ]],
     ['Business', [
       ['Overview', 'External scanning for small businesses.', 'business.html'],
-      ['Scan coverage', 'See what Kryft checks from the outside.', 'business.html#coverage'],
+      ['Scan coverage', 'See what KAERU checks from the outside.', 'business.html#coverage'],
       ['Scope', 'Know what is included before you book.', 'business.html#security'],
       ['Sample work', 'See what comes back after a scan.', 'business.html#sample-work'],
     ]],
     ['Developer', [
-      ['Integration inquiries', 'Talk to Kryft about your workflow.', 'contact-sales.html'],
+      ['Integration inquiries', 'Talk to KAERU about your workflow.', 'contact-sales.html'],
       ['Documentation and support', 'Browse scan and reporting guides.', 'resources.html#help-topics'],
     ]],
     ['Resources', [
@@ -167,8 +167,8 @@
     },
     enterprise: {
       name:'Business', items:[
-        ['Overview','External scanning for small businesses.','business.html','Kryft for business','Know where you’re exposed'],
-        ['Scan coverage','See what Kryft checks from outside.','business.html#coverage','Scan coverage','Public-facing systems only'],
+        ['Overview','External scanning for small businesses.','business.html','KAERU for business','Know where you’re exposed'],
+        ['Scan coverage','See what KAERU checks from outside.','business.html#coverage','Scan coverage','Public-facing systems only'],
         ['Scan scope','Understand the rules before you book.','business.html#security','Scan scope','Written authorization required'],
         ['Sample work','See what comes back after a scan.','business.html#sample-work','Sample deliverables','Get a report you can act on'],
       ],
@@ -176,8 +176,8 @@
     },
     developer: {
       name:'Developer', items:[
-        ['Integration inquiries','Talk to Kryft about your workflow.','contact-sales.html','Integration inquiries','Tell us what you need'],
-        ['Documentation and support','Browse scan and reporting guidance.','resources.html#help-topics','Documentation','Get help with Kryft'],
+        ['Integration inquiries','Talk to KAERU about your workflow.','contact-sales.html','Integration inquiries','Tell us what you need'],
+        ['Documentation and support','Browse scan and reporting guidance.','resources.html#help-topics','Documentation','Get help with KAERU'],
       ],
       footer:['Help Center','Browse more resources.','resources.html'],
     },

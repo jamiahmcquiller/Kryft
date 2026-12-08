@@ -4,27 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Preview how Kryft assessments, asset coverage, findings, and reports could fit your workflow. No public API is available.">
-  <title>Developers | Kryft</title>
-  <link rel="icon" href="kryft-home/assets/kryft-mark.png">
+  <meta name="description" content="Preview how KAERU assessments, asset coverage, findings, and reports could fit your workflow. No public API is available.">
+  <title>Developers | KAERU</title>
+  <link rel="icon" href="kryft-shared/kaeru-mark.png">
   <script src="kryft-shared/device-theme.js"></script>
   <link rel="stylesheet" href="kryft-shared/device-mobile.css?v=desktop-hover1">
   <link rel="stylesheet" href="kryft-developers/page.css">
   <script src="kryft-shared/navigation.js?v=desktop-hover1" defer></script>
   <script src="kryft-developers/page.js" defer></script>
-</head>
+<link rel="stylesheet" href="kryft-shared/kaeru-brand.css"></head>
 <body class="kd-page">
 <a class="kd-skip" href="#main">Skip to content</a>
 <header class="kd-top" data-kryft-topnav>
-  <a class="kd-logo" href="index.html" aria-label="Kryft home"><svg width="25" height="25" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M31 3H42L12 55 43 79H29L0 57Z M76 3H100L87 13H79L35 52 78 86 52 51 100 98H73L17 53Z"/></svg></a>
+  <a class="kd-logo" href="index.html" aria-label="KAERU home"><img class="kaeru-header-logo" src="kryft-shared/kaeru-logo.webp" width="44" height="25" alt=""></a>
   <nav class="kd-nav" aria-label="Sections"><a data-card="products" href="index.html#app">Products</a><a data-card="enterprise" href="business.html">Business</a><a data-card="developer" href="developers.html" aria-current="page">Developer</a><a data-card="resources" href="resources.html">Resources</a><a href="pricing.html">Pricing</a></nav>
-  <div class="kd-head-actions"><a class="kd-contact" href="contact-sales.html">Contact Sales</a><a class="kd-pill kn-cta" href="scan.html">Try Kryft</a><button type="button" data-kryft-menu-button aria-label="Open menu" aria-expanded="false" aria-controls="kryft-device-nav"><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div>
+  <div class="kd-head-actions"><a class="kd-contact" href="contact-sales.html">Contact Sales</a><a class="kd-pill kn-cta" href="scan.html">Try KAERU</a><button type="button" data-kryft-menu-button aria-label="Open menu" aria-expanded="false" aria-controls="kryft-device-nav"><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div>
   <nav id="kryft-device-nav" class="kn-menu" aria-label="Mobile navigation" hidden></nav>
 </header>
 <main id="main" class="kd-wrap">
   <section class="kd-hero" aria-labelledby="kd-title">
-    <div class="kd-eyebrow"><strong>KRYFT API</strong><span>Developer preview</span></div>
-    <div class="kd-hero-grid"><h1 id="kd-title">Build<br class="kd-desktop-break"> with Kryft.</h1>
+    <div class="kd-eyebrow"><strong>KAERU API</strong><span>Developer preview</span></div>
+    <div class="kd-hero-grid"><h1 id="kd-title">Build<br class="kd-desktop-break"> with KAERU.</h1>
       <p><strong>External exposure, in your workflow.</strong> Preview scan scope, asset coverage, and findings in the tools you already use. No live API.</p>
       <div class="kd-actions"><a class="kd-pill kd-solid" href="contact-sales.html?interest=General%20inquiry">Discuss integration</a><a class="kd-pill" href="#quickstart">Read the guide</a></div>
     </div>
@@ -73,7 +73,7 @@ const request = {
   deliverable: <span class="kd-str">"prioritized report"</span>,
   followUp: <span class="kd-str">"optional re-scan"</span>
 };</code></pre></div>
-      <p class="kd-note">Example only. No key, SDK, or developer account is required to explore this page.</p><a class="kd-pill kd-solid" href="contact-sales.html?interest=General%20inquiry">Talk to Kryft</a>
+      <p class="kd-note">Example only. No key, SDK, or developer account is required to explore this page.</p><a class="kd-pill kd-solid" href="contact-sales.html?interest=General%20inquiry">Talk to KAERU</a>
     </div>
     <div class="kd-scene" aria-label="Illustrated scan handoff">
       <div class="kd-window kd-scene-console"><div class="kd-window-bar"><i class="kd-dots" aria-hidden="true"></i> Scope review <span>Illustration</span></div><div class="kd-window-body"><h3>Assessment scope</h3><p>Include only public systems you’re authorized to assess.</p><div class="kd-ui-row"><span>Public IPs or hostnames</span><strong>Up to 16</strong></div><div class="kd-ui-row"><span>Website</span><strong>One</strong></div><div class="kd-ui-row"><span>Written authorization</span><strong>Required</strong></div></div></div>
@@ -114,13 +114,13 @@ const request = {
     <div class="kd-three">
       <article class="kd-card"><h3>Scope</h3><p>Agree on the public-facing assets and sign the authorization before the scan.</p><div class="kd-preview"><span class="kd-micro">Assessment scope</span><div class="kd-ui-row"><span>Public hosts</span><strong>In scope</strong></div><div class="kd-ui-row"><span>Website</span><strong>In scope</strong></div><div class="kd-ui-row"><span>Internal systems</span><strong>Out of scope</strong></div></div><div class="kd-card-foot"><span>Authorization</span><b>Written approval required</b></div></article>
       <article class="kd-card"><h3>Reporting</h3><p>Know which findings to fix first, and share the plan with whoever owns the work.</p><div class="kd-preview"><span class="kd-micro">Report contents</span><div class="kd-ui-row"><span>Executive summary</span><strong>01</strong></div><div class="kd-ui-row"><span>Prioritized findings</span><strong>02</strong></div><div class="kd-ui-row"><span>Fix guidance</span><strong>03</strong></div></div><div class="kd-card-foot"><span>Report turnaround</span><b>Within 5 business days</b></div></article>
-      <article class="kd-card"><h3>Follow-up</h3><p>Have Kryft re-check changes after remediation, or schedule quarterly scans.</p><div class="kd-preview"><span class="kd-micro">Verification workflow</span><div class="kd-ui-row"><span>Initial report</span><strong>Baseline</strong></div><div class="kd-ui-row"><span>Apply your fixes</span><strong>Your team</strong></div><div class="kd-ui-row"><span>Verify what changed</span><strong>Re-scan</strong></div></div><div class="kd-card-foot"><span>Periodic review</span><b>Quarterly monitoring</b></div></article>
+      <article class="kd-card"><h3>Follow-up</h3><p>Have KAERU re-check changes after remediation, or schedule quarterly scans.</p><div class="kd-preview"><span class="kd-micro">Verification workflow</span><div class="kd-ui-row"><span>Initial report</span><strong>Baseline</strong></div><div class="kd-ui-row"><span>Apply your fixes</span><strong>Your team</strong></div><div class="kd-ui-row"><span>Verify what changed</span><strong>Re-scan</strong></div></div><div class="kd-card-foot"><span>Periodic review</span><b>Quarterly monitoring</b></div></article>
     </div>
-    <div class="kd-actions"><a class="kd-pill kd-solid" href="business.html">Kryft for Business</a><a class="kd-pill" href="contact-sales.html">Contact Sales</a></div>
+    <div class="kd-actions"><a class="kd-pill kd-solid" href="business.html">KAERU for Business</a><a class="kd-pill" href="contact-sales.html">Contact Sales</a></div>
   </section>
 
   <section class="kd-section" id="console">
-    <div class="kd-kicker">Explore</div><h2>Try the examples.<br>See the actual deliverables.</h2><p class="kd-lead">Inspect the offline integration preview, then see how Kryft presents a scan, report, and re-scan.</p>
+    <div class="kd-kicker">Explore</div><h2>Try the examples.<br>See the actual deliverables.</h2><p class="kd-lead">Inspect the offline integration preview, then see how KAERU presents a scan, report, and re-scan.</p>
     <div class="kd-two">
       <article class="kd-card kd-large-card"><div><h3>Request and response</h3><p>Browse four sample workflows and switch the code format.</p><a class="kd-pill" href="#api">Open the preview ↗</a></div><div class="kd-preview kd-visual-code" aria-hidden="true"><div class="kd-window-bar"><i class="kd-dots"></i> Example request</div><pre><code><span class="kd-kw">GET</span> /v1/reports/sample-001
 
@@ -128,26 +128,26 @@ const request = {
   <span class="kd-str">"sample"</span>: true,
   <span class="kd-str">"deliverable"</span>: "prioritized report"
 }</code></pre></div></article>
-      <article class="kd-card kd-large-card"><div><h3>Kryft sample gallery</h3><p>See what comes back after an authorized external assessment.</p><a class="kd-pill" href="index.html#image-video">View the gallery ↗</a></div><div class="kd-preview kd-visual-report" aria-hidden="true"><div class="kd-window-bar"><i class="kd-dots"></i> Sample report</div><div class="kd-visual-rows"><b>External exposure report</b><div class="kd-report-row"><span>Executive summary</span><i style="--fill:88%"></i></div><div class="kd-report-row"><span>Fix-first findings</span><i style="--fill:64%"></i></div><div class="kd-report-row"><span>Verification</span><i style="--fill:43%"></i></div></div></div></article>
+      <article class="kd-card kd-large-card"><div><h3>KAERU sample gallery</h3><p>See what comes back after an authorized external assessment.</p><a class="kd-pill" href="index.html#image-video">View the gallery ↗</a></div><div class="kd-preview kd-visual-report" aria-hidden="true"><div class="kd-window-bar"><i class="kd-dots"></i> Sample report</div><div class="kd-visual-rows"><b>External exposure report</b><div class="kd-report-row"><span>Executive summary</span><i style="--fill:88%"></i></div><div class="kd-report-row"><span>Fix-first findings</span><i style="--fill:64%"></i></div><div class="kd-report-row"><span>Verification</span><i style="--fill:43%"></i></div></div></div></article>
     </div>
   </section>
 
-  <aside class="kd-more" aria-label="Related Kryft resources">
-    <p>Take the next step with Kryft.</p>
+  <aside class="kd-more" aria-label="Related KAERU resources">
+    <p>Take the next step with KAERU.</p>
     <a href="index.html#image-video"><span aria-hidden="true">▤</span><div>Sample deliverables<small>Scan, report, and re-scan</small></div><i aria-hidden="true">↗</i></a>
     <a href="pricing.html#written-authorization"><span aria-hidden="true">⊙</span><div>Written authorization<small>Review the requirements</small></div><i aria-hidden="true">↗</i></a>
     <a href="resources.html"><span aria-hidden="true">◫</span><div>Help Center<small>Guides and common questions</small></div><i aria-hidden="true">↗</i></a>
   </aside>
   <section class="kd-closing" aria-label="Talk about an integration">
-    <div class="kd-close-grid"><div><h2>Make security fit<br>your workflow.</h2><div class="kd-actions"><a class="kd-pill kd-solid" href="contact-sales.html?interest=General%20inquiry">Discuss integration</a><a class="kd-pill" href="#quickstart">Read the guide</a></div></div><div class="kd-window"><div class="kd-window-bar"><i class="kd-dots" aria-hidden="true"></i> Kryft · Example handoff</div><pre><code><span class="kd-kw">01</span> Approved external scope
+    <div class="kd-close-grid"><div><h2>Make security fit<br>your workflow.</h2><div class="kd-actions"><a class="kd-pill kd-solid" href="contact-sales.html?interest=General%20inquiry">Discuss integration</a><a class="kd-pill" href="#quickstart">Read the guide</a></div></div><div class="kd-window"><div class="kd-window-bar"><i class="kd-dots" aria-hidden="true"></i> KAERU · Example handoff</div><pre><code><span class="kd-kw">01</span> Approved external scope
 <span class="kd-kw">02</span> Prioritized findings and fix guidance
 <span class="kd-kw">03</span> Optional verification after remediation</code></pre></div></div>
     <div class="kd-close-links"><a href="#quickstart">Guide ↗</a><a href="#api">Examples ↗</a><a href="pricing.html">Pricing ↗</a><a href="resources.html">Help Center ↗</a></div>
   </section>
 </main>
 <footer class="kd-footer kd-wrap">
-  <div class="kd-footer-grid"><div><a class="kd-wordmark" href="index.html">KRYFT</a><p>External vulnerability scans for small businesses.</p><a class="kd-pill kd-solid" href="scan.html">Try Kryft</a></div><div><b>Products</b><a href="index.html#app">Scan</a><a href="index.html?demo=report#app">Report</a><a href="index.html?demo=rescan#app">Re-scan</a></div><div><b>Business</b><a href="business.html">Overview</a><a href="pricing.html">Pricing</a><a href="pricing.html#plan-quarterly-monitoring">Quarterly</a></div><div><b>Developers</b><a href="#api">API preview</a><a href="#quickstart">Quickstart</a><a href="#endpoints">Proposed routes</a></div><div><b>Resources</b><a href="resources.html">Help Center</a><a href="index.html#image-video">Sample gallery</a><a href="pricing.html#written-authorization">Authorization</a></div><div><b>Company</b><a href="contact-sales.html">Contact Sales</a></div></div>
-  <div class="kd-footer-end">© 2026 Kryft <span>Developer preview</span></div>
+  <div class="kd-footer-grid"><div><a class="kd-wordmark" href="index.html">KAERU</a><p>External vulnerability scans for small businesses.</p><a class="kd-pill kd-solid" href="scan.html">Try KAERU</a></div><div><b>Products</b><a href="index.html#app">Scan</a><a href="index.html?demo=report#app">Report</a><a href="index.html?demo=rescan#app">Re-scan</a></div><div><b>Business</b><a href="business.html">Overview</a><a href="pricing.html">Pricing</a><a href="pricing.html#plan-quarterly-monitoring">Quarterly</a></div><div><b>Developers</b><a href="#api">API preview</a><a href="#quickstart">Quickstart</a><a href="#endpoints">Proposed routes</a></div><div><b>Resources</b><a href="resources.html">Help Center</a><a href="index.html#image-video">Sample gallery</a><a href="pricing.html#written-authorization">Authorization</a></div><div><b>Company</b><a href="contact-sales.html">Contact Sales</a></div></div>
+  <div class="kd-footer-end">© 2026 KAERU <span>Developer preview</span></div>
 </footer>
 </body>
 </html>

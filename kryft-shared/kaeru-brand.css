@@ -1,0 +1,85 @@
+/* KAERU brand palette. Color and logo rules only; layout and motion live in the existing stylesheets. */
+:root {
+  --kaeru-jade:#98bb9d;
+  --kaeru-sakura:#e5afbc;
+  --kaeru-pearl:#f5efe3;
+  --kaeru-gold:#d3af35;
+  --kaeru-vermilion:#ba2c38;
+  --kaeru-ink:#21191a;
+  --kaeru-page:var(--kaeru-pearl);
+  --kaeru-panel:#fdf8f0;
+  --kaeru-raised:#eaded7;
+  --kaeru-stroke:#cfbeb7;
+  --kaeru-selection:#dce8d9;
+  --kaeru-text:var(--kaeru-ink);
+  --kaeru-muted:#604e50;
+  --kaeru-accent:#2c5940;
+  --kaeru-accent-ink:#fffaf2;
+  --kaeru-detail:#794956;
+  --kaeru-emphasis:#8c2932;
+  --kaeru-focus:#8c2932;
+}
+:root.dark {
+  --kaeru-page:#1c1718;
+  --kaeru-panel:#282021;
+  --kaeru-raised:#34292b;
+  --kaeru-stroke:#594447;
+  --kaeru-selection:#33433a;
+  --kaeru-text:var(--kaeru-pearl);
+  --kaeru-muted:#c8b6b7;
+  --kaeru-accent:var(--kaeru-jade);
+  --kaeru-accent-ink:var(--kaeru-ink);
+  --kaeru-detail:var(--kaeru-sakura);
+  --kaeru-emphasis:#f2a4aa;
+  --kaeru-focus:var(--kaeru-gold);
+}
+:root, :root.dark {
+  --bg:var(--kaeru-page);--fg:var(--kaeru-text);--muted:var(--kaeru-muted);
+  --line:var(--kaeru-stroke);--surface:var(--kaeru-raised);
+  --gc-card-surface:var(--kaeru-panel);--gc-bg-elevated:var(--kaeru-panel);
+  --gc-bg-secondary:var(--kaeru-raised);--gc-bg-highlight:var(--kaeru-selection);
+  --gc-bg-ghost-selected:var(--kaeru-selection);
+  --gc-border:var(--kaeru-stroke);--gc-border-control:var(--kaeru-muted);
+  --gc-fg-primary:var(--kaeru-text);--gc-fg-secondary:var(--kaeru-muted);
+  --gc-fg-tertiary:var(--kaeru-muted);--gc-surface-fg:var(--kaeru-text);
+  --gc-bg-brand:var(--kaeru-accent);--gc-fg-brand:var(--kaeru-accent);
+  --gc-ring:var(--kaeru-focus);
+  --kn-bg:var(--kaeru-page);--kn-fg:var(--kaeru-text);
+  --kn-line:var(--kaeru-stroke);--kn-hover:var(--kaeru-selection);
+  --kl-base:var(--kaeru-page);--kl-surface:var(--kaeru-panel);--kl-raised:var(--kaeru-raised);
+  --kl-ink:var(--kaeru-text);--kl-muted:var(--kaeru-muted);--kl-border:var(--kaeru-stroke);
+  --kl-accent:var(--kaeru-accent);--kl-button:var(--kaeru-accent);--kl-button-text:var(--kaeru-accent-ink);
+  --kd-bg:var(--kaeru-page);--kd-fg:var(--kaeru-text);--kd-muted:var(--kaeru-muted);
+  --kd-line:var(--kaeru-stroke);--kd-surface:var(--kaeru-panel);--kd-block:var(--kaeru-panel);
+  --kd-pressed:var(--kaeru-selection);--kd-inset:var(--kaeru-raised);
+  --kd-red:var(--kaeru-emphasis);--kd-blue:var(--kaeru-accent);
+  --kd-purple:var(--kaeru-detail);--kd-green:var(--kaeru-accent);
+}
+body,.grok-home.min-h-dvh{background-color:var(--kaeru-page)!important;color:var(--kaeru-text)}
+:root:not(.dark) body:has(main[data-section="business"]){--bg:var(--kaeru-page);--gc-card-surface:var(--kaeru-panel)}
+#product-grid-preview{--gc-bg-brand:var(--kaeru-accent)}
+#product-grid-preview [data-preview-product] [class~="bg-background"]{
+  background-color:var(--kaeru-panel);border-color:var(--kaeru-stroke)
+}
+.dark article[id^="plan-"]{background-color:var(--kaeru-panel)!important;border-color:var(--kaeru-stroke)!important}
+.dark #plan-premium{border-color:var(--kaeru-jade)!important}
+.kd-page a.kd-solid{background-color:var(--kaeru-accent);color:var(--kaeru-accent-ink);border-color:var(--kaeru-accent)}
+:where(a,button,input,summary):focus-visible{outline-color:var(--kaeru-focus)}
+.kaeru-header-logo,.kaeru-compact-logo{object-fit:contain;background:#21191a}
+.kaeru-header-logo{border-radius:4px}
+.kaeru-compact-logo,.kd-rail-brand .kryft-mark,#kryft-footer .kryft-footer-mark{
+  object-fit:contain;border-radius:4px;background:#21191a
+}
+:root:not(.dark) #kryft-footer .kryft-footer-mark,.dark [data-business-nav] .kryft-mark{filter:none}
+/* The uppercase wordmark is wider: fit it into the existing narrow header. */
+@media (max-width:360px){
+  .kn-legacy [href="scan.html"].kn-cta{padding-inline:6px}
+  .kn-legacy .brand{letter-spacing:.08em}
+}
+img[src*="/kaeru-"]{filter:none!important;mix-blend-mode:normal!important}
+main a.bg-primary[href="#app"],a.release-action[href="#app"]{
+  background-color:var(--kaeru-accent);color:var(--kaeru-accent-ink);
+}
+[data-preview-product="bots"] .grok-bot-mark[style*="#ff781f"]{--bot-color:var(--kaeru-gold)!important}
+[data-preview-product="bots"] .grok-bot-mark[style*="#00c771"]{--bot-color:var(--kaeru-jade)!important}
+[data-preview-product="bots"] .grok-bot-mark[style*="#a679f5"]{--bot-color:var(--kaeru-sakura)!important}
