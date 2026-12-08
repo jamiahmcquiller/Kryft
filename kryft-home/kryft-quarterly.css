@@ -12,10 +12,12 @@
 [data-kryft-quarterly] .kq-stage {display:grid;place-items:center;min-width:0;padding-inline:clamp(0px,2.5vw,44px);}
 [data-kryft-quarterly] .kq-orb {
   width:min(100%,420px);aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;
-  background:#130f10; box-shadow:0 0 0 1px #8883;
+  background:#130f10; box-shadow:0 0 0 1px #4b293d66;
 }
-[data-kryft-quarterly] .kq-orb-image {height:100%;filter:brightness(.66) saturate(.67);}
-.kq-orb-surface {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+[data-kryft-quarterly] .kq-orb-image {height:100%;}
+[data-moon-ready="true"] .kq-orb-image {visibility:hidden;}
+.kq-orb-surface {visibility:hidden;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+[data-moon-ready="true"] .kq-orb-surface {visibility:visible;}
 #kq-timeline .kq-buttons {gap:4px;margin:12px 0 15px;}
 #kq-timeline .kq-buttons button {padding:10px 12px;min-height:57px;gap:16px;border-radius:16px;background:transparent;}
 #kq-timeline .kq-buttons button[aria-pressed="true"] {background:var(--kq-selected);}

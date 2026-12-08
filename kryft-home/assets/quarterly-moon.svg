@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
+<defs>
+ <radialGradient id="sky"><stop stop-color="#291118"/><stop offset="1" stop-color="#09080c"/></radialGradient>
+ <radialGradient id="red" cx=".63" cy=".7" r=".78"><stop stop-color="#ca5541"/><stop offset=".63" stop-color="#96392f"/><stop offset="1" stop-color="#491725"/></radialGradient>
+ <clipPath id="moon"><circle cx="260" cy="260" r="137"/></clipPath>
+ <filter id="stone" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="5" seed="31"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+ <g id="small"><circle r="22" fill="url(#red)"/><path d="M-8-12Q3-7 0 1Q-9 8-13 3T-8-12M2 7Q13 2 16 10Q11 19 5 18Z" fill="#471320" opacity=".45"/></g>
+ <g id="crescent"><use href="#small"/><path d="M0-22a22 22 0 0 0 0 44a13 22 0 0 0 0-44" fill="#12090f" opacity=".85"/></g>
+ <g id="half"><use href="#small"/><path d="M0-22a22 22 0 0 0 0 44z" fill="#12090f" opacity=".85"/></g>
+ <g id="gibbous"><use href="#small"/><path d="M0-22a22 22 0 0 0 0 44a12 22 0 0 1 0-44" fill="#12090f" opacity=".85"/></g>
+</defs>
+<circle cx="260" cy="260" r="260" fill="url(#sky)"/>
+<circle cx="260" cy="260" r="208" fill="none" stroke="#ffb6a2" stroke-opacity=".24"/>
+<g clip-path="url(#moon)">
+ <circle cx="260" cy="260" r="137" fill="url(#red)" filter="url(#stone)"/>
+ <path fill="#562033" opacity=".35" d="M199 146q49-16 76 23t-2 59q-30 14-49 4t-34 5q-25 6-38-16 4-47 47-75zm52 101q42-40 99-3l17 37q-8 29-34 37l-35-18-43 9-19-16z"/>
+ <g fill="none" stroke="#71303a" opacity=".44"><circle cx="196" cy="256" r="20"/><circle cx="299" cy="216" r="18"/><circle cx="284" cy="327" r="22"/><circle cx="222" cy="345" r="11"/><circle cx="312" cy="285" r="16"/><circle cx="240" cy="290" r="7"/></g>
+</g>
+<g>
+ <use href="#crescent" transform="translate(260 52)"/>
+ <use href="#crescent" transform="translate(350 73)"/>
+ <use href="#half" transform="translate(422 130)"/>
+ <use href="#gibbous" transform="translate(463 214)"/>
+ <use href="#gibbous" transform="translate(463 306)"/>
+ <use href="#small" transform="translate(422 390)"/>
+ <use href="#small" transform="translate(350 447)"/>
+ <use href="#small" transform="translate(260 468)"/>
+ <use href="#gibbous" transform="translate(170 447) scale(-1 1)"/>
+ <use href="#gibbous" transform="translate(98 390) scale(-1 1)"/>
+ <use href="#half" transform="translate(57 306) scale(-1 1)"/>
+ <use href="#half" transform="translate(57 214) scale(-1 1)"/>
+ <use href="#crescent" transform="translate(98 130) scale(-1 1)"/>
+ <use href="#crescent" transform="translate(170 73) scale(-1 1)"/>
+</g>
+</svg>
