@@ -20,6 +20,47 @@ async function selected(container,name){
  await container.locator('#'+panel).waitFor({state:'visible'});
  return container.locator('#'+panel);
 }
+
+
+// The legacy aliases must still provide a keyboard-accessible fallback when
+// scripting is disabled. Plain links intentionally omit query and fragment.
+async function verifyAliases(browser) {
+ const aliases=[
+  ['business','Know where your business is exposed.'],
+  ['contact-sales','Talk to sales.'],
+  ['resources','How can we help?'],
+  ['pricing','Pricing']
+ ];
+ let cases=0;
+ for(const javaScriptEnabled of [true,false]){
+  const context=await browser.newContext({javaScriptEnabled,viewport:{width:390,height:850}});
+  await context.route('**/*',r=>new URL(r.request().url()).origin===base.origin?r.continue():r.abort());
+  const p=await context.newPage();
+  try {
+   for(const [path,heading] of aliases){
+    const suffix='?qa=old%20link#qa-section';
+    const alias=go(path+'.html'+suffix);
+    await p.goto(alias);
+    if(javaScriptEnabled){
+     await p.waitForURL(go(path+'/'+suffix));
+    } else {
+     assert.equal(p.url(),alias);
+     const fallback=p.getByRole('link',{name:'Continue to KAERU',exact:true});
+     await fallback.waitFor({state:'visible'});
+     assert.equal(await fallback.getAttribute('href'),'./'+path+'/');
+     await p.keyboard.press('Tab');
+     assert.equal(await fallback.evaluate(e=>e===e.ownerDocument.activeElement),true);
+     await p.keyboard.press('Enter');
+     await p.waitForURL(go(path+'/'));
+    }
+    await p.getByRole('heading',{level:1,name:heading,exact:true}).waitFor({state:'visible'});
+    cases++;
+   }
+  } finally {await context.close();}
+ }
+ console.log('PASS: '+cases+' legacy alias checks, including keyboard fallback with JavaScript disabled.');
+}
+
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--no-sandbox']});
  let cases=0;
@@ -61,6 +102,7 @@ async function selected(container,name){
    cases++;
   } finally { await p.close(); }
  }
+ await verifyAliases(b);
  } finally {await b.close();}
  console.log('PASS: '+cases+' pricing alias / sample report / re-scan cases; read-only checkout URLs and approval copy checked; no external operational request.');
 })().catch(e=>{console.error(e);process.exit(1)});
