@@ -2,7 +2,7 @@
 
 KAERU is an external vulnerability scanning service. It finds what is exposed on your public-facing systems and tells you what to fix first. Leave nothing to luck.
 
-Live site: https://jamiahmcquiller.github.io/kaeru-website/
+Live site: https://kaeruscan.github.io/
 
 ## Who it is for
 
